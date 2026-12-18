@@ -29,6 +29,7 @@ def parse():
     p.add_argument('--stage2_lr', type=float, default=3e-5)
     p.add_argument('--stage2_eval_every', type=int, default=100)
     p.add_argument('--train_dir', default=os.environ.get('SM_CHANNEL_TRAIN', '/opt/ml/input/data/train'))
+    p.add_argument('--init_adapter_dir', default=os.environ.get('SM_CHANNEL_ADAPTER', ''), help='resume from a saved LoRA adapter (channel "adapter")')
     p.add_argument('--model_dir', default=os.environ.get('SM_MODEL_DIR', '/opt/ml/model'))
     return p.parse_args()
 
@@ -86,9 +87,15 @@ def main():
     if tok.pad_token_id is None: tok.pad_token = tok.eos_token
     model = AutoModelForCausalLM.from_pretrained(a.model_name, torch_dtype=torch.bfloat16, attn_implementation='sdpa').to(device)
     model.gradient_checkpointing_enable(); model.enable_input_require_grads()
-    lcfg = LoraConfig(r=a.lora_r, lora_alpha=a.lora_alpha, lora_dropout=0.05, bias='none', task_type='CAUSAL_LM',
-                      target_modules=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'])
-    model = get_peft_model(model, lcfg); model.print_trainable_parameters()
+    if a.init_adapter_dir and os.path.exists(os.path.join(a.init_adapter_dir, 'adapter_config.json')):
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, a.init_adapter_dir, is_trainable=True)
+        print('resumed LoRA adapter from', a.init_adapter_dir, flush=True)
+    else:
+        lcfg = LoraConfig(r=a.lora_r, lora_alpha=a.lora_alpha, lora_dropout=0.05, bias='none', task_type='CAUSAL_LM',
+                          target_modules=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'])
+        model = get_peft_model(model, lcfg)
+    model.print_trainable_parameters()
 
     valid_rows = read_jsonl(os.path.join(a.train_dir, 'valid.jsonl'))
     best = -1.0

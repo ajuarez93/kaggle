@@ -23,6 +23,7 @@ ap.add_argument('--batch_size', type=int, default=16)
 ap.add_argument('--eval_every', type=int, default=1000)
 ap.add_argument('--stage2_steps', type=int, default=0, help='extra steps on official.jsonl only, after the pool stage')
 ap.add_argument('--stage2_lr', type=float, default=3e-5)
+ap.add_argument('--init_adapter', default='', help='S3 prefix of a saved adapter to resume from (becomes channel "adapter")')
 ap.add_argument('--max_run', type=int, default=14 * 3600)
 ap.add_argument('--name', default='ntl-qwen3-4b-lora')
 a = ap.parse_args()
@@ -47,7 +48,9 @@ sm.create_training_job(
     AlgorithmSpecification={'TrainingImage': IMAGE, 'TrainingInputMode': 'File'},
     HyperParameters={k: json.dumps(v) for k, v in hp.items()},
     InputDataConfig=[{'ChannelName': 'train', 'DataSource': {'S3DataSource': {
-        'S3DataType': 'S3Prefix', 'S3Uri': f's3://{BUCKET}/ntl-lora/data/', 'S3DataDistributionType': 'FullyReplicated'}}}],
+        'S3DataType': 'S3Prefix', 'S3Uri': f's3://{BUCKET}/ntl-lora/data/', 'S3DataDistributionType': 'FullyReplicated'}}}]
+        + ([{'ChannelName': 'adapter', 'DataSource': {'S3DataSource': {
+            'S3DataType': 'S3Prefix', 'S3Uri': a.init_adapter, 'S3DataDistributionType': 'FullyReplicated'}}}] if a.init_adapter else []),
     OutputDataConfig={'S3OutputPath': f's3://{BUCKET}/ntl-lora/output'},
     ResourceConfig={'InstanceType': a.instance, 'InstanceCount': 1, 'VolumeSizeInGB': 100},
     StoppingCondition={'MaxRuntimeInSeconds': a.max_run},
