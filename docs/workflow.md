@@ -7,8 +7,8 @@ How a notebook goes from an idea to a Kaggle submission and a commit in this rep
 1. **Author locally.** Write the notebook as an `.ipynb` file in the competition folder, named `v<N>-<description>.ipynb`. Each competition keeps one file per version.
 2. **Import into Kaggle.** In Kaggle, use *File > Import Notebook* and upload the file. Kaggle's Monaco editor does not accept injected code, so importing is the reliable way to get a full notebook into the editor.
 3. **Run.** Run all cells on Kaggle Notebooks (CPU). Check the printed local metric (OOF AUC or balanced accuracy).
-4. **Quick Save.** Use *Save Version > Quick Save* so the notebook is versioned and its output (`submission.csv` or `submission.parquet`) is stored.
-5. **Submit.** Open the saved version and use the *Submit to competition* panel. Note the public score.
+4. **Save.** Use *Save Version* so the notebook is versioned. For a code competition, turn internet off in the session before you save the version you submit (see [Lessons](#lessons)).
+5. **Submit.** Submit from the editor or the saved version. Kaggle re-runs the notebook for the submission, so wait for that run to finish. Note the public score.
 6. **Publish.** Make the notebook public when it is ready (Apache 2.0).
 7. **Log and commit.** Add one line to the results table in the competition README (version, what changed, local metric, public score, date). Commit the notebook and the README together.
 
@@ -35,3 +35,10 @@ The local metric must predict the public leaderboard, so the split must match ho
 - Columns: version, what changed, local metric, public LB, date.
 - A value that is not known yet is written as `pending`. Nothing is estimated.
 - Local metric and public score are both kept, so a gap between them is visible.
+
+## Lessons
+
+1. **Check the data path first.** Competition files are under `/kaggle/input/competitions/<slug>/`, not `/kaggle/input/<slug>/`. A wrong path fails on the first cell.
+2. **Quick Save does not keep output files for submission.** Submitting from the editor re-runs the notebook, so a 50-minute notebook means a 50-minute wait before the score appears.
+3. **LinearSVC does not scale here.** About 500k rows by 700k sparse features took more than 30 minutes per fold in a Kaggle CPU session. Use `SGDClassifier` instead.
+4. **Code competitions need internet off.** Disable internet in the session before you save the version you submit. Datasets and models must be attached as inputs.

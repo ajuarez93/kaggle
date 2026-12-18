@@ -34,20 +34,31 @@ Balanced accuracy (mean per-class recall). Code competition: no internet in the 
 - `microsoft/deberta-v3-base` mounted as a Kaggle Model input (community upload "DeBERTa-v3 Plain", base variation), so the run works with internet off.
 - 18-way sequence classification head, max length 384, batch 16, AdamW with cosine schedule, fp16 autocast, GPU T4.
 - Same grouped 5-fold split as v1; the best epoch per fold (by validation balanced accuracy) predicts the test set, averaged over folds. OOF probabilities are saved for blending.
-- First attempt with 4 epochs at lr 2e-5 was undertrained (fold 0: 0.25). Rerun with 8 epochs, lr 3e-5, warmup 6%.
+- Two runs: 4 epochs at lr 2e-5, then 8 epochs at lr 3e-5 with warmup 6%.
+- Outcome: 4 epochs at lr 2e-5 gave fold 0 best 0.2519. 8 epochs at lr 3e-5 gave fold 0 best 0.3074. Both are below the TF-IDF baseline, so the run was cancelled.
+- Lesson: with only 2,699 labelled rows the encoder cannot beat n-grams. The lever in this competition is more labelled text from the same 18 models.
 
-### v3: blend ([notebook](v3-blend-tfidf-deberta.ipynb))
-- Weighted average of the v1 and v2 probabilities; the weight is chosen on the shared grouped OOF.
+### v3: open pool + TF-IDF + SGD ([notebook](v3-open-pool-tfidf-sgd.ipynb))
+- Extra data: community dataset `crtproduction/name-that-llm-open-pool` (v23, CC BY-SA 4.0): 482,593 passages, 18 models, 87 sources, per-row fidelity weight `w`.
+- Features: TF-IDF `char_wb` 1-5 (400k) and word 1-2 (300k), fitted on pool + train + test text.
+- Model: one-vs-rest logistic regression by `SGDClassifier` (`log_loss`, `alpha=2e-6`, averaged, 25 epochs). Class-balanced sample weights: each class has the same total weight, and official rows get a 5x boost.
+- Validation: `GroupKFold(5)` by `prompt_id` on the official rows only. Pool rows are always on the training side.
+- Optional partial Sinkhorn rebalancing of the test class marginals, chosen on OOF.
+- A first attempt with `LinearSVC` was abandoned (more than 30 minutes per fold on 485k rows).
+- Status: running, results pending.
+
+### Superseded: blend of v1 and v2 ([notebook](v3-blend-tfidf-deberta.ipynb))
+- Weighted average of the v1 and v2 OOF probabilities. Superseded by the open-pool v3 because v2 did not beat v1. The file stays in the repo.
 
 ## Results
 
 | Version | What changed | Local metric (grouped OOF balanced accuracy) | Public LB | Date |
 |---|---|---|---|---|
 | v1 | TF-IDF char + word, Logistic Regression | 0.3438 | 0.339 | 2026-12-17 |
-| v2 | DeBERTa-v3-base, 8 epochs, lr 3e-5 | pending | pending | pending |
-| v3 | Blend v1 + v2 on OOF | pending | pending | pending |
+| v2 | DeBERTa-v3-base, 4 epochs lr 2e-5 (fold 0: 0.2519), then 8 epochs lr 3e-5 (fold 0: 0.3074). Cancelled | fold 0 only, below v1 | not submitted | 2026-12-17 |
+| v3 | Open pool (482,593 passages) + TF-IDF + SGD logistic regression | pending | pending | pending |
 
-Context on 2026-12-17: top public score 0.842, tenth place 0.816.
+Context on 2026-12-17: v1 ranked 8931 of about 10,100. Top public score 0.842, tenth place 0.816.
 
 ## Notes
 
@@ -57,5 +68,5 @@ Context on 2026-12-17: top public score 0.842, tenth place 0.816.
 
 - Tune `C` and the n-gram ranges with the grouped CV.
 - Add style features: passage length, punctuation counts, list and heading markers.
-- Try a linear SVM or a calibrated ensemble of the char and word models.
+- Calibrate the SGD probabilities, or ensemble separate char and word models.
 - Check for a gap between grouped CV and the public score before heavier models.

@@ -28,29 +28,40 @@ ROC AUC on the predicted probability. Local metric: out-of-fold (OOF) AUC with `
 - LightGBM, learning rate 0.05, `num_leaves=63`, early stopping (100 rounds) on fold AUC.
 - Test prediction is the mean over the 5 fold models.
 
-### v2: LightGBM + CatBoost rank blend ([notebook](v2-lgb-catboost-blend.ipynb))
+### v2: LightGBM + CatBoost rank blend, not completed ([notebook](v2-lgb-catboost-blend.ipynb))
 - 8 added features: ratio and difference features such as income per year of tenure, tenure share of career, income per job level.
 - LightGBM with learning rate 0.02 and stronger regularisation.
 - CatBoost with native categorical handling (`cat_features`), depth 7, learning rate 0.06.
 - Rank-average blend of both. The weight is chosen on OOF AUC (grid 0.0 to 1.0, step 0.1).
+- Outcome: LightGBM OOF AUC 0.83425, worse than v1. CatBoost fold 0 reached 0.83576 but took about 40 minutes per fold, so the run was cancelled before the blend.
+- Lesson: on this synthetic, nearly additive dataset, ratio features and deeper regularised trees do not help.
+
+### v3: target encoding + GLM-start boosting ([notebook](v3-te-glm-start-boosting.ipynb))
+- Features: exact-value frequency for every column; integer part and first decimal for the 11 decimal columns; hundreds digit and last two digits of `monthly_income`.
+- Nested out-of-fold target encoding (smoothing m=20) of 29 low-cardinality columns and 3 pairs: `job_role` x `department`, `job_role` x `job_level`, `work_mode` x `department`. Validation rows are encoded from training rows only; training rows use an inner 5-fold.
+- Stage A: logistic regression on logit(TE). OOF AUC 0.83323.
+- Stage B: LightGBM (6 leaves, learning rate 0.03) started from the Stage A logit through `init_score`: OOF AUC 0.83604. XGBoost depth 3: OOF AUC 0.83616.
+- Blend in logit space, weights chosen on OOF: logistic regression 0, LightGBM 0.4, XGBoost 0.6. OOF AUC 0.83628.
+- Recipe credit: community write-ups for this competition (GLM-start boosting, small trees, synthetic-data digit and frequency features).
 
 ## Results
 
 | Version | What changed | Local metric (OOF AUC) | Public LB | Date |
 |---|---|---|---|---|
 | v1 | LightGBM baseline, raw features | 0.83511 | 0.83669 | 2026-12-17 |
-| v2 | 8 ratio features, LightGBM (lr 0.02) + CatBoost, rank blend | pending | pending | pending |
+| v2 | 8 ratio features, LightGBM (lr 0.02): 0.83425. CatBoost fold 0 only (0.83576). Cancelled | 0.83425 (LightGBM only) | not submitted | 2026-12-17 |
+| v3 | Frequency/digit features, nested TE, logistic regression start, LightGBM + XGBoost logit blend | 0.83628 | pending (submitted, scoring) | 2026-12-17 |
 
 Context on 2026-12-17: v1 was at position about 1676 of 2075; the top public score was 0.84164.
 
 ## Notes
 
 - Public LB is slightly higher than OOF AUC for v1 (0.83669 vs 0.83511). The two are close, so the local split is a reliable guide.
-- The gap to the top score is about 0.005 AUC, so gains will probably come from features and model diversity, not from tuning one model.
+- The gap to the top score is about 0.005 AUC. v2 showed that ratio features and heavier models do not close it; v3 moves OOF AUC from 0.83511 to 0.83628 with frequency/digit features, target encoding and small trees.
 
 ## Next ideas
 
-- Check whether each v2 feature helps, using OOF AUC with and without it.
-- More seeds per model, and a third model family for the blend.
-- Target or frequency encoding of `job_role` for LightGBM.
-- Hyperparameter search on the strongest single model.
+- Wait for the v3 public score and compare it with its OOF AUC.
+- More seeds per model for the v3 blend.
+- Ablate the feature groups of v3 (frequency, digits, pair encodings) with OOF AUC.
+- Tune tree size and learning rate of the Stage B models.
