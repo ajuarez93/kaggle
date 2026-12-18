@@ -1,7 +1,6 @@
 """Build MLX-LM LoRA data for Name That LLM.
 
-Output: local/data/{train,valid,test}.jsonl with {"prompt": <text>, "completion": <model>} pairs
-(mlx_lm.lora chat/completions format). Validation = official train rows of a held-out set of
+Output: local/data/{train,valid,test}.jsonl in mlx_lm chat format ({"messages": [user prompt, assistant model name]}). Validation = official train rows of a held-out set of
 prompts (GroupKFold by prompt_id, fold 0); pool rows never enter validation.
 Run: python3 prepare_lora_data.py --per-class 20000
 """
@@ -35,14 +34,14 @@ def main(per_class, max_chars):
         with open(f'{OUT}/{name}.jsonl', 'w') as f:
             for _ in range(repeat):
                 for t, m in zip(df['text'], df['model']):
-                    f.write(json.dumps({'prompt': PROMPT.format(t=str(t)[:max_chars]), 'completion': ' ' + m}) + '\n')
+                    f.write(json.dumps({'messages': [{'role': 'user', 'content': PROMPT.format(t=str(t)[:max_chars])}, {'role': 'assistant', 'content': m}]}) + '\n')
     train_df = pd.concat([pool[['text', 'model']], off_tr[['text', 'model']]], ignore_index=True).sample(frac=1, random_state=42)
     dump(train_df, 'train')
     # official rows are the distribution we care about: repeat them 3x inside the training file
     with open(f'{OUT}/train.jsonl', 'a') as f:
         for _ in range(2):
             for t, m in zip(off_tr['text'], off_tr['model']):
-                f.write(json.dumps({'prompt': PROMPT.format(t=str(t)[:max_chars]), 'completion': ' ' + m}) + '\n')
+                f.write(json.dumps({'messages': [{'role': 'user', 'content': PROMPT.format(t=str(t)[:max_chars])}, {'role': 'assistant', 'content': m}]}) + '\n')
     dump(off_va, 'valid')
     dump(test.assign(model=''), 'test')
     json.dump({'classes': classes, 'per_class': per_class, 'n_train': len(train_df) + 2 * len(off_tr), 'n_valid': len(off_va),

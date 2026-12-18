@@ -1,23 +1,23 @@
 # mlx_lm.lora config — Name That LLM v4 (run: mlx_lm.lora -c lora_qwen3_4b.yaml)
-model: mlx-community/Qwen3-4B-Base-4bit        # downloaded once to ~/.cache/huggingface (≈2.5 GB)
+model: mlx-community/Qwen3-4B-4bit        # Base variant is not published for MLX; 4-bit weights, 2.1 GB, cached under HF_HOME on the external SSD
 train: true
 data: /Volumes/PortableSSD/dev/kaggle/name-that-llm/local/data
 fine_tune_type: lora
-num_layers: 24            # LoRA on the top 24 of 36 layers
+num_layers: 16            # LoRA on the top 16 of 36 layers (smoke test with 24 layers: 0.18 it/s, 16 GB peak)
 lora_parameters:
   rank: 16
   scale: 32.0
   dropout: 0.05
   keys: ["self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj", "self_attn.o_proj", "mlp.gate_proj", "mlp.up_proj", "mlp.down_proj"]
-batch_size: 4
-grad_accumulation_steps: 4   # effective batch 16
-iters: 9000                  # ≈ 1 epoch of 148k rows at effective batch 16
+batch_size: 8
+grad_accumulation_steps: 2   # effective batch 16
+iters: 4000                  # 64k examples ≈ 43% of the 148k-row file; overnight budget on the M2 Max
 learning_rate: 1.0e-4
-max_seq_length: 512
+max_seq_length: 384          # passages are ≤ 274 words; the longest get truncated
 mask_prompt: true            # loss only on the completion (the model name)
 steps_per_report: 50
 steps_per_eval: 500
-val_batches: 100
+val_batches: 25
 save_every: 500
 adapter_path: /Volumes/PortableSSD/dev/kaggle-data/adapters/ntl-qwen3-4b-lora-v4
 seed: 42
