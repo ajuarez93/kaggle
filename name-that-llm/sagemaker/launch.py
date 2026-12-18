@@ -1,0 +1,56 @@
+"""Launch the Name That LLM LoRA training job on SageMaker (boto3, profile `kaggle`, us-east-1).
+
+The installed sagemaker SDK (v3) no longer ships the classic HuggingFace estimator, so the job is created
+directly with boto3. Before running: package the code and upload it (done by this script).
+
+Run: AWS_PROFILE=kaggle python3 launch.py [--instance ml.g6e.xlarge] [--max_steps 8000]
+Logs: aws logs tail /aws/sagemaker/TrainingJobs --log-stream-name-prefix <job> --follow
+"""
+import argparse, json, os, subprocess, tarfile, time, boto3
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REGION, ACCOUNT = 'us-east-1', '117331419454'
+BUCKET = f'kaggle-ajuarez93-{ACCOUNT}'
+ROLE = f'arn:aws:iam::{ACCOUNT}:role/KaggleSageMakerExecutionRole'
+# Hugging Face PyTorch training DLC (transformers 4.55 supports Qwen3); tag listed with `aws ecr describe-images`
+IMAGE = f'763104351884.dkr.ecr.{REGION}.amazonaws.com/huggingface-pytorch-training:2.7.1-transformers4.55.0-gpu-py312-cu128-ubuntu22.04'
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--instance', default='ml.g6e.xlarge')
+ap.add_argument('--model_name', default='Qwen/Qwen3-4B-Base')
+ap.add_argument('--max_steps', type=int, default=8000)
+ap.add_argument('--batch_size', type=int, default=16)
+ap.add_argument('--eval_every', type=int, default=1000)
+ap.add_argument('--max_run', type=int, default=14 * 3600)
+ap.add_argument('--name', default='ntl-qwen3-4b-lora')
+a = ap.parse_args()
+
+sess = boto3.Session(profile_name='kaggle', region_name=REGION)
+s3, sm = sess.client('s3'), sess.client('sagemaker')
+job = f"{a.name}-{time.strftime('%Y%m%d-%H%M%S')}"
+
+code_key = f'ntl-lora/code/{job}/sourcedir.tar.gz'
+tar_path = os.path.join(HERE, 'sourcedir.tar.gz')
+with tarfile.open(tar_path, 'w:gz') as t:
+    for f in ('train_lora.py', 'requirements.txt'):
+        t.add(os.path.join(HERE, f), arcname=f)
+s3.upload_file(tar_path, BUCKET, code_key); os.remove(tar_path)
+
+hp = {'model_name': a.model_name, 'epochs': 1.0, 'batch_size': a.batch_size, 'max_len': 384, 'lr': 1e-4,
+      'eval_every': a.eval_every, 'max_steps': a.max_steps,
+      'sagemaker_program': 'train_lora.py', 'sagemaker_submit_directory': f's3://{BUCKET}/{code_key}',
+      'sagemaker_container_log_level': 20, 'sagemaker_region': REGION, 'sagemaker_job_name': job}
+sm.create_training_job(
+    TrainingJobName=job, RoleArn=ROLE,
+    AlgorithmSpecification={'TrainingImage': IMAGE, 'TrainingInputMode': 'File'},
+    HyperParameters={k: json.dumps(v) for k, v in hp.items()},
+    InputDataConfig=[{'ChannelName': 'train', 'DataSource': {'S3DataSource': {
+        'S3DataType': 'S3Prefix', 'S3Uri': f's3://{BUCKET}/ntl-lora/data/', 'S3DataDistributionType': 'FullyReplicated'}}}],
+    OutputDataConfig={'S3OutputPath': f's3://{BUCKET}/ntl-lora/output'},
+    ResourceConfig={'InstanceType': a.instance, 'InstanceCount': 1, 'VolumeSizeInGB': 100},
+    StoppingCondition={'MaxRuntimeInSeconds': a.max_run},
+    Environment={'HF_HOME': '/tmp/hf', 'TOKENIZERS_PARALLELISM': 'false'},
+    Tags=[{'Key': 'project', 'Value': 'kaggle-name-that-llm'}],
+)
+print('started job', job)
+print(f'logs: aws logs tail /aws/sagemaker/TrainingJobs --log-stream-name-prefix {job} --follow')
