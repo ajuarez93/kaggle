@@ -35,11 +35,18 @@ Harrell's C-index computed separately for `STUDYTYPE=1` (trial) and `STUDYTYPE=2
 - Rank-average blend of A and B. The weight is chosen on OOF C-index, then both models are refitted on all patients.
 - Outcome: model A gave C-index 0.5000 on every fold (constant predictions), so the `gblinear` + `survival:cox` combination did not train usefully. The chosen blend weight is 0.0 on model A, so the submission is XGBoost alone.
 
+### v2: own penalised Cox + trend features + seeded XGBoost ([notebook](v2-cox-trends-seeds.ipynb))
+- Penalised Cox proportional-hazards model implemented directly: Breslow partial likelihood with an L2 penalty, minimised with L-BFGS on standardised features; penalty chosen on OOF among 1, 5 and 20.
+- Trend features inside the Day-99 window: least-squares slope of each numeric measure against day, number of distinct assessment days, days since the last assessment.
+- XGBoost `survival:cox` averaged over 3 seeds; depth 2 vs 3 chosen on OOF.
+- Outcome: Cox OOF 0.5929 (L2=20), XGBoost depth 2 OOF 0.6292 (depth 3: 0.6260), blend with Cox weight 0.2 OOF 0.6322. Public LB 0.68, below v1. The local split (registry only) does not track the trial stratum of the hidden test, so a better OOF did not carry over.
+
 ## Results
 
 | Version | What changed | Local metric (OOF C-index, registry) | Public LB | Date |
 |---|---|---|---|---|
 | v1 | Longitudinal aggregates; linear Cox (gblinear): 0.5000 on all folds; XGBoost `survival:cox` OOF 0.6209 (folds 0.6148, 0.5848, 0.6545, 0.6220, 0.6385); blend weight 0.0 on Cox | 0.6209 | 0.69 | 2026-12-18 |
+| v2 | Own penalised Cox (0.5929) + trend features + 3-seed XGBoost depth 2 (0.6292); blend Cox 0.2 | 0.6322 | 0.68 | 2026-12-18 |
 
 The leaderboard shows two decimals. Context on 2026-12-18: top public score 0.71, most teams between 0.69 and 0.71, v1 at position about 290.
 
@@ -50,9 +57,10 @@ The leaderboard shows two decimals. Context on 2026-12-18: top public score 0.71
 - The public score (0.69) is above the local OOF C-index (0.6209). A likely reason is that the trial stratum is easier to rank, but this is not verified: the local split has no trial patients.
 - Fold scores range from 0.5848 to 0.6545, so with 1,146 patients the local metric is noisy.
 
+- v2 improved the local OOF by 0.011 and lost 0.01 on the public leaderboard. With registry-only training data, the local metric is not a reliable guide for the trial stratum; v1 stays the selected submission.
+
 ## Next ideas
 
-- A real penalised Cox model: ship `lifelines` as an attached dataset, or implement CoxNet.
-- Per-patient trend features, such as slopes within the Day-99 window.
-- Monotone constraints in the XGBoost model.
-- More seeds per model.
+- A validation scheme that imitates the study shift (for example, weight or hold out patients whose trial-specific columns are active) before trusting any OOF gain.
+- Drop the Cox component from the blend, or keep it only if it helps on such a shift-aware split.
+- Monotone constraints and fewer, more robust features in the XGBoost model.
