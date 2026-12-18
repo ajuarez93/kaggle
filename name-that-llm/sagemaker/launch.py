@@ -21,6 +21,8 @@ ap.add_argument('--model_name', default='Qwen/Qwen3-4B-Base')
 ap.add_argument('--max_steps', type=int, default=8000)
 ap.add_argument('--batch_size', type=int, default=16)
 ap.add_argument('--eval_every', type=int, default=1000)
+ap.add_argument('--stage2_steps', type=int, default=0, help='extra steps on official.jsonl only, after the pool stage')
+ap.add_argument('--stage2_lr', type=float, default=3e-5)
 ap.add_argument('--max_run', type=int, default=14 * 3600)
 ap.add_argument('--name', default='ntl-qwen3-4b-lora')
 a = ap.parse_args()
@@ -37,7 +39,7 @@ with tarfile.open(tar_path, 'w:gz') as t:
 s3.upload_file(tar_path, BUCKET, code_key); os.remove(tar_path)
 
 hp = {'model_name': a.model_name, 'epochs': 1.0, 'batch_size': a.batch_size, 'max_len': 384, 'lr': 1e-4,
-      'eval_every': a.eval_every, 'max_steps': a.max_steps,
+      'eval_every': a.eval_every, 'max_steps': a.max_steps, 'stage2_steps': a.stage2_steps, 'stage2_lr': a.stage2_lr,
       'sagemaker_program': 'train_lora.py', 'sagemaker_submit_directory': f's3://{BUCKET}/{code_key}',
       'sagemaker_container_log_level': 20, 'sagemaker_region': REGION, 'sagemaker_job_name': job}
 sm.create_training_job(
