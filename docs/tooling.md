@@ -56,8 +56,17 @@ Name That LLM v3 adds the community dataset [Name That LLM Open Pool](https://ww
 - 482,593 passages from the same 18 models, 87 sources, with a per-row fidelity weight `w`.
 - Pool rows are always on the training side. Validation uses `GroupKFold(5)` by `prompt_id` on the official rows only, so the local score stays honest.
 
+## AWS SageMaker (GPU training)
+Used in Name That LLM v4 to fine-tune Qwen3-4B-Base with LoRA when a Kaggle session or the Mac is not enough. Code is in `name-that-llm/sagemaker/`.
+- **Account:** AWS profile `kaggle`, region `us-east-1`, account 117331419454. The EC2 GPU quota is 0, but the SageMaker training quota allows 1 GPU instance (`ml.g6e.xlarge`, 1x L40S 48 GB).
+- **Launch:** `AWS_PROFILE=kaggle python3 launch.py`. It creates the Training Job with `boto3`, because the installed `sagemaker` SDK v3 has no classic estimators. It uses the Hugging Face PyTorch training DLC (transformers 4.55, PyTorch 2.7.1) and uploads the code as `sourcedir.tar.gz`.
+- **Storage:** bucket `kaggle-ajuarez93-117331419454`; data under `ntl-lora/data`, output under `ntl-lora/output`.
+- **Logs:** `aws logs tail /aws/sagemaker/TrainingJobs --log-stream-name-prefix <job> --follow`.
+- **Result:** `fetch_adapter.py --job <job>` downloads `model.tar.gz` and writes `dataset-metadata.json`. Then `kaggle datasets create -p <folder>` makes the adapter available to the inference notebook.
+- Credentials stay in the local AWS profile; none are stored in the repo.
+
 ## Kaggle Notebooks (CPU)
-Run and version the notebooks and make the submissions. Code competitions have no internet in the submission run, so everything must work from `/kaggle/input`. v2 of Name That LLM uses a GPU T4 session. Name That LLM expects `submission.parquet` with columns `id,model`.
+Run and version the notebooks and make the submissions. Code competitions have no internet in the submission run, so everything must work from `/kaggle/input`. v2 of Name That LLM uses a GPU T4 session. v4 runs inference only in the notebook (adapter and base model as inputs); training happens on SageMaker. Name That LLM expects `submission.parquet` with columns `id,model`.
 
 ## Chrome
 Used to operate the Kaggle UI: import, run, Quick Save, submit and read the leaderboard.

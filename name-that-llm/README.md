@@ -50,7 +50,20 @@ Balanced accuracy (mean per-class recall). Code competition: no internet in the 
   2. Vocabulary `TfidfVectorizer` over 485k pool rows exhausted the 19.5 GB session memory.
   3. `HashingVectorizer` over the full pool also exceeded memory (the hashed matrix was larger than 10 GB).
   4. Current version: subsample the pool to 10,000 passages per model and hash with small n-gram ranges.
-- Status: running, results pending.
+- Outcome: local grouped OOF 0.5105, public 0.438.
+
+### v4: Qwen3-4B-Base + LoRA, trained on SageMaker ([inference notebook](v4-qwen3-lora-inference.ipynb))
+- Motivation: v3 (open pool + hashed TF-IDF + SGD) scored 0.438 public. Bronze is around 0.72, and public write-ups say the lever is a decoder LLM fine-tuned on the open pool. So v4 fine-tunes `Qwen/Qwen3-4B-Base` with LoRA.
+- Data ([`local/prepare_lora_data.py`](local/prepare_lora_data.py), `--per-class 20000`): 342,012 training pairs = 20,000 open-pool passages per model, sampled by fidelity weight `w`, plus the 2,699 official train rows repeated 3x. Validation: 540 rows = `GroupKFold` fold 0 by `prompt_id` of the official train.
+- Format: chat prompt "Which language model wrote this passage? Answer with the model name only. ... Model:"; the completion is the model name. Passages are truncated to 1,500 characters.
+- Local attempt: an MLX run (`mlx-community/Qwen3-4B-4bit`, [`local/lora_qwen3_4b.yaml`](local/lora_qwen3_4b.yaml)) started on the M2 Max and was stopped to keep the Mac free. Training moved to AWS.
+- Training ([`sagemaker/`](sagemaker/)): SageMaker Training Job on `ml.g6e.xlarge` (1x NVIDIA L40S 48 GB). The EC2 GPU quota of the account is 0, but the SageMaker training quota allows 1 GPU instance. Image: Hugging Face PyTorch DLC (transformers 4.55, PyTorch 2.7.1). The job is created with boto3 because the installed `sagemaker` SDK v3 has no classic estimators.
+- Settings: bf16, gradient checkpointing, LoRA r=16, alpha=32, dropout 0.05 on the q, k, v, o, gate, up and down projections (33.0M trainable parameters, 0.81%). Loss on the completion tokens only. AdamW lr 1e-4, cosine schedule with 3% warmup, batch 16, max length 384, 8,000 steps (about 128k examples, 37% of one epoch).
+- Validation: every 1,000 steps, rank the 18 class names by summed log-probability on the 540 rows; the best checkpoint is kept.
+- Job `ntl-qwen3-4b-lora-20261218-130626` started 2026-12-18 19:21 UTC at 2.15 s/step (about 4.8 h). Training loss went from 3.91 to 0.38 in the first 200 steps.
+- Inference ([notebook](v4-qwen3-lora-inference.ipynb)): internet off. Inputs are the Kaggle Model `qwen-lm/qwen-3/transformers/4b-base` and the adapter uploaded as a Kaggle dataset. The LoRA is merged by hand (`W += alpha/r * B@A`), so `peft` is not required. For each test passage the 18 class names are scored by summed log-probability as the completion, then Sinkhorn 0.25 rebalancing as in v3, then argmax gives `submission.parquet`.
+- Ops: data mirrored to `s3://kaggle-ajuarez93-117331419454/ntl-lora/data`, output in `.../ntl-lora/output`. [`sagemaker/fetch_adapter.py`](sagemaker/fetch_adapter.py) downloads `model.tar.gz` and writes `dataset-metadata.json` for `kaggle datasets create`.
+- Status: training in progress. Validation balanced accuracy and public score pending.
 
 ### Superseded: blend of v1 and v2 ([notebook](v3-blend-tfidf-deberta.ipynb))
 - Weighted average of the v1 and v2 OOF probabilities. Superseded by the open-pool v3 because v2 did not beat v1. The file stays in the repo.
@@ -62,6 +75,7 @@ Balanced accuracy (mean per-class recall). Code competition: no internet in the 
 | v1 | TF-IDF char + word, Logistic Regression | 0.3438 | 0.339 | 2026-12-17 |
 | v2 | DeBERTa-v3-base, 4 epochs lr 2e-5 (fold 0: 0.2519), then 8 epochs lr 3e-5 (fold 0: 0.3074). Cancelled | fold 0 only, below v1 | not submitted | 2026-12-17 |
 | v3 | Open pool subsampled to 10,000 passages per model + hashed char 2-4 / word 1-2 TF-IDF + SGD logistic regression, Sinkhorn 0.25 | 0.5105 (raw 0.5005; folds 0.463, 0.478, 0.504, 0.541, 0.518) | 0.438 | 2026-12-18 |
+| v4 | Qwen3-4B-Base + LoRA (r=16) fine-tuned on 342,012 pairs (open pool 20,000 per model + official rows 3x), 8,000 steps on SageMaker `ml.g6e.xlarge`; scored by class-name log-probability, Sinkhorn 0.25 | pending (540 held-out rows, fold 0) | pending | 2026-12-18 |
 
 Context on 2026-12-17: v1 ranked 8931 of about 10,100. Top public score 0.842, tenth place 0.816.
 
@@ -76,3 +90,4 @@ Context on 2026-12-17: v1 ranked 8931 of about 10,100. Top public score 0.842, t
 - Add style features: passage length, punctuation counts, list and heading markers.
 - Calibrate the SGD probabilities, or ensemble separate char and word models.
 - Check for a gap between grouped CV and the public score before heavier models.
+- After v4: if the LoRA adapter scores well, try more steps (the run covers 37% of one epoch) or a larger base model.
