@@ -23,7 +23,7 @@ Harrell's C-index computed separately for `STUDYTYPE=1` (trial) and `STUDYTYPE=2
 
 ## Validation
 
-`StratifiedKFold(5)` on the event indicator. Train has one study type, so the local score is the plain C-index on registry rows, computed with an own implementation (lifelines convention). It cannot measure the trial stratum or the study shift. From v3 the notebook also repeats the CV 3 times (seeds 42, 7, 2026) and scores a trial-like slice of the registry (see v3). See [workflow](../docs/workflow.md#validation-rules).
+`StratifiedKFold(5)` on the event indicator. Train has one study type, so the local score is the plain C-index on registry rows, computed with an own implementation (lifelines convention). It cannot measure the trial stratum or the study shift. From v3 the notebook also repeats the CV 3 times (seeds 42, 7, 2026; 5 repeats from v4) and scores a trial-like slice of the registry (see v3). See [workflow](../docs/workflow.md#validation-rules).
 
 ## Approach
 
@@ -60,6 +60,24 @@ Harrell's C-index computed separately for `STUDYTYPE=1` (trial) and `STUDYTYPE=2
 - Outcome: public LB 0.70 (v1 0.69, v2 0.68). Submitted on 2026-12-18 from the private kernel `novartis-pfs-v3-compact-clinical-cox-study-ranks`, pushed with the Kaggle CLI (`kaggle kernels push`) instead of the browser import. Run time is about 2 minutes on Kaggle CPU.
 - The notebook also prints standardised feature differences between the trial test patients and the training registry. The public test has only 6 synthetic rows, so it printed nothing. At scoring time the log is not visible, so this diagnostic is of limited use.
 
+### v4: three-model within-study rank ensemble ([notebook](v4-three-model-study-ranks.ipynb))
+- Keeps the v3 recipe (compact clinical features, trial-like slice validation, within-study ranks) and adds three things: variant C, a CatBoost Cox model and five CV repeats.
+- Variant C = variant B minus the adverse-event burden columns (`SAECOUNT`, `CTCCOUNT`, `SAESOC_*`, `CTCSOC_*`, `AEACNRIB`), 86 features. Idea: these columns may describe reporting intensity (care setting) rather than the patient.
+- Third model: CatBoost with loss Cox (depth 3, learning rate 0.03, l2 5, 3 seeds, early stopping 150). Rounds: XGBoost 194 (B) / 200 (C), CatBoost 310 (B) / 290 (C).
+- Validation: same frame as v3 with 5 CV repeats (seeds 42, 7, 2026, 11, 101). Fold SD is about 0.027.
+- Blend: weights over Cox, XGBoost and CatBoost chosen on the simplex grid (step 0.1) by the sum of the full and slice C-index. The final prediction is ranked within each `STUDYTYPE`.
+- CV results (full registry OOF / trial-like slice):
+
+| Variant | L2 | Cox | XGBoost | CatBoost | Blend (cox / xgb / cb weights) |
+|---|---|---|---|---|---|
+| B | 5 | 0.6037 / 0.6040 | 0.6299 / 0.6322 | 0.6235 / 0.6112 | 0.6319 / 0.6332 (0.2 / 0.7 / 0.1, chosen) |
+| B | 20 | 0.6069 / 0.6054 | 0.6299 / 0.6322 | 0.6235 / 0.6112 | 0.6327 / 0.6324 (0.2 / 0.6 / 0.2) |
+| C | 5 | 0.6152 / 0.6103 | 0.6292 / 0.6301 | 0.6225 / 0.6112 | 0.6328 / 0.6313 (0.2 / 0.7 / 0.1) |
+| C | 20 | 0.6168 / 0.6100 | 0.6292 / 0.6301 | 0.6225 / 0.6112 | 0.6327 / 0.6309 |
+
+- Outcome: equal to v3 (0.6318 / 0.6342) within noise. CatBoost is weaker than XGBoost and gets only 10% weight. Dropping the adverse-event burden does not help the slice.
+- Not submitted: a submission would only measure noise at two decimals. v3 stays the selected submission.
+
 ## Results
 
 | Version | What changed | Local metric (OOF C-index, registry) | Public LB | Date |
@@ -67,8 +85,9 @@ Harrell's C-index computed separately for `STUDYTYPE=1` (trial) and `STUDYTYPE=2
 | v1 | Longitudinal aggregates; linear Cox (gblinear): 0.5000 on all folds; XGBoost `survival:cox` OOF 0.6209 (folds 0.6148, 0.5848, 0.6545, 0.6220, 0.6385); blend weight 0.0 on Cox | 0.6209 | 0.69 | 2026-12-18 |
 | v2 | Own penalised Cox (0.5929) + trend features + 3-seed XGBoost depth 2 (0.6292); blend Cox 0.2 | 0.6322 | 0.68 | 2026-12-18 |
 | v3 (selected) | Compact clinical features (variant B, 123), own Cox L2=5 + 3-seed XGBoost depth 2; blend Cox 0.1; ranks within each `STUDYTYPE`. Trial-like slice 0.6342 | 0.6318 | 0.70 | 2026-12-18 |
+| v4 | Variant C (86 features, no adverse-event burden) added; CatBoost Cox as third model; 5 CV repeats; 3-model blend 0.2 / 0.7 / 0.1 on variant B l2=5. Trial-like slice 0.6332 | 0.6319 | not submitted | 2026-12-18 |
 
-The leaderboard shows two decimals. Context on 2026-12-18: top public score 0.71, most teams between 0.69 and 0.71, v1 at position about 290. v3 (0.70) is the selected submission.
+The leaderboard shows two decimals. Context on 2026-12-18: top public score 0.71, most teams between 0.69 and 0.71, v1 at position about 290. v3 (0.70) is the selected submission; v4 was not submitted.
 
 ## Notes
 
@@ -86,6 +105,6 @@ The leaderboard shows two decimals. Context on 2026-12-18: top public score 0.71
 - A validation scheme that imitates the study shift (for example, weight or hold out patients whose trial-specific columns are active) before trusting any OOF gain.
 - Drop the Cox component from the blend, or keep it only if it helps on such a shift-aware split.
 - Monotone constraints and fewer, more robust features in the XGBoost model.
-- A third model in the within-study rank ensemble: shallow CatBoost Cox, or TabPFN from offline wheels.
-- More CV repeats, since fold SD (about 0.022-0.025) is larger than most OOF differences.
-- Test whether adverse-event counts (`SAECOUNT`/`CTCCOUNT`) also behave like care-setting features.
+- TabPFN v2 from offline wheels, as a model with a different inductive bias.
+- Target encoding of the `MHSOC` / `CMATC` code groups.
+- More CV repeats are not the lever: v4 went from 3 to 5 repeats and the differences stayed inside the noise.

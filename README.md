@@ -12,7 +12,7 @@ Notebooks and pipelines for the Kaggle competitions I take part in, one folder p
 |---|---|---|---|---|---|
 | [Playground Series S6E12: Predicting Employee Attrition](https://www.kaggle.com/competitions/playground-series-s6e12) | [`playground-series-s6e12/`](playground-series-s6e12/) | 2026-12-31 | ROC AUC | 0.83791 (v3) | Active. v2 did not improve on v1. v3 (target-encoding GLM-start boosting) improved the public score from 0.83669 to 0.83791 |
 | [Name That LLM](https://www.kaggle.com/competitions/name-that-llm) | [`name-that-llm/`](name-that-llm/) | 2027-01-13 | Balanced accuracy | 0.438 (v3) | Active. v3 (open pool + hashed TF-IDF + SGD) scored 0.438; v2 DeBERTa did not beat v1. v4 (Qwen3-4B-Base + LoRA on SageMaker) is training, score pending |
-| [Novartis - Breast Cancer Progression Prediction](https://www.kaggle.com/competitions/novartis-breastcancer) | [`novartis-breastcancer/`](novartis-breastcancer/) | 2027-03-18 | Stratified C-index (Harrell) | 0.70 (v3) | Active. v1 (aggregates + XGBoost survival:cox) scored 0.69, v2 (trend features) 0.68. v3 (compact clinical Cox + XGBoost, ranks within study type) scored 0.70 |
+| [Novartis - Breast Cancer Progression Prediction](https://www.kaggle.com/competitions/novartis-breastcancer) | [`novartis-breastcancer/`](novartis-breastcancer/) | 2027-03-18 | Stratified C-index (Harrell) | 0.70 (v3) | Active. v1 (aggregates + XGBoost survival:cox) scored 0.69, v2 (trend features) 0.68. v3 (compact clinical Cox + XGBoost, ranks within study type) scored 0.70. v4 (three-model ensemble, CatBoost added) equals v3 within noise and was not submitted |
 
 ## How this repo is organised
 
@@ -38,7 +38,10 @@ kaggle/
 │   └── sagemaker/                        SageMaker training launcher and adapter fetch for v4
 └── novartis-breastcancer/
     ├── README.md
-    └── v1-cox-xgb-survival.ipynb
+    ├── v1-cox-xgb-survival.ipynb
+    ├── v2-cox-trends-seeds.ipynb
+    ├── v3-compact-clinical-cox.ipynb
+    └── v4-three-model-study-ranks.ipynb
 ```
 
 - One folder per competition, named after the Kaggle competition slug.
