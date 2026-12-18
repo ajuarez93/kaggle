@@ -10,8 +10,9 @@ Notebooks and pipelines for the Kaggle competitions I take part in, one folder p
 
 | Competition | Folder | Deadline | Metric | Best public score | Status |
 |---|---|---|---|---|---|
-| [Playground Series S6E12: Predicting Employee Attrition](https://www.kaggle.com/competitions/playground-series-s6e12) | [`playground-series-s6e12/`](playground-series-s6e12/) | 2026-12-31 | ROC AUC | 0.83669 (v1) | Active. v2 did not improve on v1. v3 (target-encoding GLM-start boosting) submitted, public score pending |
+| [Playground Series S6E12: Predicting Employee Attrition](https://www.kaggle.com/competitions/playground-series-s6e12) | [`playground-series-s6e12/`](playground-series-s6e12/) | 2026-12-31 | ROC AUC | 0.83791 (v3) | Active. v2 did not improve on v1. v3 (target-encoding GLM-start boosting) improved the public score from 0.83669 to 0.83791 |
 | [Name That LLM](https://www.kaggle.com/competitions/name-that-llm) | [`name-that-llm/`](name-that-llm/) | 2027-01-13 | Balanced accuracy | 0.339 (v1) | Active. v2 (DeBERTa) did not beat v1. v3 (open pool + SGD) running, results pending |
+| [Novartis - Breast Cancer Progression Prediction](https://www.kaggle.com/competitions/novartis-breastcancer) | [`novartis-breastcancer/`](novartis-breastcancer/) | 2027-03-18 | Stratified C-index (Harrell) | 0.69 (v1) | Active. v1 (longitudinal aggregates + XGBoost survival:cox) submitted |
 
 ## How this repo is organised
 
@@ -26,12 +27,15 @@ kaggle/
 │   ├── v1-lgbm-baseline.ipynb
 │   ├── v2-lgb-catboost-blend.ipynb
 │   └── v3-te-glm-start-boosting.ipynb
-└── name-that-llm/
+├── name-that-llm/
+│   ├── README.md
+│   ├── v1-tfidf-logreg.ipynb
+│   ├── v2-deberta-v3-base.ipynb
+│   ├── v3-blend-tfidf-deberta.ipynb      superseded by the open-pool v3
+│   └── v3-open-pool-tfidf-sgd.ipynb
+└── novartis-breastcancer/
     ├── README.md
-    ├── v1-tfidf-logreg.ipynb
-    ├── v2-deberta-v3-base.ipynb
-    ├── v3-blend-tfidf-deberta.ipynb      superseded by the open-pool v3
-    └── v3-open-pool-tfidf-sgd.ipynb
+    └── v1-cox-xgb-survival.ipynb
 ```
 
 - One folder per competition, named after the Kaggle competition slug.

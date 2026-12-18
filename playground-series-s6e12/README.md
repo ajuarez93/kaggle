@@ -50,18 +50,18 @@ ROC AUC on the predicted probability. Local metric: out-of-fold (OOF) AUC with `
 |---|---|---|---|---|
 | v1 | LightGBM baseline, raw features | 0.83511 | 0.83669 | 2026-12-17 |
 | v2 | 8 ratio features, LightGBM (lr 0.02): 0.83425. CatBoost fold 0 only (0.83576). Cancelled | 0.83425 (LightGBM only) | not submitted | 2026-12-17 |
-| v3 | Frequency/digit features, nested TE, logistic regression start, LightGBM + XGBoost logit blend | 0.83628 | pending (submitted, scoring) | 2026-12-17 |
+| v3 | Frequency/digit features, nested TE, logistic regression start, LightGBM + XGBoost logit blend | 0.83628 | 0.83791 | 2026-12-17 |
 
-Context on 2026-12-17: v1 was at position about 1676 of 2075; the top public score was 0.84164.
+Context on 2026-12-17: v1 was at position about 1676 of 2075; the top public score was 0.84164. v3 improved the public score from 0.83669 to 0.83791.
 
 ## Notes
 
 - Public LB is slightly higher than OOF AUC for v1 (0.83669 vs 0.83511). The two are close, so the local split is a reliable guide.
+- The CV-to-LB gap stayed consistent: public LB minus OOF AUC is +0.0016 for v3 (0.83791 vs 0.83628) and +0.0016 for v1 (0.83669 vs 0.83511). Local OOF AUC therefore tracks the leaderboard.
 - The gap to the top score is about 0.005 AUC. v2 showed that ratio features and heavier models do not close it; v3 moves OOF AUC from 0.83511 to 0.83628 with frequency/digit features, target encoding and small trees.
 
 ## Next ideas
 
-- Wait for the v3 public score and compare it with its OOF AUC.
 - More seeds per model for the v3 blend.
 - Ablate the feature groups of v3 (frequency, digits, pair encodings) with OOF AUC.
 - Tune tree size and learning rate of the Stage B models.

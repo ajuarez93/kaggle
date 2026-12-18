@@ -40,11 +40,16 @@ Balanced accuracy (mean per-class recall). Code competition: no internet in the 
 
 ### v3: open pool + TF-IDF + SGD ([notebook](v3-open-pool-tfidf-sgd.ipynb))
 - Extra data: community dataset `crtproduction/name-that-llm-open-pool` (v23, CC BY-SA 4.0): 482,593 passages, 18 models, 87 sources, per-row fidelity weight `w`.
-- Features: TF-IDF `char_wb` 1-5 (400k) and word 1-2 (300k), fitted on pool + train + test text.
+- Features: hashed `char_wb` 2-4 grams (2^19 features) and word 1-2 grams (2^18 features) with `HashingVectorizer`, then `TfidfTransformer`.
+- Pool subsample: 10,000 passages per model (180,000 pool rows in total), weighted by the fidelity weight `w`.
 - Model: one-vs-rest logistic regression by `SGDClassifier` (`log_loss`, `alpha=2e-6`, averaged, 25 epochs). Class-balanced sample weights: each class has the same total weight, and official rows get a 5x boost.
 - Validation: `GroupKFold(5)` by `prompt_id` on the official rows only. Pool rows are always on the training side.
 - Optional partial Sinkhorn rebalancing of the test class marginals, chosen on OOF.
-- A first attempt with `LinearSVC` was abandoned (more than 30 minutes per fold on 485k rows).
+- Iterations before the current version ran:
+  1. `LinearSVC` on 485k rows was abandoned (more than 30 minutes per fold).
+  2. Vocabulary `TfidfVectorizer` over 485k pool rows exhausted the 19.5 GB session memory.
+  3. `HashingVectorizer` over the full pool also exceeded memory (the hashed matrix was larger than 10 GB).
+  4. Current version: subsample the pool to 10,000 passages per model and hash with small n-gram ranges.
 - Status: running, results pending.
 
 ### Superseded: blend of v1 and v2 ([notebook](v3-blend-tfidf-deberta.ipynb))
@@ -62,6 +67,7 @@ Context on 2026-12-17: v1 ranked 8931 of about 10,100. Top public score 0.842, t
 
 ## Notes
 
+- Kaggle CPU sessions have 19.5 GB RAM. About 500k documents do not fit with large n-gram ranges, so v3 subsamples the pool and hashes.
 - Per-class recall is printed in the notebook to show which models are confused with each other.
 
 ## Next ideas
