@@ -27,7 +27,7 @@ For example `/kaggle/input/competitions/playground-series-s6e12/train.csv`. This
 The local metric must predict the public leaderboard, so the split must match how the test set was built.
 
 - **Tabular, i.i.d. rows (Playground S6E12):** `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)`. Stratifying keeps the positive rate (17.8%) equal in every fold. The metric is out-of-fold (OOF) ROC AUC over all train rows. Test predictions are the mean over the fold models. Reuse the same fold indices when comparing or blending models.
-- **Novartis (survival):** `StratifiedKFold(5)` on the event indicator `PROGRESS`, so each fold keeps the event rate (52.9%). The metric is Harrell's C-index. Train has only registry patients (`STUDYTYPE=2`); the hidden test also has trial patients, so the local score is not a full copy of the public metric.
+- **Novartis (survival):** `StratifiedKFold(5)` on the event indicator `PROGRESS`, so each fold keeps the event rate (52.9%). The metric is Harrell's C-index. Train has only registry patients (`STUDYTYPE=2`); the hidden test also has trial patients, so the local score is not a full copy of the public metric. From v3 a trial-like slice of the registry (first ECOG 0-1, dominant regimen, follow-up censored at 38 months) is scored too.
 - **Name That LLM:** `GroupKFold(n_splits=5)` with `groups=prompt_id`. The hidden test passages answer prompts that are not in train. A random split would put passages of the same prompt in both train and validation. The model would then learn prompt topic words and the local score would be too high. Grouping by prompt removes that leak and mimics the real test setup.
 
 ## Result logging

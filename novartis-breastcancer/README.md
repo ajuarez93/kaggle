@@ -23,7 +23,7 @@ Harrell's C-index computed separately for `STUDYTYPE=1` (trial) and `STUDYTYPE=2
 
 ## Validation
 
-`StratifiedKFold(5)` on the event indicator. Train has one study type, so the local score is the plain C-index on registry rows, computed with an own implementation (lifelines convention). It cannot measure the trial stratum or the study shift. See [workflow](../docs/workflow.md#validation-rules).
+`StratifiedKFold(5)` on the event indicator. Train has one study type, so the local score is the plain C-index on registry rows, computed with an own implementation (lifelines convention). It cannot measure the trial stratum or the study shift. From v3 the notebook also repeats the CV 3 times (seeds 42, 7, 2026) and scores a trial-like slice of the registry (see v3). See [workflow](../docs/workflow.md#validation-rules).
 
 ## Approach
 
@@ -41,14 +41,34 @@ Harrell's C-index computed separately for `STUDYTYPE=1` (trial) and `STUDYTYPE=2
 - XGBoost `survival:cox` averaged over 3 seeds; depth 2 vs 3 chosen on OOF.
 - Outcome: Cox OOF 0.5929 (L2=20), XGBoost depth 2 OOF 0.6292 (depth 3: 0.6260), blend with Cox weight 0.2 OOF 0.6322. Public LB 0.68, below v1. The local split (registry only) does not track the trial stratum of the hidden test, so a better OOF did not carry over.
 
+### v3: compact clinical Cox + trial-like validation + within-study ranks ([notebook](v3-compact-clinical-cox.ipynb))
+- Motivation: v2 improved the registry-only OOF (0.6209 to 0.6322) but dropped on the public board (0.69 to 0.68). A research pass over public repos and notebooks (titles only for the 0.71 notebooks, plus one ablation repo) pointed the same way: compact clinical Cox models beat longitudinal aggregates on the public board, visit-summary features hurt CV folds, and the metric is a C-index per `STUDYTYPE`, so only within-study ranks matter. Hypothesis: visit counts, trends, "days since last" and missingness counts describe the care setting and do not transfer to the trial stratum.
+- Features: the baseline columns minus the high-level-group indicators (`SAEHLG`, `CTCHLG`, `MHHLG`). From the longitudinal tables only patient attributes are kept: first, max and last ECOG; first and last EORTC scores (`SCORE1`-`SCORE5`); last weight, height, BMI; first systolic BP and heart rate; prior-medication counts, settings, drug classes, response and reason; prior radiotherapy counts and settings; prior surgery counts and residual disease. Plus years since diagnosis from `STAGEINITDAY`. No visit counts, trends, "days since last" or missingness counts.
+- Two variants: A (145 features, includes `THERAPY*`/`CMATC*`/`CMCOUNT` and the `has_<table>` flags) and B (123 features, without those). 62 constant columns are dropped.
+- Validation: `StratifiedKFold(5)` on the event indicator, 3 repeats (seeds 42, 7, 2026). A second view, the "trial-like slice" of the registry: first ECOG 0-1 and `THERAPY2 == 1` (the dominant regimen, 76% of train), follow-up censored at 1,155 days (38 months). It has 809 patients and an event rate of 0.429 after censoring. Fold SD is about 0.022-0.025.
+- Models: own penalised Breslow Cox (L-BFGS, L2 in {5, 20}) and XGBoost `survival:cox` (depth 2, learning rate 0.02, `min_child_weight` 10, subsample 0.8, colsample 0.5, lambda 5, 3 seeds, early stopping 150). Rank-average with the weight chosen on OOF. The final prediction is ranked within each `STUDYTYPE` of the test set.
+- CV results (full registry OOF / trial-like slice):
+
+| Variant | L2 | Cox | XGBoost | Blend (cox weight) |
+|---|---|---|---|---|
+| A | 5 | 0.6008 / 0.5973 | 0.6311 / 0.6297 | 0.6321 / 0.6310 |
+| A | 20 | 0.6046 / 0.5996 | 0.6311 / 0.6297 | 0.6324 / 0.6311 |
+| B | 5 | 0.6035 / 0.6035 | 0.6306 / 0.6330 | 0.6318 / 0.6342 (0.1, chosen) |
+| B | 20 | 0.6074 / 0.6054 | 0.6306 / 0.6330 | 0.6320 / 0.6340 |
+
+- Choice: variant B, L2=5, Cox weight 0.1, chosen by the slice first and the full OOF second. XGBoost ran 226 rounds (x1.1 for the full fit).
+- Outcome: public LB 0.70 (v1 0.69, v2 0.68). Submitted on 2026-12-18 from the private kernel `novartis-pfs-v3-compact-clinical-cox-study-ranks`, pushed with the Kaggle CLI (`kaggle kernels push`) instead of the browser import. Run time is about 2 minutes on Kaggle CPU.
+- The notebook also prints standardised feature differences between the trial test patients and the training registry. The public test has only 6 synthetic rows, so it printed nothing. At scoring time the log is not visible, so this diagnostic is of limited use.
+
 ## Results
 
 | Version | What changed | Local metric (OOF C-index, registry) | Public LB | Date |
 |---|---|---|---|---|
 | v1 | Longitudinal aggregates; linear Cox (gblinear): 0.5000 on all folds; XGBoost `survival:cox` OOF 0.6209 (folds 0.6148, 0.5848, 0.6545, 0.6220, 0.6385); blend weight 0.0 on Cox | 0.6209 | 0.69 | 2026-12-18 |
 | v2 | Own penalised Cox (0.5929) + trend features + 3-seed XGBoost depth 2 (0.6292); blend Cox 0.2 | 0.6322 | 0.68 | 2026-12-18 |
+| v3 (selected) | Compact clinical features (variant B, 123), own Cox L2=5 + 3-seed XGBoost depth 2; blend Cox 0.1; ranks within each `STUDYTYPE`. Trial-like slice 0.6342 | 0.6318 | 0.70 | 2026-12-18 |
 
-The leaderboard shows two decimals. Context on 2026-12-18: top public score 0.71, most teams between 0.69 and 0.71, v1 at position about 290.
+The leaderboard shows two decimals. Context on 2026-12-18: top public score 0.71, most teams between 0.69 and 0.71, v1 at position about 290. v3 (0.70) is the selected submission.
 
 ## Notes
 
@@ -57,10 +77,15 @@ The leaderboard shows two decimals. Context on 2026-12-18: top public score 0.71
 - The public score (0.69) is above the local OOF C-index (0.6209). A likely reason is that the trial stratum is easier to rank, but this is not verified: the local split has no trial patients.
 - Fold scores range from 0.5848 to 0.6545, so with 1,146 patients the local metric is noisy.
 
-- v2 improved the local OOF by 0.011 and lost 0.01 on the public leaderboard. With registry-only training data, the local metric is not a reliable guide for the trial stratum; v1 stays the selected submission.
+- v2 improved the local OOF by 0.011 and lost 0.01 on the public leaderboard. With registry-only training data, the local metric is not a reliable guide for the trial stratum.
+- v3 used fewer, clinical features and transferred better than the roughly 400 aggregates of v2. Local OOF was flat (0.6318 vs 0.6322) while the public score rose 0.02 over v2, so OOF differences below 0.01 do not decide anything.
+- The trial-like slice ranked variant B above A, which matches the public result. v3 is the selected submission.
 
 ## Next ideas
 
 - A validation scheme that imitates the study shift (for example, weight or hold out patients whose trial-specific columns are active) before trusting any OOF gain.
 - Drop the Cox component from the blend, or keep it only if it helps on such a shift-aware split.
 - Monotone constraints and fewer, more robust features in the XGBoost model.
+- A third model in the within-study rank ensemble: shallow CatBoost Cox, or TabPFN from offline wheels.
+- More CV repeats, since fold SD (about 0.022-0.025) is larger than most OOF differences.
+- Test whether adverse-event counts (`SAECOUNT`/`CTCCOUNT`) also behave like care-setting features.
