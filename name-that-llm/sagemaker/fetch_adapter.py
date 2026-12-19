@@ -21,7 +21,7 @@ os.makedirs(a.out, exist_ok=True)
 tgz = os.path.join(a.out, 'model.tar.gz')
 s3.download_file(bucket, key, tgz)
 with tarfile.open(tgz) as t:
-    t.extractall(a.out, filter='data')
+    t.extractall(a.out)
 os.remove(tgz)
 json.dump({'title': 'Name That LLM: Qwen3-4B-Base LoRA adapter (v4)', 'id': f'ajuarez93/{a.slug}',
            'licenses': [{'name': 'apache-2.0'}]}, open(os.path.join(a.out, 'dataset-metadata.json'), 'w'), indent=1)
