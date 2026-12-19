@@ -28,6 +28,7 @@ Submission: CSV `id,program`. One invalid program rejects the whole file.
 |---|---|
 | `validate.py` | Exact validator and scorer. `python3 validate.py puzzles.csv submission.csv` |
 | `merge.py` | Collects public programs, picks the shortest valid one per puzzle, polishes, re-validates and writes the CSV. `python3 merge.py puzzles.csv DATASETS_DIR submission.csv` |
+| `optimize.py` | Exact DAG optimiser (node removal, multi-consumer and cone rebuilds, depth <= 3). See section below. |
 | `submission.csv` | Output (git-ignored, like all CSVs in this repo). |
 
 Data lives outside the repo, on the external SSD:
@@ -76,6 +77,43 @@ share-alike) and georgymamarin/santa-2026-two-program-lineages (licence "other")
 - Three sources reach the best length on all 1,000 puzzles (ishankarnick, ozertuu, sefacicek46
   hyperwalk); no source has a best program that no other source has. The file uses
   alexchilton (CC0) for 928 puzzles and ishankarnick (Apache-2.0) for 72.
+
+## Own search: optimize.py (2026-12-18/19, result: 0 instructions)
+
+Goal: win at least 1 instruction to drop below the 195-team tie at 124,309 (bronze cutoff).
+
+Analysis. Overhead = instructions minus distinct targets not in the start values:
+97,411 of 124,309. 907 puzzles have overhead > 20; the worst are puzzles with 31-32
+targets near 1e18 built from 1-5 small start values (about 8 instructions per target).
+
+Method (`optimize.py`, exact, every candidate re-validated with `validate.check_program`):
+the program becomes a DAG (one node per instruction). For each node it tries
+
+1. remove the node and rebuild each consumer with one instruction (or reuse an equal value);
+2. remove a node with 2-5 consumers plus the ancestors used only by them, and rebuild each
+   consumer with up to 3 instructions, kept only if the total is smaller;
+3. rebuild a node together with its private cone (ancestors used only by it) with fewer
+   instructions, search depth up to 3 (meet in the middle: invert the last operation and
+   look up a hash of all one-instruction values).
+
+Operands may be any value that does not depend on the removed nodes, including values that
+the original program computes later; the result is re-sorted topologically and
+re-allocated to 48 registers. A self-test with an injected redundant 3-instruction
+sequence is removed correctly (-2).
+
+Input: all 2,783 distinct valid public programs of best length (2,044) or best + 1 (739)
+from the allowed datasets, not only the submitted one.
+
+Runs: private Kaggle CPU kernels `ajuarez93/santa-2026-dag-optimiser-shard-{0,1,2}`
+(4 cores each), inputs in private dataset `ajuarez93/santa-2026-opt-inputs`. Wave 1
+(2 shards, depth 3 cones, depth 2 multi) and wave 2 (3 shards, depth 3 everywhere, all jobs
+finished, about 15-20 min per shard).
+
+Result: **0 instructions gained** on every family and every variant; merged output still
+124,309, 0 invalid. The public frontier is already a local optimum for these neighbourhoods
+(depth <= 3 rebuilds of single nodes, multi-consumer nodes and private cones). A gain needs
+larger moves (rebuilding several targets jointly, depth 4+, or LNS/CP-SAT over whole puzzles).
+`submission_v2.csv` was not written because it would be identical to `submission.csv`.
 
 ## Limitations
 

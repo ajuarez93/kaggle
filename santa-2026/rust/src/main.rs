@@ -1,0 +1,940 @@
+// elf_lns: large-neighbourhood search for Kaggle Santa 2026 (The Elf Calculator).
+// Program = straight-line program (SSA DAG of values). Move: remove a connected set D of k
+// instructions, re-synthesise every value the rest of the program still needs (plus targets
+// produced only inside D) in <= k-1 steps from the live pool, by greedy direct production
+// plus meet-in-the-middle over one-step forward values (F1) and backward inverses of targets.
+// Every accepted program is re-checked by an exact simulator with validate.py semantics.
+use std::collections::HashSet;
+use std::io::Write;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
+
+const NREG: usize = 48;
+const OPS: [char; 4] = ['+', '-', '*', '/'];
+
+// ---------------- fast open-addressing set u64 -> u32 (key 0 = empty; values are >= 1) ------
+struct VMap {
+    keys: Vec<u64>,
+    vals: Vec<u32>,
+    bits: u32,
+    mask: usize,
+    list: Vec<u64>,
+}
+impl VMap {
+    fn new(n: usize) -> VMap {
+        let mut bits = 4;
+        while (1usize << bits) < n * 2 + 8 {
+            bits += 1;
+        }
+        VMap { keys: vec![0; 1 << bits], vals: vec![0; 1 << bits], bits, mask: (1 << bits) - 1, list: Vec::new() }
+    }
+    #[inline]
+    fn slot(&self, k: u64) -> usize {
+        (k.wrapping_mul(0x9E3779B97F4A7C15) >> (64 - self.bits)) as usize
+    }
+    fn clear(&mut self) {
+        if self.list.len() * 4 > self.keys.len() {
+            self.keys.iter_mut().for_each(|k| *k = 0);
+        } else {
+            let mut slots = Vec::with_capacity(self.list.len());
+            for &k in &self.list {
+                let mut s = self.slot(k);
+                while self.keys[s] != k {
+                    s = (s + 1) & self.mask;
+                }
+                slots.push(s);
+            }
+            for s in slots {
+                self.keys[s] = 0;
+            }
+        }
+        self.list.clear();
+    }
+    #[inline]
+    fn insert(&mut self, k: u64, v: u32) {
+        let mut s = self.slot(k);
+        loop {
+            let kk = self.keys[s];
+            if kk == 0 {
+                self.keys[s] = k;
+                self.vals[s] = v;
+                self.list.push(k);
+                return;
+            }
+            if kk == k {
+                return;
+            }
+            s = (s + 1) & self.mask;
+        }
+    }
+    #[inline]
+    fn get(&self, k: u64) -> Option<u32> {
+        let mut s = self.slot(k);
+        loop {
+            let kk = self.keys[s];
+            if kk == k {
+                return Some(self.vals[s]);
+            }
+            if kk == 0 {
+                return None;
+            }
+            s = (s + 1) & self.mask;
+        }
+    }
+    #[inline]
+    fn has(&self, k: u64) -> bool {
+        k != 0 && self.get(k).is_some()
+    }
+}
+
+#[inline]
+fn apply(op: u8, a: u64, b: u64, lim: u64) -> Option<u64> {
+    let v = match op {
+        0 => a.checked_add(b)?,
+        1 => {
+            if a > b {
+                a - b
+            } else {
+                return None;
+            }
+        }
+        2 => {
+            let p = a as u128 * b as u128;
+            if p > lim as u128 {
+                return None;
+            }
+            p as u64
+        }
+        _ => {
+            if b == 0 || a % b != 0 {
+                return None;
+            }
+            a / b
+        }
+    };
+    if v >= 1 && v <= lim {
+        Some(v)
+    } else {
+        None
+    }
+}
+
+// The 6 ways value a combines with some other value x to give t: returns candidate x and the
+// instruction (op, left, right) as values. Used both for "is t one step from the pool" and
+// for backward inverses.
+#[inline]
+fn inverses(t: u64, a: u64, lim: u64, out: &mut [(u64, u8, u64, u64); 6]) -> usize {
+    let mut n = 0;
+    if t > a {
+        out[n] = (t - a, 0, a, t - a);
+        n += 1;
+    } // a + x
+    if a > t {
+        out[n] = (a - t, 1, a, a - t);
+        n += 1;
+    } // a - x
+    if let Some(x) = t.checked_add(a) {
+        if x <= lim {
+            out[n] = (x, 1, x, a);
+            n += 1;
+        }
+    } // x - a
+    if t % a == 0 {
+        out[n] = (t / a, 2, a, t / a);
+        n += 1;
+    } // a * x
+    if a % t == 0 {
+        out[n] = (a / t, 3, a, a / t);
+        n += 1;
+    } // a / x
+    let p = t as u128 * a as u128;
+    if p <= lim as u128 {
+        out[n] = (p as u64, 3, p as u64, a);
+        n += 1;
+    } // x / a
+    n
+}
+
+type Step = (u8, u64, u64, u64); // op, left value, right value, result
+
+struct Solver<'a> {
+    lim: u64,
+    base: &'a [u64],
+    set: &'a VMap,
+    extra: Vec<u64>,
+    f1: VMap,
+    f1_built: bool,
+    work: u64,
+    work_cap: u64,
+}
+
+impl<'a> Solver<'a> {
+    #[inline]
+    fn has(&self, x: u64) -> bool {
+        self.set.has(x) || self.extra.contains(&x)
+    }
+    #[inline]
+    fn step_with(&self, a: u64, t: u64) -> Option<Step> {
+        let mut buf = [(0u64, 0u8, 0u64, 0u64); 6];
+        let n = inverses(t, a, self.lim, &mut buf);
+        for &(x, op, l, r) in &buf[..n] {
+            if self.has(x) {
+                return Some((op, l, r, t));
+            }
+        }
+        None
+    }
+    fn direct(&mut self, t: u64) -> Option<Step> {
+        self.work += self.base.len() as u64;
+        for &a in self.base.iter() {
+            if let Some(s) = self.step_with(a, t) {
+                return Some(s);
+            }
+        }
+        for i in 0..self.extra.len() {
+            let a = self.extra[i];
+            if let Some(s) = self.step_with(a, t) {
+                return Some(s);
+            }
+        }
+        None
+    }
+    fn build_f1(&mut self) {
+        if self.f1_built {
+            return;
+        }
+        self.f1_built = true;
+        self.f1.clear();
+        let b = self.base;
+        let lim = self.lim;
+        self.work += (b.len() * b.len()) as u64 / 2;
+        for i in 0..b.len() {
+            let x = b[i];
+            for j in i..b.len() {
+                let y = b[j];
+                if let Some(v) = x.checked_add(y) {
+                    if v <= lim {
+                        self.f1.insert(v, 0);
+                    }
+                }
+                if x != y {
+                    self.f1.insert(if x > y { x - y } else { y - x }, 0);
+                }
+                let p = x as u128 * y as u128;
+                if p <= lim as u128 {
+                    self.f1.insert(p as u64, 0);
+                }
+                if x % y == 0 && x != y {
+                    self.f1.insert(x / y, 0);
+                }
+                if y % x == 0 && x != y {
+                    self.f1.insert(y / x, 0);
+                }
+            }
+        }
+    }
+    #[inline]
+    fn in_f1(&self, x: u64) -> bool {
+        if self.f1.has(x) {
+            return true;
+        }
+        for &e in &self.extra {
+            if self.step_with(e, x).is_some() {
+                return true;
+            }
+        }
+        false
+    }
+
+    // Produce all of r within s steps. Returns the steps in order.
+    fn solve(&mut self, r_in: &[u64], s: usize, depth: usize) -> Option<Vec<Step>> {
+        if self.work > self.work_cap {
+            return None;
+        }
+        let mark = self.extra.len();
+        let mut r: Vec<u64> = r_in.iter().copied().filter(|&t| !self.has(t)).collect();
+        let mut steps: Vec<Step> = Vec::new();
+        loop {
+            let mut changed = false;
+            let mut i = 0;
+            while i < r.len() {
+                if steps.len() >= s {
+                    break;
+                }
+                if let Some(st) = self.direct(r[i]) {
+                    steps.push(st);
+                    self.extra.push(r[i]);
+                    r.swap_remove(i);
+                    changed = true;
+                } else {
+                    i += 1;
+                }
+            }
+            if !changed {
+                break;
+            }
+        }
+        if r.is_empty() {
+            self.extra.truncate(mark);
+            return Some(steps);
+        }
+        if steps.len() >= s {
+            self.extra.truncate(mark);
+            return None;
+        }
+        let rem = s - steps.len();
+        if r.len() >= rem {
+            self.extra.truncate(mark);
+            return None;
+        }
+        let free = rem - r.len();
+        self.build_f1();
+        let lim = self.lim;
+        let mut cand: Vec<u64> = Vec::new();
+        let mut seen: HashSet<u64> = HashSet::new();
+        let mut buf = [(0u64, 0u8, 0u64, 0u64); 6];
+        let mut buf2 = [(0u64, 0u8, 0u64, 0u64); 6];
+        let pool_len = self.base.len() + self.extra.len();
+        for &t in &r {
+            // A: x combines with a pool value to give t
+            for k in 0..pool_len {
+                let a = if k < self.base.len() { self.base[k] } else { self.extra[k - self.base.len()] };
+                let n = inverses(t, a, lim, &mut buf);
+                for &(x, _, _, _) in &buf[..n] {
+                    if x >= 1 && x <= lim && !self.has(x) && !seen.contains(&x) && self.in_f1(x) {
+                        seen.insert(x);
+                        cand.push(x);
+                    }
+                }
+            }
+            if t % 2 == 0 {
+                let x = t / 2;
+                if !self.has(x) && !seen.contains(&x) && self.in_f1(x) {
+                    seen.insert(x);
+                    cand.push(x);
+                }
+            }
+            let q = (t as f64).sqrt() as u64;
+            for x in q.saturating_sub(1)..=q + 1 {
+                if x >= 2 && (x as u128 * x as u128) == t as u128 && !self.has(x) && !seen.contains(&x) && self.in_f1(x) {
+                    seen.insert(x);
+                    cand.push(x);
+                }
+            }
+            if free >= 2 && depth == 0 {
+                // B: chain x -> y -> t with pool partners
+                for k in 0..pool_len {
+                    let a = if k < self.base.len() { self.base[k] } else { self.extra[k - self.base.len()] };
+                    let n = inverses(t, a, lim, &mut buf);
+                    for &(y, _, _, _) in &buf[..n] {
+                        if self.has(y) {
+                            continue;
+                        }
+                        self.work += pool_len as u64;
+                        for k2 in 0..pool_len {
+                            let a2 = if k2 < self.base.len() { self.base[k2] } else { self.extra[k2 - self.base.len()] };
+                            let n2 = inverses(y, a2, lim, &mut buf2);
+                            for &(x, _, _, _) in &buf2[..n2] {
+                                if !self.has(x) && !seen.contains(&x) && self.in_f1(x) {
+                                    seen.insert(x);
+                                    cand.push(x);
+                                }
+                            }
+                        }
+                    }
+                }
+                // C: t = x op x2 with both new (x in F1, x2 in F1 or built from x)
+                let keys = std::mem::take(&mut self.f1.list);
+                self.work += keys.len() as u64 * 2;
+                for &x in &keys {
+                    if self.has(x) || seen.contains(&x) {
+                        continue;
+                    }
+                    let n = inverses(t, x, lim, &mut buf);
+                    let mut ok = false;
+                    for &(x2, _, _, _) in &buf[..n] {
+                        if x2 != x && !self.has(x2) && (self.f1.has(x2) || self.step_with(x, x2).is_some() || self.in_f1(x2)) {
+                            ok = true;
+                            break;
+                        }
+                    }
+                    if ok {
+                        seen.insert(x);
+                        cand.push(x);
+                    }
+                }
+                self.f1.list = keys;
+            }
+        }
+        for &x in &cand {
+            if self.work > self.work_cap {
+                break;
+            }
+            let st = match self.direct(x) {
+                Some(s) => s,
+                None => continue,
+            };
+            self.extra.push(x);
+            if let Some(sub) = self.solve(&r, rem - 1, depth + 1) {
+                steps.push(st);
+                steps.extend(sub);
+                self.extra.truncate(mark);
+                return Some(steps);
+            }
+            self.extra.pop();
+        }
+        self.extra.truncate(mark);
+        None
+    }
+}
+
+// ---------------- puzzles / programs ----------------
+#[derive(Clone)]
+struct Puzzle {
+    id: String,
+    start: Vec<u64>,
+    targets: Vec<u64>,
+    lim: u64,
+}
+
+#[derive(Clone, Copy)]
+struct Node {
+    op: u8, // 255 = start value
+    a: u32,
+    b: u32,
+    v: u64,
+}
+
+type RegProg = Vec<(u8, u8, u8, u8)>;
+
+fn simulate(p: &Puzzle, prog: &RegProg) -> Result<usize, String> {
+    if prog.len() > 4096 {
+        return Err("too long".into());
+    }
+    let mut regs: Vec<Option<u64>> = vec![None; NREG];
+    for (k, &v) in p.start.iter().enumerate() {
+        regs[k] = Some(v);
+    }
+    let mut rem: HashSet<u64> = p.targets.iter().copied().collect();
+    for r in regs.iter().flatten() {
+        rem.remove(r);
+    }
+    for (pc, &(op, i, j, d)) in prog.iter().enumerate() {
+        let a = regs[i as usize].ok_or(format!("{} undefined", pc))?;
+        let b = regs[j as usize].ok_or(format!("{} undefined", pc))?;
+        let v = apply(op, a, b, p.lim).ok_or(format!("{} bad op", pc))?;
+        regs[d as usize] = Some(v);
+        rem.remove(&v);
+    }
+    if !rem.is_empty() {
+        return Err(format!("{} targets missing", rem.len()));
+    }
+    let text = prog_json(prog);
+    if text.len() > 128 * 1024 {
+        return Err("too big".into());
+    }
+    Ok(prog.len())
+}
+
+fn to_ssa(p: &Puzzle, prog: &RegProg) -> Vec<Node> {
+    let mut nodes: Vec<Node> = Vec::new();
+    let mut map: Vec<i64> = vec![-1; NREG];
+    for (k, &v) in p.start.iter().enumerate() {
+        nodes.push(Node { op: 255, a: 0, b: 0, v });
+        map[k] = k as i64;
+    }
+    for &(op, i, j, d) in prog {
+        let a = map[i as usize] as u32;
+        let b = map[j as usize] as u32;
+        let v = apply(op, nodes[a as usize].v, nodes[b as usize].v, p.lim).expect("invalid input program");
+        nodes.push(Node { op, a, b, v });
+        map[d as usize] = (nodes.len() - 1) as i64;
+    }
+    nodes
+}
+
+// dedupe equal values (redirect to first occurrence) and remove dead code
+fn clean(nstart: usize, nodes: &[Node], tset: &VMap) -> Vec<Node> {
+    let mut first = VMap::new(nodes.len());
+    let mut remap = vec![0u32; nodes.len()];
+    let mut out: Vec<Node> = Vec::with_capacity(nodes.len());
+    for (i, n) in nodes.iter().enumerate() {
+        if i < nstart {
+            first.insert(n.v, out.len() as u32);
+            remap[i] = out.len() as u32;
+            out.push(*n);
+            continue;
+        }
+        if let Some(f) = first.get(n.v) {
+            remap[i] = f;
+            continue;
+        }
+        let nn = Node { op: n.op, a: remap[n.a as usize], b: remap[n.b as usize], v: n.v };
+        first.insert(n.v, out.len() as u32);
+        remap[i] = out.len() as u32;
+        out.push(nn);
+    }
+    // DCE
+    let mut need = vec![false; out.len()];
+    for i in (0..out.len()).rev() {
+        if i < nstart || tset.has(out[i].v) {
+            need[i] = true;
+        }
+        if need[i] && i >= nstart {
+            need[out[i].a as usize] = true;
+            need[out[i].b as usize] = true;
+        }
+    }
+    let mut remap2 = vec![0u32; out.len()];
+    let mut res = Vec::with_capacity(out.len());
+    for i in 0..out.len() {
+        if !need[i] {
+            continue;
+        }
+        let mut n = out[i];
+        if i >= nstart {
+            n.a = remap2[n.a as usize];
+            n.b = remap2[n.b as usize];
+        }
+        remap2[i] = res.len() as u32;
+        res.push(n);
+    }
+    res
+}
+
+fn alloc(nstart: usize, nodes: &[Node]) -> Option<RegProg> {
+    let n = nodes.len();
+    let mut last = vec![usize::MAX; n];
+    for i in nstart..n {
+        last[nodes[i].a as usize] = i;
+        last[nodes[i].b as usize] = i;
+    }
+    let mut free = [true; NREG];
+    let mut reg = vec![0u8; n];
+    for k in 0..nstart {
+        reg[k] = k as u8;
+        free[k] = last[k] == usize::MAX;
+    }
+    let mut out = Vec::with_capacity(n - nstart);
+    for i in nstart..n {
+        let a = nodes[i].a as usize;
+        let b = nodes[i].b as usize;
+        let (ra, rb) = (reg[a], reg[b]);
+        if last[a] == i {
+            free[ra as usize] = true;
+        }
+        if last[b] == i {
+            free[rb as usize] = true;
+        }
+        let d = (0..NREG).find(|&r| free[r])?;
+        free[d] = false;
+        reg[i] = d as u8;
+        if last[i] == usize::MAX {
+            free[d] = true;
+        }
+        out.push((nodes[i].op, ra, rb, d as u8));
+    }
+    Some(out)
+}
+
+fn prog_json(prog: &RegProg) -> String {
+    let mut s = String::from("[");
+    for (k, &(op, i, j, d)) in prog.iter().enumerate() {
+        if k > 0 {
+            s.push(',');
+        }
+        s.push_str(&format!("[\"{}\",{},{},{}]", OPS[op as usize], i, j, d));
+    }
+    s.push(']');
+    s
+}
+
+// ---------------- LNS ----------------
+struct Lns<'a> {
+    p: &'a Puzzle,
+    nstart: usize,
+    tset: VMap,
+    kmax: usize,
+    sets_cap: usize,
+    work_cap: u64,
+    f1: Option<VMap>,
+}
+
+impl<'a> Lns<'a> {
+    // connected sets of non-start nodes containing v, all other members < v (ESU style)
+    fn sets_for(&self, nodes: &[Node], children: &[Vec<u32>], v: usize) -> Vec<Vec<u32>> {
+        let nstart = self.nstart;
+        let neigh = |u: usize| -> Vec<u32> {
+            let mut r = Vec::new();
+            if u >= nstart {
+                let (a, b) = (nodes[u].a as usize, nodes[u].b as usize);
+                if a >= nstart {
+                    r.push(a as u32);
+                }
+                if b >= nstart && b != a {
+                    r.push(b as u32);
+                }
+            }
+            for &c in &children[u] {
+                if !r.contains(&c) {
+                    r.push(c);
+                }
+            }
+            r
+        };
+        let mut out: Vec<Vec<u32>> = Vec::new();
+        fn rec(
+            sub: &mut Vec<u32>,
+            ext: Vec<u32>,
+            v: usize,
+            kmax: usize,
+            cap: usize,
+            out: &mut Vec<Vec<u32>>,
+            neigh: &dyn Fn(usize) -> Vec<u32>,
+        ) {
+            if sub.len() >= 2 {
+                out.push(sub.clone());
+            }
+            if sub.len() >= kmax || out.len() >= cap {
+                return;
+            }
+            let mut ext = ext;
+            while let Some(w) = ext.pop() {
+                if out.len() >= cap {
+                    return;
+                }
+                let mut ext2 = ext.clone();
+                let subn: Vec<u32> = sub.iter().flat_map(|&s| neigh(s as usize)).collect();
+                for u in neigh(w as usize) {
+                    if (u as usize) < v && !sub.contains(&u) && u != w && !ext2.contains(&u) && !subn.contains(&u) {
+                        ext2.push(u);
+                    }
+                }
+                sub.push(w);
+                rec(sub, ext2, v, kmax, cap, out, neigh);
+                sub.pop();
+            }
+        }
+        let ext: Vec<u32> = neigh(v).into_iter().filter(|&u| (u as usize) < v).collect();
+        let mut sub = vec![v as u32];
+        rec(&mut sub, ext, v, self.kmax, self.sets_cap, &mut out, &neigh);
+        out
+    }
+
+    fn try_set(&mut self, nodes: &[Node], children: &[Vec<u32>], d: &[u32]) -> Option<Vec<Node>> {
+        let n = nodes.len();
+        let k = d.len();
+        let mut in_d = vec![false; n];
+        for &x in d {
+            in_d[x as usize] = true;
+        }
+        let mut r: Vec<u64> = Vec::new();
+        for &x in d {
+            let x = x as usize;
+            if self.tset.has(nodes[x].v) || children[x].iter().any(|&c| !in_d[c as usize]) {
+                r.push(nodes[x].v);
+            }
+        }
+        if r.len() >= k {
+            return None;
+        }
+        let dmin = *d.iter().min().unwrap() as usize;
+        let mut fc = vec![false; n];
+        for i in dmin + 1..n {
+            if in_d[i] || i < self.nstart {
+                continue;
+            }
+            let (a, b) = (nodes[i].a as usize, nodes[i].b as usize);
+            if in_d[a] || in_d[b] || fc[a] || fc[b] {
+                fc[i] = true;
+            }
+        }
+        let mut base: Vec<u64> = Vec::with_capacity(n);
+        let mut set = VMap::new(n);
+        for i in 0..n {
+            if !in_d[i] && !fc[i] {
+                set.insert(nodes[i].v, i as u32);
+                base.push(nodes[i].v);
+            }
+        }
+        let f1 = self.f1.take().unwrap_or_else(|| VMap::new(1 << 17));
+        let mut sv = Solver { lim: self.p.lim, base: &base, set: &set, extra: Vec::new(), f1, f1_built: false, work: 0, work_cap: self.work_cap };
+        let res = sv.solve(&r, k - 1, 0);
+        self.f1 = Some(sv.f1);
+        let steps = res?;
+        if steps.len() >= k {
+            return None;
+        }
+        // rebuild: pool nodes, new steps, forward-cone nodes
+        let mut newn: Vec<Node> = Vec::with_capacity(n);
+        let mut remap = vec![u32::MAX; n];
+        let mut vmap = VMap::new(n + 8);
+        for i in 0..n {
+            if !in_d[i] && !fc[i] {
+                let mut nd = nodes[i];
+                if i >= self.nstart {
+                    nd.a = remap[nd.a as usize];
+                    nd.b = remap[nd.b as usize];
+                }
+                remap[i] = newn.len() as u32;
+                vmap.insert(nd.v, newn.len() as u32);
+                newn.push(nd);
+            }
+        }
+        for &(op, l, rr, res) in &steps {
+            let a = vmap.get(l)?;
+            let b = vmap.get(rr)?;
+            vmap.insert(res, newn.len() as u32);
+            newn.push(Node { op, a, b, v: res });
+        }
+        for &x in d {
+            remap[x as usize] = vmap.get(nodes[x as usize].v).unwrap_or(u32::MAX);
+        }
+        for i in 0..n {
+            if fc[i] {
+                let mut nd = nodes[i];
+                nd.a = remap[nd.a as usize];
+                nd.b = remap[nd.b as usize];
+                if nd.a == u32::MAX || nd.b == u32::MAX {
+                    return None;
+                }
+                remap[i] = newn.len() as u32;
+                newn.push(nd);
+            }
+        }
+        Some(newn)
+    }
+
+    fn improve(&mut self, mut nodes: Vec<Node>, deadline: Instant) -> Vec<Node> {
+        nodes = clean(self.nstart, &nodes, &self.tset);
+        'outer: loop {
+            if Instant::now() > deadline {
+                break;
+            }
+            let n = nodes.len();
+            let mut children: Vec<Vec<u32>> = vec![Vec::new(); n];
+            for i in self.nstart..n {
+                let (a, b) = (nodes[i].a, nodes[i].b);
+                children[a as usize].push(i as u32);
+                if b != a {
+                    children[b as usize].push(i as u32);
+                }
+            }
+            for v in (self.nstart..n).rev() {
+                if Instant::now() > deadline {
+                    break 'outer;
+                }
+                let sets = self.sets_for(&nodes, &children, v);
+                for d in sets {
+                    if let Some(cand) = self.try_set(&nodes, &children, &d) {
+                        let cand = clean(self.nstart, &cand, &self.tset);
+                        if cand.len() < nodes.len() {
+                            if let Some(rp) = alloc(self.nstart, &cand) {
+                                if simulate(self.p, &rp).is_ok() {
+                                    nodes = cand;
+                                    continue 'outer;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        nodes
+    }
+}
+
+// ---------------- CSV ----------------
+fn parse_csv(text: &str) -> Vec<Vec<String>> {
+    let mut rows = Vec::new();
+    let mut row = Vec::new();
+    let mut field = String::new();
+    let mut inq = false;
+    let mut chars = text.chars().peekable();
+    while let Some(c) = chars.next() {
+        if inq {
+            if c == '"' {
+                if chars.peek() == Some(&'"') {
+                    field.push('"');
+                    chars.next();
+                } else {
+                    inq = false;
+                }
+            } else {
+                field.push(c);
+            }
+        } else {
+            match c {
+                '"' => inq = true,
+                ',' => row.push(std::mem::take(&mut field)),
+                '\n' => {
+                    row.push(std::mem::take(&mut field));
+                    rows.push(std::mem::take(&mut row));
+                }
+                '\r' => {}
+                _ => field.push(c),
+            }
+        }
+    }
+    if !field.is_empty() || !row.is_empty() {
+        row.push(field);
+        rows.push(row);
+    }
+    rows
+}
+
+fn parse_nums(s: &str) -> Vec<u64> {
+    s.trim_matches(|c| c == '[' || c == ']')
+        .split(',')
+        .filter(|x| !x.trim().is_empty())
+        .map(|x| x.trim().parse().unwrap())
+        .collect()
+}
+
+fn parse_prog(s: &str) -> RegProg {
+    let mut out = Vec::new();
+    let inner = s.trim();
+    let inner = &inner[1..inner.len() - 1];
+    for part in inner.split(']') {
+        let part = part.trim_start_matches(',').trim_start_matches('[');
+        if part.trim().is_empty() {
+            continue;
+        }
+        let f: Vec<&str> = part.split(',').map(|x| x.trim()).collect();
+        let op = match f[0].trim_matches('"') {
+            "+" => 0,
+            "-" => 1,
+            "*" => 2,
+            "/" => 3,
+            o => panic!("bad op {}", o),
+        };
+        out.push((op, f[1].parse().unwrap(), f[2].parse().unwrap(), f[3].parse().unwrap()));
+    }
+    out
+}
+
+fn write_csv(path: &str, ids: &[String], progs: &[RegProg]) {
+    let tmp = format!("{}.tmp", path);
+    let mut f = std::io::BufWriter::new(std::fs::File::create(&tmp).unwrap());
+    writeln!(f, "id,program").unwrap();
+    for (id, p) in ids.iter().zip(progs) {
+        writeln!(f, "{},\"{}\"", id, prog_json(p).replace('"', "\"\"")).unwrap();
+    }
+    drop(f);
+    std::fs::rename(&tmp, path).unwrap();
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    if args.len() < 4 {
+        eprintln!("usage: elf_lns PUZZLES SUB OUT [seconds=600] [kmax=4] [threads=4] [per_puzzle_s=60] [work_cap=3e7] [order=asc|desc]");
+        std::process::exit(2);
+    }
+    let secs: u64 = args.get(4).map(|s| s.parse().unwrap()).unwrap_or(600);
+    let kmax: usize = args.get(5).map(|s| s.parse().unwrap()).unwrap_or(4);
+    let threads: usize = args.get(6).map(|s| s.parse().unwrap()).unwrap_or(4);
+    let per_puzzle: u64 = args.get(7).map(|s| s.parse().unwrap()).unwrap_or(60);
+    let work_cap: u64 = args.get(8).map(|s| s.parse::<f64>().unwrap() as u64).unwrap_or(30_000_000);
+    let order = args.get(9).cloned().unwrap_or("asc".into());
+    let t0 = Instant::now();
+    let deadline_all = t0 + Duration::from_secs(secs);
+
+    let ptext = std::fs::read_to_string(&args[1]).unwrap();
+    let prows = parse_csv(&ptext);
+    let hdr = &prows[0];
+    let col = |n: &str| hdr.iter().position(|h| h == n).unwrap();
+    let (ci, cs, ct, cl) = (col("id"), col("starting_values"), col("targets"), col("value_limit"));
+    let mut puzzles: Vec<Puzzle> = Vec::new();
+    for r in &prows[1..] {
+        if r.len() < hdr.len() {
+            continue;
+        }
+        puzzles.push(Puzzle { id: r[ci].clone(), start: parse_nums(&r[cs]), targets: parse_nums(&r[ct]), lim: r[cl].parse().unwrap() });
+    }
+    let stext = std::fs::read_to_string(&args[2]).unwrap();
+    let srows = parse_csv(&stext);
+    let mut progmap = std::collections::HashMap::new();
+    for r in &srows[1..] {
+        if r.len() >= 2 {
+            progmap.insert(r[0].clone(), parse_prog(&r[1]));
+        }
+    }
+    let ids: Vec<String> = puzzles.iter().map(|p| p.id.clone()).collect();
+    let mut progs: Vec<RegProg> = ids.iter().map(|i| progmap[i].clone()).collect();
+    let mut base_total = 0;
+    for (p, pr) in puzzles.iter().zip(&progs) {
+        base_total += simulate(p, pr).expect("baseline invalid");
+    }
+    eprintln!("loaded {} puzzles, baseline total {}", puzzles.len(), base_total);
+
+    // order puzzles: by program length
+    let mut idx: Vec<usize> = (0..puzzles.len()).collect();
+    idx.sort_by_key(|&i| progs[i].len());
+    if order == "desc" {
+        idx.reverse();
+    }
+    let best = Arc::new(Mutex::new(progs.clone()));
+    let next = Arc::new(AtomicUsize::new(0));
+    let gain = Arc::new(AtomicUsize::new(0));
+    let puzzles = Arc::new(puzzles);
+    let idx = Arc::new(idx);
+    let out_path = args[3].clone();
+    let ids_a = Arc::new(ids.clone());
+    let last_save = Arc::new(Mutex::new(Instant::now()));
+    let mut hs = Vec::new();
+    for _ in 0..threads {
+        let (best, next, gain, puzzles, idx, out_path, ids_a, last_save) =
+            (best.clone(), next.clone(), gain.clone(), puzzles.clone(), idx.clone(), out_path.clone(), ids_a.clone(), last_save.clone());
+        hs.push(std::thread::spawn(move || loop {
+            let k = next.fetch_add(1, Ordering::SeqCst);
+            if k >= idx.len() || Instant::now() > deadline_all {
+                break;
+            }
+            let pi = idx[k];
+            let p = &puzzles[pi];
+            let prog = best.lock().unwrap()[pi].clone();
+            let mut tset = VMap::new(p.targets.len());
+            let sset: HashSet<u64> = p.start.iter().copied().collect();
+            for &t in &p.targets {
+                if !sset.contains(&t) {
+                    tset.insert(t, 0);
+                }
+            }
+            let mut lns = Lns { p, nstart: p.start.len(), tset, kmax, sets_cap: 4000, work_cap, f1: None };
+            let nodes = to_ssa(p, &prog);
+            let dl = std::cmp::min(deadline_all, Instant::now() + Duration::from_secs(per_puzzle));
+            let res = lns.improve(nodes, dl);
+            if let Some(rp) = alloc(lns.nstart, &res) {
+                if let Ok(n) = simulate(p, &rp) {
+                    if n < prog.len() {
+                        let g = prog.len() - n;
+                        let tot = gain.fetch_add(g, Ordering::SeqCst) + g;
+                        eprintln!("[{:.0}s] {} {} -> {} (total gain {})", t0.elapsed().as_secs_f64(), p.id, prog.len(), n, tot);
+                        let mut b = best.lock().unwrap();
+                        b[pi] = rp;
+                        let mut ls = last_save.lock().unwrap();
+                        if ls.elapsed() > Duration::from_secs(60) {
+                            write_csv(&out_path, &ids_a, &b);
+                            *ls = Instant::now();
+                        }
+                    }
+                }
+            }
+            if k % 50 == 0 {
+                eprintln!("[{:.0}s] progress {}/{} gain {}", t0.elapsed().as_secs_f64(), k, idx.len(), gain.load(Ordering::SeqCst));
+            }
+        }));
+    }
+    for h in hs {
+        h.join().unwrap();
+    }
+    progs = best.lock().unwrap().clone();
+    let mut total = 0;
+    for (p, pr) in puzzles.iter().zip(&progs) {
+        total += simulate(p, pr).expect("final invalid");
+    }
+    write_csv(&out_path, &ids, &progs);
+    eprintln!("done: baseline {} -> {} (gain {}) in {:.0}s", base_total, total, base_total - total, t0.elapsed().as_secs_f64());
+}
