@@ -32,7 +32,7 @@ Validation groups by `RescuerID` (profiles) and by template (text). Feature extr
 1,280-d embeddings; it beat MobileNetV3-small (576-d) on every head (see Results). The duplicate index uses PCA-128
 int8 vectors and lives server-side so it grows with every new appeal.
 
-## Results so far (v1 and v2, 2026-12-18/19)
+## Results so far (v1–v3, 2026-12-18/19)
 
 | Component | Metric | Result | Target | Status |
 |---|---|---|---|---|
@@ -43,9 +43,10 @@ int8 vectors and lives server-side so it grows with every new appeal.
 | 3 Reused-photo detector, light edits | recall@1, 1,500 photos × 5 edits | flip 1.000, watermark 1.000, colour 0.998, JPEG q40 0.997 | ≥ 0.95 at FP ≤ 1% | Met |
 | 3 Reused-photo detector, strong crop | recall@1, 60% centre crop | 0.750 | ≥ 0.95 at FP ≤ 1% | Gap |
 | 3 Reused-photo detector, false positives | non-duplicate queries at cosine 0.92 | FP 0.73% (0.90: 1.5%, 0.88: 2.1%) | FP ≤ 1% | Met at 0.92 |
-| 4 Text anomaly | AUC on unseen templates | not started | 0.85–0.95 | Pending (S3) |
+| 4 Text anomaly | AUC on unseen templates and unseen rescuers, 4 folds (logistic regression on char 2–5 + word 1–2 TF-IDF) | 0.9887; precision 0.905 at 90% recall; en 0.985, ms 0.970, zh 0.908 (LinearSVC 0.9923; Complement NB 0.9211) | 0.85–0.95 | Above band: leakage signal (see v3) |
+| 4 Text anomaly, compact browser model | AUC, top 2,000 char n-grams refit per fold | 0.9895 (no loss: −0.0009 vs full); 57 KB JSON | — | Met |
 | 5 Species check | accuracy / AUC, logistic regression (C = 0.05), GroupKFold by `RescuerID` | 0.9797 / 0.997 (MobileNetV3 0.956) | ≥ 0.97 | Met |
-| 6 Cost plausibility | rule | not started | rule | Pending |
+| 6 Cost plausibility | rule: item above the published range × 1.2 → review | 30 procedures with published MYR ranges from 5 public sources, 3 kept as "no reference"; 10/10 inflated items caught, 0 false flags on 50 in-range appeals | rule | Met (rule, reported as such) |
 
 Details by notebook:
 
@@ -62,6 +63,52 @@ Details by notebook:
   a median cosine of 0.732 and a 99th percentile of 0.912. Another shot of the same animal is top-1 in 36% of cases;
   this near-duplicate signal is reported separately. At cosine 0.92, recall is 0.981 (exact), 0.999 (flip, watermark),
   0.948 (colour), 0.877 (JPEG q40) and 0.029 (60% crop).
+- **v3 text anomaly**: 14,980 real descriptions (14,469 en, 389 ms, 122 zh by a script heuristic; 13 empty) against
+  4,922 anomalies: 12 scam templates × 3 languages × 100 (urgency, personal bank account, e-wallet, copied campaign,
+  generic emotional, inconsistent species/age, vet bill "pay me", shelter eviction, adoption delivery fee,
+  impersonation with "new account", crypto/third party, countdown) plus 1,322 hard negatives (real descriptions with
+  an injected payment sentence). Folds hold out whole templates, whole injection families and whole rescuers. The
+  AUC of 0.9887 is above the 0.85–0.95 band, so it is reported as a **leakage signal**, not as success: templates with
+  an account number or e-wallet (T02, T03, T07, T10) score 0.999–1.000, while the content-only ones are harder
+  (generic emotional T05 0.953, inconsistent species T06 0.962, copied campaign T04 0.970, e-wallet injection 0.968;
+  hard negatives overall 0.985). Chinese is the weakest language (0.908; only 122 real texts, 27% in Traditional
+  script, so 27% of the generated Chinese was converted too). At the 90%-recall threshold (0.0997) 3.1% of real
+  descriptions would go to review. Precision depends on the 25% anomaly share used here. Export: joblib pipeline
+  (3.9 MB, sklearn 1.6.1) and a compact JSON whose pure-Python scorer matches sklearn to 7e-7.
+
+## Trust status rules
+
+Hand-weighted rules in `artifacts/trust_rules.py` (pure Python, no dependencies): reused photo → blocked; species
+mismatch (confidence ≥ 0.8) → blocked; text score > 0.0997 → review; cost item above range × 1.2 → review; unverified
+clinic → review and payout blocked; account < 30 days → limits (1 campaign, RM 2,000), status unchanged. The pHash
+threshold (Hamming ≤ 9) was calibrated on 1,268 non-duplicate photos of other rescuers (FP 0.39%; recall: JPEG q40
+and mirror 1.00, watermark 1.00, colour 0.99, 90% crop 0.39). A first run with a hand-set threshold of 10 gave 6 false
+blocks, and two of them were real re-encoded copies in the Pawpularity set, so the calibration and a near-duplicate
+filter for "fresh" photos were added.
+
+Evaluated on 60 labelled synthetic appeals built from real fold-0 profiles (20 legitimate, 10 reused photo, 10
+species mismatch, 10 inflated cost, 10 scam text) with **real signals**: fold-0 text model (never saw those rescuers or
+templates), species head refit without the 60 pets on v1 embeddings, pHash against the v2 index, cost reference.
+
+| Expected \ predicted | verified | review | blocked |
+|---|---|---|---|
+| verified (17) | 15 | 1 | 1 |
+| review (23) | 1 | 22 | 0 |
+| blocked (20) | 0 | 0 | 20 |
+
+Status accuracy 0.950 (57/60). Per rule (TP / FP / FN / TN): reused photo 10/1/0/49; species mismatch 10/0/0/50; text
+anomalous 9/1/1/49; cost out of range 10/0/0/50; unverified clinic 10/0/0/50; new account 13/0/0/47. The three errors:
+a legitimate photo whose nearest other animal is at Hamming 8 (blocked), a legitimate description with adoption terms scored 0.20 (review)
+and an English generic-emotional scam (T05, no payment details) scored 0.07 (verified). Clinic and account rules read scenario fields, so
+they are correct by construction. No accuracy is claimed on real scams.
+
+Cost reference sources (accessed 2026-12-18; indicative ranges, two by a pet insurer, one an area-estimate site):
+[Oyen 2026 vet costs](https://www.oyen.my/post/vet-cost-malaysia-2026),
+[Malaysia4u vet guide](https://malaysia4u.com/vet-guide),
+[Oyen cost of owning a pet](https://www.oyen.my/post/costs-of-owning-a-pet-in-malaysia-and-how-to-manage-unexpected-expenses),
+[Oyen cat fracture costs](https://www.oyen.my/pos/kos-rawatan-patah-tulang-kucing),
+[Doktor Haiwan KL](https://doktorhaiwan.com.my/veterinary-services-kuala-lumpur-en/). No reference: FIP treatment,
+tick fever treatment, mange treatment.
 
 ## Lessons
 
@@ -92,8 +139,15 @@ video; **submission on 2027-02-12**, final resubmission before 02-28.
   classifier, PCA for the duplicate index, ONNX export.
 - `v2-urgency-duplicates.ipynb` — Kaggle GPU notebook: urgency model (LightGBM) and reused-photo detector (int8 index,
   pHash, augmentation and false-positive evaluation).
+- `v3-text-anomaly-scenarios.ipynb` — Kaggle CPU notebook (about 4 min), generated by `make_v3.py`: text anomaly model
+  with the documented scam generator, vet price reference, pHash calibration, the 60 scenarios and the trust-rule
+  confusion matrices.
+- `make_v3.py` — writes the v3 notebook (and, with a directory argument, the Kaggle push folder with
+  `kernel-metadata.json`).
 - `artifacts/` — small exported heads and evaluation numbers: `coach_ridge.json`, `species_logreg.json`,
-  `urgency_meta.json`, `dup_eval.json`. Large outputs (embeddings, ONNX models, the duplicate index) stay as Kaggle
-  kernel outputs and are not committed.
+  `urgency_meta.json`, `dup_eval.json`; from v3: `trust_rules.py`, `scenarios.json`, `vet_price_reference.json`,
+  `text_anomaly_compact.json` (browser text model) and `v3_results.json` (all v3 metrics). Large outputs
+  (embeddings, ONNX models, the duplicate index, `text_anomaly_model.joblib`) stay as Kaggle kernel outputs and are
+  not committed.
 
 Status and scores are kept current in this file as versions close.
