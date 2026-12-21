@@ -1,6 +1,6 @@
 {
   "id": "ajuarez93/ntl-v6-writeup-charts",
-  "title": "Name That LLM: Qwen3-8B classifier, prompt groups, what each idea added",
+  "title": "Name That LLM: Qwen3-8B classifier + prompt groups",
   "code_file": "v6-public-writeup.ipynb",
   "language": "python",
   "kernel_type": "notebook",
