@@ -1,0 +1,212 @@
+1
+00:00:00,000 --> 00:00:03,779
+In January 2024, scammers in Malaysia copied real rescue appeals,
+
+2
+00:00:03,819 --> 00:00:07,979
+photo by photo, and asked for money into their own accounts.
+
+3
+00:00:08,019 --> 00:00:12,180
+Donors lost trust and several shelters had their bank accounts frozen.
+
+4
+00:00:12,733 --> 00:00:15,664
+PawTrust is a fundraising layer for small rescuers,
+
+5
+00:00:15,704 --> 00:00:17,149
+built on PetFinder.my data.
+
+6
+00:00:17,189 --> 00:00:19,377
+Every appeal carries explainable trust signals,
+
+7
+00:00:19,417 --> 00:00:22,347
+every ringgit is earmarked to a verified clinic,
+
+8
+00:00:22,387 --> 00:00:24,203
+and the ledger is public.
+
+9
+00:00:24,743 --> 00:00:27,961
+A rescuer creates an appeal in under two minutes.
+
+10
+00:00:28,001 --> 00:00:31,943
+The photo coach scores each photo with a model trained on
+
+11
+00:00:31,983 --> 00:00:36,287
+the Pawpularity set: root-mean-square error 18.33 against a do-nothing baseline of 20.6,
+
+12
+00:00:36,327 --> 00:00:38,459
+and it suggests the cover photo.
+
+13
+00:00:38,499 --> 00:00:40,993
+It runs in the browser, with ONNX.
+
+14
+00:00:44,743 --> 00:00:47,458
+Before publishing, six signals are computed.
+
+15
+00:00:47,498 --> 00:00:49,294
+Species check: 98.0% accuracy.
+
+16
+00:00:49,334 --> 00:00:54,343
+Reused photo: the picture is compared with 68,000 indexed photos by
+
+17
+00:00:54,383 --> 00:00:56,638
+multi-crop embedding and perceptual hash,
+
+18
+00:00:56,678 --> 00:00:59,851
+so cropped or recompressed copies are found.
+
+19
+00:00:59,891 --> 00:01:05,360
+Text anomaly: a model trained on 15,000 real descriptions flags scam-template language.
+
+20
+00:01:05,400 --> 00:01:09,032
+Cost: each item against published Malaysian vet prices.
+
+21
+00:01:09,072 --> 00:01:11,327
+The clinic must be verified.
+
+22
+00:01:11,367 --> 00:01:13,163
+New accounts get limits.
+
+23
+00:01:13,710 --> 00:01:15,791
+Here is the January 2024 pattern.
+
+24
+00:01:15,831 --> 00:01:17,912
+The copy is mirrored and recompressed;
+
+25
+00:01:17,952 --> 00:01:21,093
+it is still caught, and the appeal is blocked,
+
+26
+00:01:21,133 --> 00:01:22,860
+with the original it matches.
+
+27
+00:01:23,410 --> 00:01:25,444
+A donor pays for a specific item.
+
+28
+00:01:25,484 --> 00:01:28,110
+Payments run in Stripe test mode for the demo;
+
+29
+00:01:28,150 --> 00:01:30,480
+the flow is real, the money is not.
+
+30
+00:01:30,520 --> 00:01:32,258
+Funds are earmarked to the clinic,
+
+31
+00:01:32,298 --> 00:01:35,220
+and the public ledger shows every transaction and every payout.
+
+32
+00:01:35,777 --> 00:01:42,091
+What is measured, with real labels and group-aware cross-validation: coach RMSE 18.33;
+
+33
+00:01:42,131 --> 00:01:47,386
+species accuracy 0.980; urgency, the risk of a long stay,
+
+34
+00:01:47,426 --> 00:01:52,681
+quadratic kappa 0.406 and AUC 0.755 on a 15,000-profile set;
+
+35
+00:01:52,721 --> 00:01:58,505
+reused photo recall 1.000 on exact copies and 60% centre crops
+
+36
+00:01:58,545 --> 00:02:00,623
+at 0.9% false positives,
+
+37
+00:02:00,663 --> 00:02:02,741
+0.50 on off-centre crops;
+
+38
+00:02:02,781 --> 00:02:06,448
+text anomaly AUC 0.989 on unseen templates,
+
+39
+00:02:06,488 --> 00:02:11,743
+which we report as a leakage signal, not as success;
+
+40
+00:02:11,783 --> 00:02:14,390
+and on 60 labelled scenarios,
+
+41
+00:02:14,430 --> 00:02:18,097
+the trust rules reach 0.950 status accuracy.
+
+42
+00:02:18,643 --> 00:02:22,811
+Inference runs in the browser, so it costs nothing. The static site,
+
+43
+00:02:22,851 --> 00:02:26,668
+one serverless function and one table come to under two US
+
+44
+00:02:26,708 --> 00:02:29,823
+dollars per thousand monthly users: the Budget Deployment category.
+
+45
+00:02:30,377 --> 00:02:32,506
+What is simulated: payments, clinic verification,
+
+46
+00:02:32,546 --> 00:02:35,037
+the scam texts and the sixty scenarios.
+
+47
+00:02:35,077 --> 00:02:37,568
+What is real: the data, the labels,
+
+48
+00:02:37,608 --> 00:02:41,907
+the models and the public notebooks that produce every number you saw.
+
+49
+00:02:42,447 --> 00:02:44,860
+Limits: no accuracy is claimed on real scams,
+
+50
+00:02:44,900 --> 00:02:47,007
+the urgency model is just above target,
+
+51
+00:02:47,047 --> 00:02:51,300
+and a crop that is not in the index geometry is harder to catch.
+
+52
+00:02:51,340 --> 00:02:52,833
+The writeup has the numbers;
+
+53
+00:02:52,873 --> 00:02:54,367
+the notebooks have the code.
+
