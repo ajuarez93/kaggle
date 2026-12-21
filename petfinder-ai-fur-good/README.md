@@ -32,7 +32,7 @@ Validation groups by `RescuerID` (profiles) and by template (text). Feature extr
 1,280-d embeddings; it beat MobileNetV3-small (576-d) on every head (see Results). The duplicate index uses PCA-128
 int8 vectors and lives server-side so it grows with every new appeal.
 
-## Results so far (v1–v3, 2026-12-18/19)
+## Results so far (v1–v4, 2026-12-18/21)
 
 | Component | Metric | Result | Target | Status |
 |---|---|---|---|---|
@@ -43,6 +43,9 @@ int8 vectors and lives server-side so it grows with every new appeal.
 | 3 Reused-photo detector, light edits | recall@1, 1,500 photos × 5 edits | flip 1.000, watermark 1.000, colour 0.998, JPEG q40 0.997 | ≥ 0.95 at FP ≤ 1% | Met |
 | 3 Reused-photo detector, strong crop | recall@1, 60% centre crop | 0.750 | ≥ 0.95 at FP ≤ 1% | Gap |
 | 3 Reused-photo detector, false positives | non-duplicate queries at cosine 0.92 | FP 0.73% (0.90: 1.5%, 0.88: 2.1%) | FP ≤ 1% | Met at 0.92 |
+| 3 v4 re-evaluation of v2 (same samples, strict FP ≤ 1% threshold, top-1 checked) | recall@1 at cosine > 0.909, FP 0.93% | exact 0.983, flip 0.999, watermark 1.000, colour 0.967, JPEG q40 0.917, crop60 0.047, crop70off 0.149, crop60+jpeg40 0.021 | ≥ 0.95 at FP ≤ 1% | Gap on crops |
+| 3 v4 chosen: index full + 80% + 60% centre + 4 corner crops, pHash (full, c80, c60) fused at weight 0.25 | recall@1 at fused > 0.987, FP 0.93% | exact 1.000, flip 1.000, watermark 1.000, colour 0.996, JPEG q40 0.999, crop60 1.000, crop60+jpeg40 0.998 | ≥ 0.95 at FP ≤ 1% | Met |
+| 3 v4 chosen, off-centre 70% crop (not matched by any indexed crop) | recall@1, same threshold | 0.501 (embedding-only with corner crops: 0.716, but JPEG q40 drops to 0.874) | ≥ 0.95 at FP ≤ 1% | Gap, reported |
 | 4 Text anomaly | AUC on unseen templates and unseen rescuers, 4 folds (logistic regression on char 2–5 + word 1–2 TF-IDF) | 0.9887; precision 0.905 at 90% recall; en 0.985, ms 0.970, zh 0.908 (LinearSVC 0.9923; Complement NB 0.9211) | 0.85–0.95 | Above band: leakage signal (see v3) |
 | 4 Text anomaly, compact browser model | AUC, top 2,000 char n-grams refit per fold | 0.9895 (no loss: −0.0009 vs full); 57 KB JSON | — | Met |
 | 5 Species check | accuracy / AUC, logistic regression (C = 0.05), GroupKFold by `RescuerID` | 0.9797 / 0.997 (MobileNetV3 0.956) | ≥ 0.97 | Met |
@@ -63,6 +66,19 @@ Details by notebook:
   a median cosine of 0.732 and a 99th percentile of 0.912. Another shot of the same animal is top-1 in 36% of cases;
   this near-duplicate signal is reported separately. At cosine 0.92, recall is 0.981 (exact), 0.999 (flip, watermark),
   0.948 (colour), 0.877 (JPEG q40) and 0.029 (60% crop).
+- **v4 duplicates (multi-crop index + pHash)**: same seed and samples as v2 (2,000 exact pairs, 1,500 photos × edits,
+  1,498 held-out negatives after removing 2 true duplicates), every configuration at the strict threshold that keeps
+  FP ≤ 1% (0.93%) with top-1 checked. Re-running v2 this way gives lower numbers than the published ones (exact 0.983,
+  JPEG q40 0.917, crop60 0.047). Indexing the 80% and 60% centre crops lifts crop60 to 1.000 because the query matches
+  an indexed geometry; the four corner crops lift the unmatched off-centre 70% crop from 0.435 to 0.716 at the cost of a
+  61 MB index (26 MB without corners) and JPEG q40 down to 0.874. pHash on full + c80 + c60 at Hamming ≤ 9 is perfect on
+  exact, flip, JPEG and crop60 but blind to off-centre crops (0.005). The OR rule needs cosine > 0.978 to stay under 1%
+  FP and loses the crops (0.034); the fixed-weight fusion (0.75 cosine + 0.25 pHash similarity, fused > 0.987) keeps
+  FP at 0.93% and is the chosen operating point: 1.000 / 1.000 / 1.000 / 0.996 / 0.999 / 1.000 / 0.998 on exact, flip,
+  watermark, colour, JPEG q40, crop60 and crop60+JPEG q40, and 0.501 on the off-centre 70% crop. That last number is
+  below target and is reported as a limit: a scammer who crops off-centre by 30% gets through half the time. Query
+  latency 33 ms on CPU against 7 vectors per photo plus three pHashes. Numbers in `artifacts/dup_eval_v4.json`,
+  operating point in `artifacts/dup_thresholds_v4.json`.
 - **v3 text anomaly**: 14,980 real descriptions (14,469 en, 389 ms, 122 zh by a script heuristic; 13 empty) against
   4,922 anomalies: 12 scam templates × 3 languages × 100 (urgency, personal bank account, e-wallet, copied campaign,
   generic emotional, inconsistent species/age, vet bill "pay me", shelter eviction, adoption delivery fee,
@@ -117,8 +133,11 @@ tick fever treatment, mange treatment.
 - **Dynamic int8 quantization is unsafe for these CNN embeddings**: cosine to the fp32 embedding fell to 0.12
   (EfficientNet-B0) and 0.33 (MobileNetV3). int8 is rejected; fp16 is next (about 8 MB, which fits the model budget).
 - **The coach score adds +0.024 QWK** (0.3826 → 0.4064) and +0.013 AUC to urgency, and is what moves it over the target.
-- **Strong crops need multi-crop indexing**: one embedding per photo misses a 60% crop (recall 0.029 at the 0.92
-  threshold). Next: also index an 80% centre crop per photo and use pHash Hamming distance as a second signal.
+- **Strong crops need multi-crop indexing, and only the indexed geometries are solved**: one embedding per photo misses
+  a 60% crop (0.029 in v2). Indexing 80% and 60% centre crops plus pHash fusion takes crop60 and crop60+JPEG to 1.000 and
+  0.998 at FP 0.93% (v4), but an off-centre 70% crop that matches no indexed crop stays at 0.501 (0.716 with four corner
+  crops, embedding only). Re-evaluating v2 with a strict FP ≤ 1% threshold also gave lower numbers than the published
+  ones (crop60 0.047, JPEG q40 0.917): always report the threshold rule with the recall.
 - `onnxruntime` is not in the Kaggle image and has to be pip-installed in the notebook.
 
 ## Architecture (near-zero cost)
@@ -144,8 +163,12 @@ video; **submission on 2027-02-12**, final resubmission before 02-28.
   confusion matrices.
 - `make_v3.py` — writes the v3 notebook (and, with a directory argument, the Kaggle push folder with
   `kernel-metadata.json`).
+- `v4-duplicates-multicrop-phash.ipynb` — Kaggle GPU notebook (T4, 20.5 min of embedding passes, internet off, backbone
+  weights from a private dataset): multi-crop duplicate index (full, 80%, 60%, four corners), pHash per crop, strict
+  FP ≤ 1% evaluation of 12 configurations, OR and fusion rules, charts per step. Push folder in `v4-kernel/`.
 - `artifacts/` — small exported heads and evaluation numbers: `coach_ridge.json`, `species_logreg.json`,
-  `urgency_meta.json`, `dup_eval.json`; from v3: `trust_rules.py`, `scenarios.json`, `vet_price_reference.json`,
+  `urgency_meta.json`, `dup_eval.json`; from v4: `dup_eval_v4.json` (all 12 configurations) and
+  `dup_thresholds_v4.json` (chosen operating point); from v3: `trust_rules.py`, `scenarios.json`, `vet_price_reference.json`,
   `text_anomaly_compact.json` (browser text model) and `v3_results.json` (all v3 metrics). Large outputs
   (embeddings, ONNX models, the duplicate index, `text_anomaly_model.joblib`) stay as Kaggle kernel outputs and are
   not committed.
