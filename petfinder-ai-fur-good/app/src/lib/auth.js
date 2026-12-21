@@ -123,7 +123,9 @@ export const claims = () => {
   const t = store.get(TOKENS_KEY)
   return t?.id_token ? decodeJwt(t.id_token) : null
 }
-export const isAdmin = () => (claims()?.['cognito:groups'] || []).includes('admin')
+export const hasGroup = (g) => (claims()?.['cognito:groups'] || []).includes(g)
+export const isAdmin = () => hasGroup('admin')
+export const isClinic = () => hasGroup('clinic')
 
 /** Clears the session and ends it at Cognito too. */
 export function signOut() {

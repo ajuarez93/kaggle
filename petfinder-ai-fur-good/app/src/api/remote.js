@@ -10,6 +10,8 @@ export class ApiError extends Error {
   }
 }
 export const isAuthError = (e) => e instanceof ApiError && (e.status === 401 || e.status === 403)
+/** snake_case error code from the API body, or null. */
+export const errorCode = (e) => (e instanceof ApiError && e.body && typeof e.body === 'object' ? e.body.error || null : null)
 
 export function createRemoteApi(baseUrl) {
   const base = baseUrl.replace(/\/$/, '')
@@ -85,5 +87,27 @@ export function createRemoteApi(baseUrl) {
     getLedger: () => call('GET', '/ledger'),
     /** POST /admin/reset (auth, admin group, DEMO_MODE only) */
     resetDemo: () => call('POST', '/admin/reset', { auth: true }),
+    /** GET /admin/alerts (auth, admin) -> [{campaign summary, trust}] for review + blocked appeals */
+    adminAlerts: () => call('GET', '/admin/alerts', { auth: true }),
+
+    // ---- S5: clinic panel, payouts, public payout receipt ----
+    /** POST /clinic/claim (auth) {registration} -> {clinic, verified}; 404 registration_unknown */
+    clinicClaim: ({ registration }) => call('POST', '/clinic/claim', { auth: true, body: { registration } }),
+    /** POST /clinic/verify (auth, clinic) {registration} -> {clinic, released}; 422 registration_not_in_registry */
+    clinicVerify: ({ registration }) => call('POST', '/clinic/verify', { auth: true, body: { registration } }),
+    /** GET /clinic/me (auth, clinic) -> {clinic, appeals, payouts}; null when the caller has no clinic (403/404) */
+    clinicMe: () =>
+      call('GET', '/clinic/me', { auth: true }).catch((e) => {
+        if (e instanceof ApiError && (e.status === 404 || errorCode(e) === 'clinic_not_claimed')) return null
+        throw e
+      }),
+    /** POST /clinic/payouts (auth, clinic) {campaignId} -> Payout; 409 clinic_unverified | nothing_to_pay_out */
+    clinicPayout: ({ campaignId }) => call('POST', '/clinic/payouts', { auth: true, body: { campaignId } }),
+    /** GET /payouts/{id} -> Payout | null */
+    getPayout: (id) =>
+      call('GET', `/payouts/${encodeURIComponent(id)}`).catch((e) => {
+        if (e instanceof ApiError && e.status === 404) return null
+        throw e
+      }),
   }
 }

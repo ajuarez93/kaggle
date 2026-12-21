@@ -1,26 +1,48 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useParams, Link, useSearchParams } from 'react-router-dom'
-import { MapPin, Stethoscope, BadgeCheck, HandCoins, Check, Info, Loader2 } from 'lucide-react'
+import { MapPin, Stethoscope, HandCoins, Check, Sparkles, ChevronDown, Loader2 } from 'lucide-react'
 import api, { isRemote } from '../api/index.js'
 import { trustFor } from '../lib/trustEval.js'
-import { rm, rm2, pct, sumBy, dateShort, photoKey, photoSrc, photoSrcIn } from '../lib/format.js'
-import TrustChip from '../components/TrustChip.jsx'
+import { dateShort, photoKey, photoSrc, photoSrcIn } from '../lib/format.js'
 import TrustPanel from '../components/TrustPanel.jsx'
-import SimulatedTag from '../components/SimulatedTag.jsx'
 import Notice from '../components/Notice.jsx'
+import NotFound from './NotFound.jsx'
+import Button from '../components/ui/Button.jsx'
+import Badge, { TrustChip, SimulatedChip, HeldChip, ClinicChip } from '../components/ui/Badge.jsx'
+import Progress from '../components/ui/Progress.jsx'
+import Money from '../components/ui/Money.jsx'
+import { money } from '../components/ui/formatMoney.js'
+import Hash from '../components/ui/Hash.jsx'
+import Segmented from '../components/ui/Segmented.jsx'
+import Skeleton from '../components/ui/Skeleton.jsx'
 
-const SIMULATED_METHODS = [
-  ['FPX', 'Online banking'],
-  ['DuitNow', 'QR / transfer'],
-  ['e-wallet', 'Touch ’n Go, GrabPay'],
+const METHODS = [
+  { value: 'card', label: 'Card', by: 'by card' },
+  { value: 'fpx', label: 'FPX', by: 'by FPX' },
+  { value: 'duitnow', label: 'DuitNow', by: 'by DuitNow' },
+  { value: 'ewallet', label: 'e-wallet', by: 'by e-wallet' },
 ]
-// Remote mode adds card (Stripe Checkout, test mode); every other method stays simulated.
-const METHODS = isRemote ? [['Card', 'Visa / Mastercard, Stripe test mode'], ...SIMULATED_METHODS] : SIMULATED_METHODS
-const API_METHOD = { Card: 'card', FPX: 'fpx', DuitNow: 'duitnow', 'e-wallet': 'ewallet' }
 const TIP_RATE = 0.05
 const SESSION_POLL_MS = 2000
 const SESSION_TIMEOUT_MS = 60_000
-const HELD_LABEL = 'held (clinic pending verification)'
+const sum = (arr, f) => arr.reduce((s, x) => s + (Number(f(x)) || 0), 0)
+
+function PageSkeleton() {
+  return (
+    <div aria-busy="true" aria-label="Loading appeal">
+      <Skeleton width="30%" height={12} />
+      <Skeleton width="55%" height={40} style={{ marginTop: 10 }} />
+      <Skeleton width="70%" height={14} style={{ marginTop: 10, marginBottom: 24 }} />
+      <div className="appeal-grid">
+        <div className="grid">
+          <Skeleton height={0} style={{ aspectRatio: '16 / 10', borderRadius: 16 }} />
+          <Skeleton count={4} width={['100%', '95%', '90%', '60%']} />
+        </div>
+        <Skeleton height={420} radius={16} />
+      </div>
+    </div>
+  )
+}
 
 export default function CampaignPage() {
   const { id } = useParams()
@@ -32,35 +54,41 @@ export default function CampaignPage() {
   const [photo, setPhoto] = useState(null)
   const [alloc, setAlloc] = useState({})
   const [tip, setTip] = useState(true)
-  const [method, setMethod] = useState(isRemote ? 'Card' : 'FPX')
+  const [method, setMethod] = useState('card')
   const [paying, setPaying] = useState(false)
   const [payError, setPayError] = useState('')
   const [receipt, setReceipt] = useState(null)
   const [matchedSoFar, setMatchedSoFar] = useState(0)
   const [heldTotal, setHeldTotal] = useState(0)
   const [session, setSession] = useState(null) // null | 'pending' | 'expired' | 'timeout'
+  const [loadError, setLoadError] = useState('')
 
   const applyLedger = (ledger) => {
     const mine = ledger.filter((e) => e.campaignId === id)
-    setMatchedSoFar(sumBy(mine.filter((e) => e.kind === 'sponsor_match'), (e) => e.amount_myr))
-    setHeldTotal(sumBy(mine.filter((e) => e.held), (e) => e.amount_myr))
+    setMatchedSoFar(sum(mine.filter((e) => e.kind === 'sponsor_match'), (e) => e.amount_myr))
+    setHeldTotal(sum(mine.filter((e) => e.held), (e) => e.amount_myr))
   }
 
   useEffect(() => {
     let alive = true
-    Promise.all([api.getCampaign(id), api.listClinics(), api.getSponsor(), api.getLedger()]).then(([camp, k, s, ledger]) => {
-      if (!alive) return
-      setClinics(k)
-      setSponsor(s)
-      setC(camp)
-      setPhoto(camp?.cover || null)
-      applyLedger(ledger)
-    })
+    setC(undefined)
+    setReceipt(null)
+    setAlloc({})
+    Promise.all([api.getCampaign(id), api.listClinics(), api.getSponsor(), api.getLedger()])
+      .then(([camp, k, s, ledger]) => {
+        if (!alive) return
+        setClinics(k)
+        setSponsor(s)
+        setC(camp)
+        setPhoto(camp?.cover || null)
+        applyLedger(ledger)
+      })
+      .catch((e) => alive && setLoadError(e.message))
     return () => { alive = false }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- applyLedger only closes over `id`
   }, [id])
 
-  // Back from Stripe Checkout (/campaign/{id}?session=…): poll the session every 2 s for up to 60 s.
+  // Back from Stripe Checkout (/appeal/{id}?session=…): poll the session every 2 s for up to 60 s.
   useEffect(() => {
     if (!sessionId) return undefined
     let alive = true
@@ -82,14 +110,7 @@ export default function CampaignPage() {
           setC(fresh)
           applyLedger(ledger)
           setAlloc({})
-          setReceipt({
-            receiptHash: d.receiptHash,
-            entries,
-            subtotal: sumBy(entries.filter((e) => e.kind === 'donation'), (e) => e.amount_myr),
-            tipMyr: sumBy(entries.filter((e) => e.kind === 'tip'), (e) => e.amount_myr),
-            method: 'Card',
-            simulated: entries.length > 0 && entries.every((e) => e.simulated),
-          })
+          setReceipt({ receiptHash: d.receiptHash, entries, method: 'card', simulated: entries.length > 0 && entries.every((e) => e.simulated) })
           done(null)
           return
         }
@@ -116,19 +137,26 @@ export default function CampaignPage() {
   }, [id, sessionId, setSearchParams])
 
   const ev = useMemo(() => (c ? trustFor(c, clinics) : null), [c, clinics])
-  if (c === undefined) return <p className="muted">Loading appeal…</p>
-  if (c === null) return <div className="card pad"><h1>Appeal not found</h1><Link to="/">Back to appeals</Link></div>
+  if (loadError) return <Notice kind="bad">The appeal could not be loaded: {loadError}</Notice>
+  if (c === undefined) return <PageSkeleton />
+  if (c === null) return <NotFound />
 
   const clinic = clinics.find((k) => k.id === c.clinicId)
-  const goal = sumBy(c.items, (i) => i.amount_myr)
-  const raised = sumBy(c.items, (i) => i.raised_myr)
+  const goal = sum(c.items, (i) => i.amount_myr)
+  const raised = sum(c.items, (i) => i.raised_myr)
   const status = ev.result.status
-  const canDonate = status !== 'blocked'
+  const canDonate = status !== 'blocked' && c.status === 'open'
   const matchEligible = status === 'verified' && sponsor
-  const subtotal = sumBy(Object.values(alloc), (v) => v)
+  const subtotal = sum(Object.values(alloc), (v) => v)
   const tipMyr = tip ? Math.round(subtotal * TIP_RATE) : 0 // whole ringgit, as recorded on the ledger
   const matchEstimate = matchEligible ? Math.min(Math.round(subtotal * sponsor.matchRate), Math.max(0, sponsor.capPerCampaignMyr - matchedSoFar)) : 0
-  const cardMethod = isRemote && method === 'Card'
+  const total = subtotal + tipMyr
+  const cardIsReal = isRemote && method === 'card'
+  const coachPick = c.photos.slice().sort((a, b) => (b.coach ?? -1) - (a.coach ?? -1))[0]
+  const shownKey = photo || c.cover
+  const openItems = c.items.filter((it) => it.amount_myr - it.raised_myr > 0)
+  const fundedItems = c.items.filter((it) => it.amount_myr - it.raised_myr <= 0)
+  const methodMeta = METHODS.find((m) => m.value === method)
 
   const setAmount = (itemId, v, maxLeft) => {
     const n = Math.max(0, Math.min(maxLeft, Math.round(Number(v) || 0)))
@@ -142,10 +170,9 @@ export default function CampaignPage() {
     setPayError('')
     const allocations = Object.entries(alloc).filter(([, v]) => v > 0).map(([itemId, amount_myr]) => ({ itemId, amount_myr }))
     try {
-      const res = await api.donate({ campaignId: c.id, allocations, tipMyr, method: isRemote ? API_METHOD[method] : method, sponsorMatch: Boolean(matchEligible), sponsor })
+      const res = await api.donate({ campaignId: c.id, allocations, tipMyr, method, sponsorMatch: Boolean(matchEligible), sponsor })
       if (res.checkoutUrl) {
-        // Stripe Checkout; Stripe sends the donor back to /campaign/{id}?session=… (poll above).
-        window.location.assign(res.checkoutUrl)
+        window.location.assign(res.checkoutUrl) // Stripe sends the donor back to /appeal/{id}?session=…
         return
       }
       const [fresh, ledger] = await Promise.all([api.getCampaign(c.id), api.getLedger()])
@@ -153,7 +180,7 @@ export default function CampaignPage() {
       applyLedger(ledger)
       setAlloc({})
       const entries = res.entries || []
-      setReceipt({ ...res, entries, subtotal, tipMyr, method, simulated: !isRemote || entries.some((x) => x.simulated) })
+      setReceipt({ receiptHash: res.receiptHash, entries, method, simulated: !isRemote || res.simulated || entries.some((x) => x.simulated) })
     } catch (err) {
       setPayError(err.message)
     }
@@ -162,165 +189,190 @@ export default function CampaignPage() {
 
   return (
     <>
-      <div className="row" style={{ justifyContent: 'space-between', marginBottom: 8 }}>
+      <div className="page-head">
         <div>
-          <div className="eyebrow">Appeal {c.id} · published {dateShort(c.createdAt)}</div>
-          <h1 style={{ marginBottom: 4 }}>{c.name} <span className="muted" style={{ fontFamily: 'var(--font-sans)', fontSize: '1rem', fontWeight: 400 }}>· {c.species}</span></h1>
-          <div className="row muted" style={{ fontSize: '0.9rem', gap: 14 }}>
+          <span className="eyebrow">Appeal {c.id} · published {dateShort(c.createdAt)}</span>
+          <div className="appeal-title">
+            <h1 style={{ margin: 0 }}>{c.name}</h1>
+            <span className="species">{c.species}</span>
+          </div>
+          <div className="meta-line">
             <span><MapPin size={14} aria-hidden="true" /> {c.location}</span>
-            <span><Stethoscope size={14} aria-hidden="true" /> {clinic?.name || '—'}{clinic?.verified && <> <BadgeCheck size={14} aria-hidden="true" style={{ color: 'var(--ok)', verticalAlign: '-2px' }} /> verified</>}</span>
+            <span><Stethoscope size={14} aria-hidden="true" /> {clinic?.name || '—'}{clinic && <ClinicChip verified={clinic.verified} size="micro" />}</span>
             <span>by {c.rescuerAlias}</span>
           </div>
         </div>
-        <TrustChip status={status} size={16} />
+        <TrustChip status={status} size="lg" />
       </div>
 
-      <div className="two-col">
-        <div className="grid" style={{ gap: 20 }}>
+      <div className="appeal-grid">
+        <div className="grid" style={{ gap: 24 }}>
           <div className="gallery">
-            <div className="main"><img src={photoSrcIn(c, photo || c.cover)} alt={`${c.name}, ${c.species}, photo`} /></div>
-            {c.photos.length > 1 && c.photos.map((p, i) => (
-              <button key={photoKey(p) + i} type="button" aria-pressed={photo === photoKey(p)} onClick={() => setPhoto(photoKey(p))} aria-label={`Show photo ${i + 1}${photoKey(p) === c.cover ? ' (cover)' : ''}`}>
-                <img src={photoSrc(p)} alt="" />
-              </button>
-            ))}
+            <div className="main">
+              <img src={photoSrcIn(c, shownKey)} alt={`${c.name}, ${c.species}`} />
+              {coachPick && photoKey(coachPick) === shownKey && c.photos.length > 1 && (
+                <Badge tone="neutral" size="micro" className="coach-pick" icon={<Sparkles aria-hidden="true" />} title="The photo coach ranked this photo first">coach pick</Badge>
+              )}
+            </div>
+            {c.photos.length > 1 && (
+              <div className="thumbs">
+                {c.photos.map((p, i) => (
+                  <button key={photoKey(p) + i} type="button" aria-pressed={shownKey === photoKey(p)} onClick={() => setPhoto(photoKey(p))} aria-label={`Show photo ${i + 1}${photoKey(p) === c.cover ? ' (cover)' : ''}`}>
+                    <img src={photoSrc(p)} alt="" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <section className="card pad" aria-labelledby="story-h">
-            <h2 id="story-h" style={{ fontSize: '1.3rem' }}>The story</h2>
-            <p className="desc" style={{ marginBottom: 0 }}>{c.description}</p>
+            <h2 id="story-h" style={{ fontSize: '1.5rem' }}>The story</h2>
+            <p className="desc mb-0">{c.description}</p>
           </section>
 
           <TrustPanel evaluation={ev} />
         </div>
 
-        <div className="sticky-side grid" style={{ gap: 16 }}>
+        <div className="side grid" style={{ gap: 16 }}>
           <section className="card pad" aria-labelledby="donate-h">
-            <div className="row" style={{ justifyContent: 'space-between' }}>
-              <h2 id="donate-h" style={{ fontSize: '1.3rem', margin: 0 }}>Fund an item</h2>
-              {cardMethod ? <span className="tag">Stripe test mode</span> : <SimulatedTag>Simulated payment</SimulatedTag>}
-            </div>
-            <p className="muted" style={{ fontSize: '0.9rem', margin: '6px 0 12px' }}>
-              <b style={{ color: 'var(--ink)' }}>{rm(raised)}</b> of {rm(goal)} · {pct(raised, goal)}%
-              {heldTotal > 0 && <> · <span className="tag">{rm(heldTotal)} {HELD_LABEL}</span></>}
-            </p>
-            <div className={`progress ${raised >= goal ? 'done' : ''}`} role="progressbar" aria-valuenow={pct(raised, goal)} aria-valuemin={0} aria-valuemax={100} aria-label="Total funded"><span style={{ width: `${pct(raised, goal)}%` }} /></div>
-
-            {!canDonate && (
-              <Notice kind="bad" style={{ marginTop: 14 }}>This appeal is blocked. Donations are closed until an admin resolves the alert.</Notice>
-            )}
-            {canDonate && ev.result.payout_blocked && (
-              <Notice kind="warn" style={{ marginTop: 14 }}>You can still give: funds stay in escrow until the clinic is verified.</Notice>
-            )}
-            {session === 'pending' && (
-              <Notice kind="info" style={{ marginTop: 14 }}><span className="row" style={{ gap: 6 }}><Loader2 size={14} className="spin" aria-hidden="true" /> Confirming your card payment with Stripe…</span></Notice>
-            )}
-            {session === 'expired' && (
-              <Notice kind="warn" style={{ marginTop: 14 }}>The checkout session expired before payment; nothing was charged.</Notice>
-            )}
-            {session === 'timeout' && (
-              <Notice kind="warn" style={{ marginTop: 14 }}>Payment still pending after 60 seconds. If you completed the checkout, it will appear on the public ledger once Stripe confirms it.</Notice>
-            )}
-            {payError && <Notice kind="bad" style={{ marginTop: 14 }}>{payError}</Notice>}
-
             {receipt ? (
-              <div className="receipt" style={{ marginTop: 14 }}>
-                <div className="row" style={{ gap: 8 }}><Check size={18} aria-hidden="true" style={{ color: 'var(--ok)' }} /> <b>Thank you. Recorded on the public ledger.</b></div>
-                <div className="summary-line"><span>Items</span><span>{rm2(receipt.subtotal)}</span></div>
-                {receipt.tipMyr > 0 && <div className="summary-line"><span>Tip to PetFinder.my</span><span>{rm2(receipt.tipMyr)}</span></div>}
-                {receipt.entries.filter((e) => e.kind === 'sponsor_match').length > 0 && (
-                  <div className="summary-line"><span>Sponsor match ({sponsor.name})</span><span>{rm(sumBy(receipt.entries.filter((e) => e.kind === 'sponsor_match'), (e) => e.amount_myr))}</span></div>
-                )}
-                <div className="summary-line"><span>Method</span><span>{receipt.method} {receipt.simulated !== false ? <SimulatedTag>simulated</SimulatedTag> : <span className="tag">Stripe test mode</span>}</span></div>
-                {receipt.entries.some((e) => e.held) && <div className="summary-line"><span>Payout</span><span><span className="tag">{HELD_LABEL}</span></span></div>}
-                <div className="summary-line"><span>Receipt hash</span><span className="mono">{receipt.receiptHash}</span></div>
-                <div className="row" style={{ marginTop: 10 }}>
-                  <Link className="btn btn-secondary btn-sm" to="/ledger">View ledger</Link>
-                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => setReceipt(null)}>Give again</button>
-                </div>
-              </div>
+              <ReceiptPanel receipt={receipt} clinic={clinic} sponsor={sponsor} items={c.items} onAgain={() => setReceipt(null)} />
             ) : (
-              <form onSubmit={pay} aria-disabled={!canDonate}>
-                <fieldset disabled={!canDonate || paying} style={{ border: 0, padding: 0, margin: '8px 0 0' }}>
-                  <legend className="sr-only">Choose items and amounts</legend>
-                  {c.items.map((it) => {
-                    const left = Math.max(0, it.amount_myr - it.raised_myr)
-                    const p = pct(it.raised_myr, it.amount_myr)
-                    const v = alloc[it.id] ?? ''
-                    return (
-                      <div key={it.id} className="donate-item">
-                        <input type="checkbox" id={`chk-${it.id}`} checked={Boolean(v)} disabled={left === 0} onChange={(e) => setAmount(it.id, e.target.checked ? Math.min(left, 50) : 0, left)} aria-label={`Fund ${it.name}`} />
-                        <div>
-                          <label htmlFor={`amt-${it.id}`} style={{ fontWeight: 600, display: 'block' }}>{it.name}</label>
-                          <div className="muted" style={{ fontSize: '0.82rem' }}>{rm(it.raised_myr)} of {rm(it.amount_myr)} · {left === 0 ? 'fully funded' : `${rm(left)} left`}</div>
-                          <div className={`progress ${p >= 100 ? 'done' : ''}`} style={{ margin: '6px 0' }} role="progressbar" aria-valuenow={p} aria-valuemin={0} aria-valuemax={100} aria-label={`${it.name} funded ${p}%`}><span style={{ width: `${p}%` }} /></div>
-                          {left > 0 && (
-                            <div className="amt">
-                              <span className="muted">RM</span>
-                              <input id={`amt-${it.id}`} type="number" inputMode="numeric" min={0} max={left} step={1} value={v} placeholder="0" onChange={(e) => setAmount(it.id, e.target.value, left)} />
-                              <button type="button" className="btn btn-ghost btn-sm" onClick={() => setAmount(it.id, left, left)}>Fund all</button>
+              <>
+                <div className="card-h" style={{ marginBottom: 12 }}>
+                  <h2 id="donate-h" style={{ fontSize: '1.5rem' }}>Fund an item</h2>
+                  {isRemote ? <Badge tone="outline">Stripe test mode</Badge> : <SimulatedChip>Simulated payment</SimulatedChip>}
+                </div>
+                <Progress raised={raised} goal={goal} label="Total funded" />
+                {heldTotal > 0 && <p className="sec faint mt-8 mb-0"><HeldChip size="micro" /> <Money value={heldTotal} /> held in escrow until the clinic is verified</p>}
+
+                {!canDonate && <Notice kind="bad" style={{ marginTop: 16 }}>This appeal is blocked. Donations are closed until an admin resolves the alert.</Notice>}
+                {canDonate && ev.result.payout_blocked && <Notice kind="held" style={{ marginTop: 16 }}>You can still give: funds stay in escrow until the clinic is verified.</Notice>}
+                {session === 'pending' && <Notice kind="info" style={{ marginTop: 16 }}><span className="row" style={{ gap: 6 }}><Loader2 size={14} className="spin" aria-hidden="true" /> Confirming your card payment with Stripe…</span></Notice>}
+                {session === 'expired' && <Notice kind="warn" style={{ marginTop: 16 }}>The checkout session expired before payment; nothing was charged.</Notice>}
+                {session === 'timeout' && <Notice kind="warn" style={{ marginTop: 16 }}>Payment still pending after 60 seconds. If you completed the checkout, it will appear on the public ledger once Stripe confirms it.</Notice>}
+                {payError && <Notice kind="bad" style={{ marginTop: 16 }}>{payError}</Notice>}
+
+                <form onSubmit={pay} aria-disabled={!canDonate}>
+                  <fieldset disabled={!canDonate || paying} style={{ border: 0, padding: 0, margin: '12px 0 0', minWidth: 0 }}>
+                    <legend className="sr-only">Choose items and amounts</legend>
+                    {openItems.map((it) => {
+                      const left = Math.max(0, it.amount_myr - it.raised_myr)
+                      const v = alloc[it.id] ?? ''
+                      return (
+                        <div key={it.id} className="pay-item">
+                          <input type="checkbox" id={`chk-${it.id}`} checked={Boolean(v)} onChange={(e) => setAmount(it.id, e.target.checked ? Math.min(left, 50) : 0, left)} aria-label={`Fund ${it.name}`} />
+                          <div>
+                            <div className="pi-main">
+                              <label htmlFor={`amt-${it.id}`}>{it.name}</label>
+                              <span className="num sec faint nowrap">{money(left)} left</span>
                             </div>
-                          )}
+                            <div className="pi-sub">{money(it.raised_myr)} of {money(it.amount_myr)}</div>
+                          </div>
+                          <div className="amt">
+                            <div className="input-affix">
+                              <span className="affix" aria-hidden="true">RM</span>
+                              <input id={`amt-${it.id}`} type="number" inputMode="numeric" min={0} max={left} step={1} value={v} placeholder="0" onChange={(e) => setAmount(it.id, e.target.value, left)} />
+                            </div>
+                            <Button variant="ghost" size="sm" onClick={() => setAmount(it.id, left, left)}>Fund all</Button>
+                          </div>
                         </div>
-                      </div>
-                    )
-                  })}
+                      )
+                    })}
+                    {fundedItems.length > 0 && (
+                      <details className="disclosure" style={{ borderTop: openItems.length ? '1px solid var(--line)' : 0 }}>
+                        <summary><Check size={16} aria-hidden="true" /> {fundedItems.length} item{fundedItems.length > 1 ? 's' : ''} funded <ChevronDown size={16} aria-hidden="true" /></summary>
+                        <div className="body">
+                          {fundedItems.map((it) => (
+                            <div key={it.id} className="summary-line" style={{ padding: '4px 0' }}><span>{it.name}</span><Money value={it.amount_myr} /></div>
+                          ))}
+                        </div>
+                      </details>
+                    )}
+                    {openItems.length === 0 && <p className="muted sec mt-16">Every item of this appeal is funded.</p>}
 
-                  <div className="field" style={{ marginTop: 14 }}>
-                    <span className="label">Payment method</span>
-                    <div className="pay-methods" role="radiogroup" aria-label={isRemote ? 'Payment method' : 'Payment method (simulated)'}>
-                      {METHODS.map(([m, sub]) => (
-                        <label key={m}>
-                          <input type="radio" name="method" value={m} checked={method === m} onChange={() => setMethod(m)} />
-                          <span>{m}</span>
-                          <span className="muted" style={{ fontWeight: 400, fontSize: '0.75rem' }}>{isRemote && m !== 'Card' ? `${sub} · simulated` : sub}</span>
-                        </label>
-                      ))}
+                    <div className="field" style={{ marginTop: 16 }}>
+                      <span className="label-text" id="method-l">Payment method</span>
+                      <Segmented
+                        name="method"
+                        label="Payment method"
+                        value={method}
+                        onChange={setMethod}
+                        options={METHODS.map((m) => ({ value: m.value, label: m.label, chip: m.value !== 'card' ? <SimulatedChip size="micro">simulated</SimulatedChip> : (isRemote ? <span className="faint" style={{ fontSize: '0.6875rem', fontWeight: 500 }}>Stripe test</span> : <SimulatedChip size="micro">simulated</SimulatedChip>) }))}
+                      />
+                      <span className="help">
+                        {cardIsReal ? 'Stripe Checkout in test mode: card 4242 4242 4242 4242, any future date, any CVC. No real money moves.' : 'Nothing is charged in this build.'}
+                      </span>
                     </div>
-                    {!isRemote && <span className="hint"><Info size={12} aria-hidden="true" /> Simulated: nothing is charged. Stripe test mode (card 4242 4242 4242 4242) arrives in the next sprint.</span>}
-                    {isRemote && cardMethod && <span className="hint"><Info size={12} aria-hidden="true" /> Stripe Checkout in test mode: use card 4242 4242 4242 4242, any future date, any CVC. No real money moves.</span>}
-                    {isRemote && !cardMethod && <span className="hint"><Info size={12} aria-hidden="true" /> Simulated: nothing is charged. Only card payments go through Stripe in this build.</span>}
-                  </div>
 
-                  <label className="row" style={{ gap: 8, fontSize: '0.95rem' }}>
-                    <input type="checkbox" checked={tip} onChange={(e) => setTip(e.target.checked)} />
-                    Add a 5% tip to PetFinder.my to keep the platform free for rescuers
-                  </label>
-
-                  <div style={{ marginTop: 12 }}>
-                    <div className="summary-line"><span>Items</span><span>{rm2(subtotal)}</span></div>
-                    {tip && <div className="summary-line"><span>Tip (5%)</span><span>{rm2(tipMyr)}</span></div>}
                     {matchEligible && (
-                      <div className="summary-line" style={{ color: 'var(--accent-2)' }}>
-                        <span><HandCoins size={14} aria-hidden="true" style={{ verticalAlign: '-2px' }} /> {sponsor.name} matches 50% <SimulatedTag>simulated</SimulatedTag></span>
-                        <span>+{rm(matchEstimate)}</span>
+                      <div className="summary-line" style={{ color: 'var(--green-ink)' }}>
+                        <span className="row" style={{ gap: 6 }}><HandCoins size={14} aria-hidden="true" /> <Link to="/sponsor" style={{ color: 'inherit' }}>{sponsor.name}</Link> matches 50% <SimulatedChip size="micro">simulated</SimulatedChip></span>
+                        <Money value={matchEstimate} sign />
                       </div>
                     )}
-                    <div className="summary-line total"><span>You pay</span><span>{rm2(subtotal + tipMyr)}</span></div>
-                  </div>
-                  <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: 10 }} disabled={subtotal <= 0 || paying}>
-                    {cardMethod
-                      ? (paying ? 'Redirecting to Stripe…' : `Pay ${rm2(subtotal + tipMyr)} by card`)
-                      : (paying ? 'Processing (simulated)…' : `Pay ${rm2(subtotal + tipMyr)} · simulated`)}
-                  </button>
-                  {matchEligible && <p className="muted" style={{ fontSize: '0.8rem', margin: '8px 0 0' }}>{sponsor.note} Sponsor is fictional.</p>}
-                </fieldset>
-              </form>
+                    <label className="check" htmlFor="tip">
+                      <input id="tip" type="checkbox" checked={tip} onChange={(e) => setTip(e.target.checked)} />
+                      <span>Add a 5% tip to PetFinder.my to keep the platform free for rescuers</span>
+                    </label>
+
+                    <div style={{ marginTop: 4 }}>
+                      <div className="summary-line"><span>Items</span><Money value={subtotal} /></div>
+                      {tip && <div className="summary-line"><span>Tip (5%)</span><Money value={tipMyr} /></div>}
+                      <div className="summary-line total"><span>Total</span><Money value={total} /></div>
+                    </div>
+                    <Button type="submit" block loading={paying} disabled={total <= 0} style={{ marginTop: 12 }}>
+                      {paying ? (cardIsReal ? 'Redirecting to Stripe' : 'Recording payment') : `Pay ${money(total)} ${methodMeta.by}`}
+                    </Button>
+                  </fieldset>
+                </form>
+              </>
             )}
           </section>
 
           <section className="card pad" aria-labelledby="clinic-h">
-            <h3 id="clinic-h" style={{ fontSize: '1.05rem' }}>Where the money goes</h3>
+            <h3 id="clinic-h" style={{ fontSize: '1.125rem' }}>Where the money goes</h3>
             {clinic ? (
               <>
-                <div style={{ fontWeight: 600 }}>{clinic.name} {clinic.verified ? <span className="chip verified" style={{ marginLeft: 6 }}><BadgeCheck size={12} aria-hidden="true" /> verified</span> : <span className="chip review" style={{ marginLeft: 6 }}>not verified</span>}</div>
-                <div className="muted" style={{ fontSize: '0.9rem' }}>{clinic.city}, {clinic.state} · reg. {clinic.registration} <span className="tag">fictional</span></div>
-                <p className="muted" style={{ fontSize: '0.85rem', margin: '8px 0 0' }}>Payouts go to the clinic's account against this appeal's items. The rescuer never receives funds directly.</p>
+                <div className="row" style={{ gap: 8, fontWeight: 500 }}>{clinic.name} <ClinicChip verified={clinic.verified} size="micro" /></div>
+                <div className="sec faint">{clinic.city}, {clinic.state} · reg. <span className="mono">{clinic.registration}</span> · fictional</div>
+                <p className="sec muted mb-0 mt-8">Payouts go to the clinic against this appeal's items. The rescuer never receives funds directly.</p>
               </>
-            ) : <p className="muted">No clinic selected.</p>}
+            ) : <p className="muted mb-0">No clinic selected.</p>}
           </section>
         </div>
       </div>
     </>
+  )
+}
+
+/** Receipt after a payment: big check, "RM 16 earmarked to <clinic>", lines, hash, ledger link, held notice. */
+function ReceiptPanel({ receipt, clinic, sponsor, items, onAgain }) {
+  const donations = receipt.entries.filter((e) => e.kind === 'donation')
+  const matches = receipt.entries.filter((e) => e.kind === 'sponsor_match')
+  const tips = receipt.entries.filter((e) => e.kind === 'tip')
+  const earmarked = sum(donations, (e) => e.amount_myr)
+  const held = receipt.entries.some((e) => e.held)
+  const methodLabel = METHODS.find((m) => m.value === receipt.method)?.label || receipt.method
+  return (
+    <div aria-live="polite">
+      <div className="receipt-big">
+        <span className="check"><Check size={28} aria-hidden="true" /></span>
+        <Money value={earmarked} size="lg" />
+        <p className="muted mb-0">earmarked to {clinic?.name || 'the clinic'}</p>
+      </div>
+      <div className="receipt-lines">
+        {donations.map((e) => <div key={e.id} className="summary-line"><span>{items.find((i) => i.id === e.itemId)?.name || e.itemId}</span><Money value={e.amount_myr} /></div>)}
+        {matches.length > 0 && <div className="summary-line"><span>Sponsor match ({sponsor?.name || 'sponsor'}) <SimulatedChip size="micro">simulated</SimulatedChip></span><Money value={sum(matches, (e) => e.amount_myr)} sign /></div>}
+        {tips.length > 0 && <div className="summary-line"><span>Tip to PetFinder.my</span><Money value={sum(tips, (e) => e.amount_myr)} /></div>}
+        <div className="summary-line"><span>Method</span><span className="row" style={{ gap: 6 }}>{methodLabel} {receipt.simulated ? <SimulatedChip size="micro">simulated</SimulatedChip> : <Badge tone="outline" size="micro">Stripe test mode</Badge>}</span></div>
+        <div className="summary-line"><span>Receipt hash</span><Hash value={receipt.receiptHash} /></div>
+      </div>
+      {held && <Notice kind="held" style={{ marginTop: 12 }}>Held in escrow: the clinic is not verified yet. The money is released to the clinic once it is.</Notice>}
+      <div className="row mt-16">
+        <Button variant="secondary" size="sm" to={`/ledger?q=${encodeURIComponent(receipt.receiptHash)}`}>View on the ledger</Button>
+        <Button variant="ghost" size="sm" onClick={onAgain}>Give again</Button>
+      </div>
+    </div>
   )
 }

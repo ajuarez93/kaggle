@@ -1,4 +1,4 @@
-# PawTrust front-end MVP (S3)
+# PawTrust front-end (S5)
 
 A light website where a rescuer publishes an appeal for one animal (photos, story, itemised vet costs, clinic), the
 browser computes **explainable trust signals**, a donor funds specific items (payment **simulated** in this build),
@@ -26,13 +26,21 @@ TypeScript, no state library, no backend. Static hosting: S3 + CloudFront with 4
 
 | Route | What |
 |---|---|
-| `/` | Feed of 12 demo appeals with trust-state chips and per-item progress; filter by status; "how trust works" strip |
-| `/new` | Create appeal in four steps: photos (photo coach ranks them, suggests the cover, checks reuse), details (species, story with live scam-pattern score, demo account-age control), cost items (procedure list from the vet price reference + free text, live range check), clinic (fixtures with verified flag). Live trust panel on the side |
-| `/appeal/:id` | Appeal page: gallery, story, trust panel with one-line explanations, donate flow (pick items, FPX / DuitNow / e-wallet **simulated**, 5% tip to PetFinder.my optional, 50% sponsor match on verified appeals, **simulated**), clinic box |
-| `/ledger` | Public ledger: date, appeal, item, type, amount, clinic, receipt hash. Redacted per PDPA 2010: never a donor or rescuer name, email or document; rescuers by alias |
-| `/admin` | Minimal alerts list (blocked / review / limited appeals with the rule reasons) and "reset demo data" |
+| `/` | Feed of the 12 demo appeals as appeal cards (trust chip on the cover, one aggregate progress bar, next unfunded item); blocked appeals are desaturated with a "Hidden from donors" ribbon. Filter by status; "how trust works" strip |
+| `/new` | Create appeal in 3 steps (Animal & photos → Costs & clinic → Review). Photo tiles with the coach score as a ring gauge, species chip, duplicate banner and (remote) a server-analysis skeleton; items table with procedure autocomplete, RM prefix and live range hint; clinic select with the verification chip; review step with a live preview of the card. Trust panel beside the form |
+| `/appeal/:id` | Two columns from 1024 px (content 7/12, sticky pay panel 5/12). Gallery 16:10 with thumbnails and a "coach pick" tag; story; trust panel (one row per rule, "Why these rules" disclosure). Pay panel: checkbox rows with inline amounts, funded items collapsed, segmented method control (Card · FPX · DuitNow · e-wallet, simulated chips), sponsor line, tip toggle, "Pay RM 160 by card". After paying (or back from Stripe) a receipt panel: amount earmarked to the clinic, lines, receipt hash with copy, ledger link, held notice |
+| `/ledger` | Public ledger with search, type chips (donations, sponsor match, tips, payouts, held) and a CSV of the visible rows (download plus a copyable text box when the download is blocked). Table becomes stacked cards at 768 px. Payout rows link to their public receipt. Redacted per PDPA 2010 |
+| `/sponsor` | Public page of the fictional sponsor: the matching rule, total matched, appeals matched, cap, per-appeal progress to the cap |
+| `/clinic` | Clinic panel (auth + Cognito group `clinic` against the API; always open in the mock). Claim a clinic by registration ("Use the demo clinic" in demo mode), verify card with the registry hint, appeals table with raised / paid out / held / available and a "Pay out" confirm dialog, payout receipt sheet, payout history, empty states |
+| `/payouts/:id` | Public payout receipt (lines, date, hash); linked from ledger payout rows |
+| `/admin` | Alerts: review and blocked appeals with the rule that fired (`GET /admin/alerts` in remote mode, admin sign-in), "reset demo data" |
+| `*` | 404 page; an error boundary keeps the header and footer when a page throws |
 
-Works at 390 px and desktop. Inputs have labels, focus is visible, images have alt text, status is never colour-only.
+Design system: `DESIGN.md` is the brief; the tokens live in `src/styles.css` (`:root`) and the components in `src/components/ui/`
+(Button, Badge/TrustChip, Progress + Ring, Money, Hash, Card, Field, Skeleton, EmptyState, Toast, Stepper, Dialog, Segmented).
+Fonts: Fraunces (display), Inter Tight (UI), JetBrains Mono (ids, hashes, amounts) from Google Fonts with system fallbacks.
+Works at 390 px and desktop: no horizontal scroll, tables stack below 768 px, 44-px controls, labels on every input, visible focus,
+alt text on images, `prefers-reduced-motion` respected. The "Demo build" banner is one line and can be dismissed for the session.
 
 ## Trust rules (port of `../artifacts/trust_rules.py`)
 
@@ -103,7 +111,7 @@ numbers and that copy file, so a regeneration keeps the texts.
 
 | Mode | When | Data | Auth | Payments |
 |---|---|---|---|---|
-| **mock** (default) | `VITE_API_BASE` unset or empty | In-memory + localStorage (`pawtrust.db.v1`), seeded from `src/data/demoCampaigns.json`; trust computed in the browser with `evaluateCampaign()` | None (demo account-age slider) | All simulated |
+| **mock** (default) | `VITE_API_BASE` unset or empty | In-memory + localStorage (`pawtrust.db.v1`), seeded from `src/data/demoCampaigns.json`; trust computed in the browser with `evaluateCampaign()`. Implements the S5 routes too (clinic claim / verify / me / payouts, sponsor totals, admin alerts) on the fixtures, so the whole clinic flow is demoable offline | None (demo account-age slider; clinic and admin always visible) | All simulated |
 | **remote** | `VITE_API_BASE` set | `src/api/remote.js`: `fetch` client for every route in `../backend/API.md`; the server's stored `trust` is displayed (`trustFor()` in `src/lib/trustEval.js`) | Cognito hosted UI with PKCE (`src/lib/auth.js`, no SDK): rescuers sign in to create an appeal, admins to reset; donors never sign in | Card through Stripe Checkout (test mode); FPX / DuitNow / e-wallet stay simulated and labelled so |
 
 What changes in remote mode, page by page:
@@ -119,7 +127,11 @@ What changes in remote mode, page by page:
   `GET /donations/{sessionId}` every 2 s for up to 60 s and shows the receipt (`receiptHash`, entries). Any
   `{receiptHash, entries}` answer (other methods, or Stripe keys absent) renders as today with the SIMULATED tag.
   Entries with `held: true` show "held (clinic pending verification)" here and on `/ledger`.
-- `/admin`: the list is public; "Reset demo data" needs an admin sign-in (`POST /admin/reset`).
+- `/admin`: `GET /admin/alerts` and "Reset demo data" need an admin sign-in (group `admin`).
+- `/clinic`: `GET /clinic/me` needs a signed-in user linked to a clinic (`POST /clinic/claim`); the nav shows "Clinic" / "Admin" when
+  the ID token's `cognito:groups` claim carries the group. Demo mode in the front (`VITE_DEMO_MODE=true`, always on in the mock)
+  shows the "Use the demo clinic" button (claims `VC/109/2026`) and the registry hint returned by the API (`registryHint`);
+  `VITE_DEMO_REGISTRY` overrides the hint used by the mock.
 - Photos: the API returns `{photoId, url}` instead of `{file}`; `photoSrc()`/`coverSrc()` in `src/lib/format.js`
   accept both. A relative `url` (`/media/<key>`) is prefixed with `VITE_MEDIA_BASE` when set.
 
