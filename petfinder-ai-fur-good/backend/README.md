@@ -88,8 +88,9 @@ raise `MemorySize` to 1769 MB (one full vCPU, same GB-s cost per analysis).
 ## Deploy (order matters)
 
 Deployed on 2026-12-21 to account `kaggle` (us-east-1), stack `pawtrust`: site https://d2d248a194qqsw.cloudfront.net, API
-`https://jw85zfoas3.execute-api.us-east-1.amazonaws.com/v1`, Cognito domain `pawtrust-ajuarez93`. Stripe keys not loaded yet
-(every payment method answers as simulated).
+`https://jw85zfoas3.execute-api.us-east-1.amazonaws.com/v1`, Cognito domain `pawtrust-ajuarez93`. Stripe test keys loaded in SSM on 2026-12-21 (sandbox "PawTrust demo",
+webhook `pawtrust-api-checkout` on `checkout.session.completed`): card pays through Checkout test mode, the other
+methods stay simulated.
 
 1. **Deploy the stack**
    ```bash
