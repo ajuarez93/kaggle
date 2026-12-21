@@ -156,7 +156,7 @@ def _checkout(campaign: dict, allocations: List[dict], tip: int, sponsor_match: 
     if tip > 0:
         line_items.append({"quantity": 1, "price_data": {"currency": "myr", "unit_amount": tip * 100, "product_data": {"name": "PawTrust tip"}}})
     session = stripe.checkout.Session.create(
-        mode="payment", payment_method_types=["card"], line_items=line_items,
+        mode="payment", line_items=line_items,  # payment methods come from the Dashboard defaults (API 2026-09-30+)
         success_url="%s/appeal/%s?session={CHECKOUT_SESSION_ID}" % (SITE_URL, campaign["id"]),
         cancel_url="%s/appeal/%s" % (SITE_URL, campaign["id"]),
         metadata={"campaignId": campaign["id"], "allocations": json.dumps(allocations), "sponsorMatch": "true" if sponsor_match else "false", "tipMyr": str(tip)},
