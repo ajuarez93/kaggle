@@ -27,7 +27,9 @@ def main():
         os.environ["PAWTRUST_STORE"] = "memory"
     elif not os.environ.get("TABLE_NAME") or not os.environ.get("UPLOADS_BUCKET"):
         sys.exit("TABLE_NAME and UPLOADS_BUCKET are required (or use --memory)")
-    os.environ.setdefault("MEDIA_BASE", "https://example.cloudfront.net/media")
+    if not os.environ.get("MEDIA_BASE") and not args.memory:
+        sys.exit("MEDIA_BASE is required (https://<CloudFrontDomain>/media): photo URLs are stored absolute")
+    os.environ.setdefault("MEDIA_BASE", "https://example.cloudfront.net/media")  # --memory only
     os.environ.setdefault("DEMO_MODE", "true")
 
     import demo
