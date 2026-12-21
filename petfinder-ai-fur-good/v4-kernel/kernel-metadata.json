@@ -1,0 +1,25 @@
+{
+  "id": "ajuarez93/pawtrust-v4-duplicates-multicrop-phash",
+  "title": "PawTrust v4 duplicates multicrop pHash",
+  "code_file": "v4-duplicates-multicrop-phash.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "ajuarez93/torchvision-efficientnet-b0-weights"
+  ],
+  "competition_sources": [
+    "petfinder-ai-fur-good"
+  ],
+  "kernel_sources": [
+    "ajuarez93/pawtrust-v1-embeddings-photo-coach-species",
+    "ajuarez93/pawtrust-v2-urgency-duplicates"
+  ],
+  "model_sources": []
+}

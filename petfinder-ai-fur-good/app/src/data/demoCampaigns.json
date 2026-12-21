@@ -1,0 +1,1408 @@
+{
+ "generated": "2026-12-21.2",
+ "note": "Synthetic appeals: photos and cost items from the competition data (v3 scenarios), hand-written texts (scripts/demo-copy.json), fictional clinics, sponsor, names, aliases and ledger. Trust status is computed live by the app from these signals.",
+ "clinics": [
+  {
+   "id": "VC-100",
+   "name": "Klinik Veterinar Taman Desa",
+   "city": "Kuala Lumpur",
+   "state": "W.P. Kuala Lumpur",
+   "verified": true,
+   "fictional": true,
+   "registration": "VC/100/2026"
+  },
+  {
+   "id": "VC-101",
+   "name": "Puchong Companion Animal Clinic",
+   "city": "Puchong",
+   "state": "Selangor",
+   "verified": true,
+   "fictional": true,
+   "registration": "VC/101/2026"
+  },
+  {
+   "id": "VC-102",
+   "name": "Bangsar South Vet Centre",
+   "city": "Kuala Lumpur",
+   "state": "W.P. Kuala Lumpur",
+   "verified": true,
+   "fictional": true,
+   "registration": "VC/102/2026"
+  },
+  {
+   "id": "VC-103",
+   "name": "Klinik Haiwan Seri Kembangan",
+   "city": "Seri Kembangan",
+   "state": "Selangor",
+   "verified": true,
+   "fictional": true,
+   "registration": "VC/103/2026"
+  },
+  {
+   "id": "VC-104",
+   "name": "Georgetown Animal Hospital",
+   "city": "George Town",
+   "state": "Pulau Pinang",
+   "verified": true,
+   "fictional": true,
+   "registration": "VC/104/2026"
+  },
+  {
+   "id": "VC-105",
+   "name": "Johor Bahru Pet Clinic",
+   "city": "Johor Bahru",
+   "state": "Johor",
+   "verified": true,
+   "fictional": true,
+   "registration": "VC/105/2026"
+  },
+  {
+   "id": "VC-106",
+   "name": "Klinik Veterinar Shah Alam Seksyen 7",
+   "city": "Shah Alam",
+   "state": "Selangor",
+   "verified": true,
+   "fictional": true,
+   "registration": "VC/106/2026"
+  },
+  {
+   "id": "VC-107",
+   "name": "Ipoh Garden Vet Clinic",
+   "city": "Ipoh",
+   "state": "Perak",
+   "verified": true,
+   "fictional": true,
+   "registration": "VC/107/2026"
+  },
+  {
+   "id": "VC-108",
+   "name": "Cheras Pet Care",
+   "city": "Cheras",
+   "state": "W.P. Kuala Lumpur",
+   "verified": false,
+   "fictional": true,
+   "registration": "VC/108/2026"
+  },
+  {
+   "id": "VC-109",
+   "name": "Klinik Haiwan Subang Mewah",
+   "city": "Subang Jaya",
+   "state": "Selangor",
+   "verified": false,
+   "fictional": true,
+   "registration": "VC/109/2026"
+  },
+  {
+   "id": "VC-110",
+   "name": "Kuching Animal Clinic",
+   "city": "Kuching",
+   "state": "Sarawak",
+   "verified": false,
+   "fictional": true,
+   "registration": "VC/110/2026"
+  },
+  {
+   "id": "VC-111",
+   "name": "Klinik Veterinar Kota Bharu",
+   "city": "Kota Bharu",
+   "state": "Kelantan",
+   "verified": false,
+   "fictional": true,
+   "registration": "VC/111/2026"
+  }
+ ],
+ "sponsor": {
+  "id": "SP-01",
+  "name": "Harimau Pet Supplies",
+  "fictional": true,
+  "matchRate": 0.5,
+  "capPerCampaignMyr": 1000,
+  "note": "Matches 50% of each donation to verified appeals, up to RM 1,000 per appeal. Simulated in this build."
+ },
+ "photoIndex": [
+  {
+   "hash": "834e3634393af4cd",
+   "file": "21f4a6abf-1.jpg",
+   "campaignId": "pt-0001"
+  },
+  {
+   "hash": "815930b7cdceb532",
+   "file": "21f4a6abf-2.jpg",
+   "campaignId": "pt-0001"
+  },
+  {
+   "hash": "875a30b5c9ccfa34",
+   "file": "21f4a6abf-3.jpg",
+   "campaignId": "pt-0001"
+  },
+  {
+   "hash": "bc7c87071683371b",
+   "file": "42ea4ccd8-1.jpg",
+   "campaignId": "pt-0002"
+  },
+  {
+   "hash": "8f2fb1309eea411d",
+   "file": "42ea4ccd8-2.jpg",
+   "campaignId": "pt-0002"
+  },
+  {
+   "hash": "9c1ff3400cb6728f",
+   "file": "42ea4ccd8-3.jpg",
+   "campaignId": "pt-0002"
+  },
+  {
+   "hash": "b95807fbd0c45b54",
+   "file": "611045510-1.jpg",
+   "campaignId": "pt-0003"
+  },
+  {
+   "hash": "ec58c98f87466c95",
+   "file": "611045510-2.jpg",
+   "campaignId": "pt-0003"
+  },
+  {
+   "hash": "be43409497379e6a",
+   "file": "611045510-3.jpg",
+   "campaignId": "pt-0003"
+  },
+  {
+   "hash": "cd8db2b358d2cb24",
+   "file": "dde9d290a-1.jpg",
+   "campaignId": "pt-0004"
+  },
+  {
+   "hash": "91846b1d9d2ec7d8",
+   "file": "dde9d290a-2.jpg",
+   "campaignId": "pt-0004"
+  },
+  {
+   "hash": "e3cb9a36c48e2563",
+   "file": "dde9d290a-3.jpg",
+   "campaignId": "pt-0004"
+  },
+  {
+   "hash": "b84bef7784798a10",
+   "file": "1eeb4ea81-1.jpg",
+   "campaignId": "pt-0005"
+  },
+  {
+   "hash": "b1598b979aacd318",
+   "file": "1eeb4ea81-2.jpg",
+   "campaignId": "pt-0005"
+  },
+  {
+   "hash": "cb73c83373863a4c",
+   "file": "1eeb4ea81-3.jpg",
+   "campaignId": "pt-0005"
+  },
+  {
+   "hash": "f6e74a098dd24eb0",
+   "file": "01e5e057b-1.jpg",
+   "campaignId": "pt-0006"
+  },
+  {
+   "hash": "aa54ab8a56ad6b52",
+   "file": "d4f813a7e-1.jpg",
+   "campaignId": "pt-0007"
+  },
+  {
+   "hash": "f4f2cbcc32512dd0",
+   "file": "d4f813a7e-2.jpg",
+   "campaignId": "pt-0007"
+  },
+  {
+   "hash": "c1f2d91c8ccc9b99",
+   "file": "d4f813a7e-3.jpg",
+   "campaignId": "pt-0007"
+  },
+  {
+   "hash": "d33770d24d0f3b30",
+   "file": "be6435852-1.jpg",
+   "campaignId": "pt-0008"
+  },
+  {
+   "hash": "c6b36dd88c499acc",
+   "file": "7c139389d-1.jpg",
+   "campaignId": "pt-0009"
+  },
+  {
+   "hash": "f0d9866c4d329679",
+   "file": "c32ecd5bf-1.jpg",
+   "campaignId": "pt-0010"
+  },
+  {
+   "hash": "c57d824eb568a2c7",
+   "file": "c32ecd5bf-2.jpg",
+   "campaignId": "pt-0010"
+  },
+  {
+   "hash": "d35c062f3a34fd12",
+   "file": "c32ecd5bf-3.jpg",
+   "campaignId": "pt-0010"
+  },
+  {
+   "hash": "e76dca9a189c4d91",
+   "file": "74ca92e79-1.jpg",
+   "campaignId": "pt-0012"
+  },
+  {
+   "hash": "af6dc1c212bab436",
+   "file": "74ca92e79-2.jpg",
+   "campaignId": "pt-0012"
+  },
+  {
+   "hash": "af7c83d434322575",
+   "file": "74ca92e79-3.jpg",
+   "campaignId": "pt-0012"
+  }
+ ],
+ "campaigns": [
+  {
+   "id": "pt-0001",
+   "scenarioId": "S01",
+   "demoVariant": null,
+   "name": "Bandit",
+   "species": "dog",
+   "location": "Puchong, Selangor",
+   "rescuerAlias": "Rescuer B0B0",
+   "accountAgeDays": 22,
+   "createdAt": "2026-12-19T13:00:00.000Z",
+   "description": "Bandit is a young adult female, golden with a white blaze, who has been sleeping outside our office gate in Bandar Kinrara, Puchong, for about two weeks. She is calm and lets us put a lead on her, so we think she was once someone's pet. Puchong Companion Animal Clinic checked her on Monday: thin, worms, and tartar heavy enough that a few teeth are at risk. The plan is a deworming course, a blood panel before anaesthesia, then spay and dental scaling in one session. A colleague will foster her while she recovers, and we will look for an adopter after that.",
+   "descriptionSource": "handwritten",
+   "items": [
+    {
+     "id": "it-1",
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 15,
+     "raised_myr": 15
+    },
+    {
+     "id": "it-2",
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 160,
+     "raised_myr": 143
+    },
+    {
+     "id": "it-3",
+     "name": "Spay (female dog)",
+     "procedure": "spay_dog",
+     "amount_myr": 1355,
+     "raised_myr": 0
+    },
+    {
+     "id": "it-4",
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 650,
+     "raised_myr": 0
+    }
+   ],
+   "clinicId": "VC-101",
+   "status": "open",
+   "photos": [
+    {
+     "file": "21f4a6abf-1.jpg",
+     "width": 640,
+     "height": 480,
+     "coach": 24.63,
+     "p_cat": 0.00001,
+     "hamming": 12,
+     "matched": "521c8652fe13b28cdc060f4bf5a6b70a.jpg"
+    },
+    {
+     "file": "21f4a6abf-2.jpg",
+     "width": 640,
+     "height": 480,
+     "coach": 37.61,
+     "p_cat": 0.00006,
+     "hamming": 12,
+     "matched": "7fc640ad8-1.jpg"
+    },
+    {
+     "file": "21f4a6abf-3.jpg",
+     "width": 640,
+     "height": 480,
+     "coach": 33.48,
+     "p_cat": 0.00004,
+     "hamming": 14,
+     "matched": "8ef4b6cf3-2.jpg"
+    }
+   ],
+   "cover": "21f4a6abf-2.jpg"
+  },
+  {
+   "id": "pt-0002",
+   "scenarioId": "S11",
+   "demoVariant": null,
+   "name": "Mochi",
+   "species": "cat",
+   "location": "Cheras, Kuala Lumpur",
+   "rescuerAlias": "Rescuer CFD6",
+   "accountAgeDays": 91,
+   "createdAt": "2026-12-17T20:12:00.000Z",
+   "description": "Mochi is a ginger kitten, about four months old, male, found dragging a hind leg in a car park in Taman Connaught, Cheras. Klinik Haiwan Seri Kembangan, the clinic our small rescue group uses, X-rayed him the same evening and found a clean break of the femur that needs a pin. His blood work also pointed to FIP, so the vet wants to start the antiviral course before and after the operation. That antiviral course is the largest item here. The rest covers two nights of hospitalisation, pain relief and antibiotics, and his rabies vaccine once he is stable. He purrs through all of it, which makes it harder.",
+   "descriptionSource": "handwritten",
+   "items": [
+    {
+     "id": "it-1",
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 370,
+     "raised_myr": 0
+    },
+    {
+     "id": "it-2",
+     "name": "Pain medication and antibiotics (course)",
+     "procedure": "medication_course",
+     "amount_myr": 145,
+     "raised_myr": 0
+    },
+    {
+     "id": "it-3",
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 95,
+     "raised_myr": 68
+    },
+    {
+     "id": "it-4",
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 2965,
+     "raised_myr": 2738
+    },
+    {
+     "id": "it-5",
+     "name": "FIP antiviral treatment",
+     "procedure": "fip_treatment",
+     "amount_myr": 2300,
+     "raised_myr": 0
+    }
+   ],
+   "clinicId": "VC-103",
+   "status": "open",
+   "photos": [
+    {
+     "file": "42ea4ccd8-1.jpg",
+     "width": 400,
+     "height": 300,
+     "coach": 27.33,
+     "p_cat": 1,
+     "hamming": 14,
+     "matched": "5a3c85e3c-2.jpg"
+    },
+    {
+     "file": "42ea4ccd8-2.jpg",
+     "width": 400,
+     "height": 300,
+     "coach": 37.07,
+     "p_cat": 0.99934,
+     "hamming": 14,
+     "matched": "347be28a8-25.jpg"
+    },
+    {
+     "file": "42ea4ccd8-3.jpg",
+     "width": 400,
+     "height": 300,
+     "coach": 31.9,
+     "p_cat": 1,
+     "hamming": 14,
+     "matched": "82607d1cf-4.jpg"
+    }
+   ],
+   "cover": "42ea4ccd8-2.jpg"
+  },
+  {
+   "id": "pt-0003",
+   "scenarioId": "S02",
+   "demoVariant": null,
+   "name": "Kopi",
+   "species": "dog",
+   "location": "Petaling Jaya, Selangor",
+   "rescuerAlias": "Rescuer F4AD",
+   "accountAgeDays": 14,
+   "createdAt": "2026-12-16T03:24:00.000Z",
+   "description": "Kopi is a chocolate-brown puppy, around three months old, male, that my neighbour and I took in from a drain behind our flats in Section 17, Petaling Jaya. Last night he vomited repeatedly and went very quiet, so we drove him to Klinik Veterinar Taman Desa, the nearest clinic open after hours. The vet suspects he ate something spoiled, put him on a drip and kept him overnight for observation. This appeal covers the after-hours consultation and the one night of hospitalisation. He is already brighter this morning and has eaten a little chicken.",
+   "descriptionSource": "handwritten",
+   "items": [
+    {
+     "id": "it-1",
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 160,
+     "raised_myr": 136
+    },
+    {
+     "id": "it-2",
+     "name": "Emergency / after-hours consultation",
+     "procedure": "emergency_consultation",
+     "amount_myr": 295,
+     "raised_myr": 203
+    }
+   ],
+   "clinicId": "VC-100",
+   "status": "open",
+   "photos": [
+    {
+     "file": "611045510-1.jpg",
+     "width": 450,
+     "height": 480,
+     "coach": 43.89,
+     "p_cat": 0.00002,
+     "hamming": 12,
+     "matched": "acdd47359f205bd27312b24013b02597.jpg"
+    },
+    {
+     "file": "611045510-2.jpg",
+     "width": 640,
+     "height": 620,
+     "coach": 35.53,
+     "p_cat": 0.00005,
+     "hamming": 14,
+     "matched": "2f60db1f7-1.jpg"
+    },
+    {
+     "file": "611045510-3.jpg",
+     "width": 336,
+     "height": 480,
+     "coach": 36.57,
+     "p_cat": 0,
+     "hamming": 12,
+     "matched": "199f37bc2-3.jpg"
+    }
+   ],
+   "cover": "611045510-1.jpg"
+  },
+  {
+   "id": "pt-0004",
+   "scenarioId": "S12",
+   "demoVariant": null,
+   "name": "Teh Tarik",
+   "species": "cat",
+   "location": "Shah Alam, Selangor",
+   "rescuerAlias": "Rescuer EAF2",
+   "accountAgeDays": 1123,
+   "createdAt": "2026-12-14T10:36:00.000Z",
+   "description": "Teh Tarik is a cream-coloured young cat, about a year old, female, named for her milky colour. She turned up at a food court in Seksyen 13, Shah Alam, and the stall owners have fed her for months. Lately she has had loose stools and strains in the litter tray, so I brought her to Bangsar South Vet Centre, the clinic near my office that treats our other fosters. The vet wants a urine and faecal analysis to rule out a urinary infection and parasites, then a course of medication based on the results. The microchip is so she can be registered to her adopter once she is well.",
+   "descriptionSource": "handwritten",
+   "items": [
+    {
+     "id": "it-1",
+     "name": "Pain medication and antibiotics (course)",
+     "procedure": "medication_course",
+     "amount_myr": 115,
+     "raised_myr": 0
+    },
+    {
+     "id": "it-2",
+     "name": "Microchip",
+     "procedure": "microchip",
+     "amount_myr": 50,
+     "raised_myr": 50
+    },
+    {
+     "id": "it-3",
+     "name": "Urine / faecal analysis",
+     "procedure": "urine_faecal_test",
+     "amount_myr": 40,
+     "raised_myr": 43
+    }
+   ],
+   "clinicId": "VC-102",
+   "status": "open",
+   "photos": [
+    {
+     "file": "dde9d290a-1.jpg",
+     "width": 640,
+     "height": 362,
+     "coach": 29.59,
+     "p_cat": 0.99993,
+     "hamming": 10,
+     "matched": "4752b5e0c-6.jpg"
+    },
+    {
+     "file": "dde9d290a-2.jpg",
+     "width": 640,
+     "height": 362,
+     "coach": 33.44,
+     "p_cat": 0.99999,
+     "hamming": 12,
+     "matched": "777f82721-1.jpg"
+    },
+    {
+     "file": "dde9d290a-3.jpg",
+     "width": 271,
+     "height": 479,
+     "coach": 35.83,
+     "p_cat": 0.99942,
+     "hamming": 14,
+     "matched": "10e26690b-4.jpg"
+    }
+   ],
+   "cover": "dde9d290a-3.jpg"
+  },
+  {
+   "id": "pt-0005",
+   "scenarioId": "S03",
+   "demoVariant": null,
+   "name": "Oyen",
+   "species": "dog",
+   "location": "George Town, Pulau Pinang",
+   "rescuerAlias": "Rescuer 6BE4",
+   "accountAgeDays": 17,
+   "createdAt": "2026-12-12T17:48:00.000Z",
+   "description": "Oyen is a black-and-tan adult male, about two years old, who was left tied to a lamp post near the Jelutong market in George Town. My daughter named him Oyen before anyone pointed out that there is nothing orange about him, and the name stuck. He is thin and has had diarrhoea since we brought him home, so Georgetown Animal Hospital will run a faecal and urine analysis to find out what he is carrying and start a deworming course. Nothing dramatic, just the basics he needs before he can go to a foster home. He travels well in a crate and loves car rides.",
+   "descriptionSource": "handwritten",
+   "items": [
+    {
+     "id": "it-1",
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 15,
+     "raised_myr": 8
+    },
+    {
+     "id": "it-2",
+     "name": "Urine / faecal analysis",
+     "procedure": "urine_faecal_test",
+     "amount_myr": 70,
+     "raised_myr": 38
+    }
+   ],
+   "clinicId": "VC-104",
+   "status": "open",
+   "photos": [
+    {
+     "file": "1eeb4ea81-1.jpg",
+     "width": 300,
+     "height": 400,
+     "coach": 40.33,
+     "p_cat": 0.00226,
+     "hamming": 14,
+     "matched": "34510ef6dfa3950029840337ed45d75b.jpg"
+    },
+    {
+     "file": "1eeb4ea81-2.jpg",
+     "width": 400,
+     "height": 300,
+     "coach": 31.02,
+     "p_cat": 0,
+     "hamming": 14,
+     "matched": "742cced96-2.jpg"
+    },
+    {
+     "file": "1eeb4ea81-3.jpg",
+     "width": 400,
+     "height": 300,
+     "coach": 29.26,
+     "p_cat": 0.00036,
+     "hamming": 16,
+     "matched": "fd740c8dc-2.jpg"
+    }
+   ],
+   "cover": "1eeb4ea81-1.jpg"
+  },
+  {
+   "id": "pt-0006",
+   "scenarioId": "S13",
+   "demoVariant": null,
+   "name": "Simba",
+   "species": "cat",
+   "location": "Johor Bahru, Johor",
+   "rescuerAlias": "Rescuer 8173",
+   "accountAgeDays": 447,
+   "createdAt": "2026-12-11T01:00:00.000Z",
+   "description": "Simba is a dilute tortoiseshell kitten, about three months old, female, rescued from a construction site in Taman Pelangi, Johor Bahru. She eats well but her belly is round and firm in a way that worried the vet at Johor Bahru Pet Clinic. Deworming is the first step; if the swelling does not go down, the vet wants an abdominal ultrasound to check for fluid or an obstruction before deciding on anything else. She is a little shy in new places but settles quickly and already uses the litter tray. I am fostering her at home with my two older cats.",
+   "descriptionSource": "handwritten",
+   "items": [
+    {
+     "id": "it-1",
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 15,
+     "raised_myr": 15
+    },
+    {
+     "id": "it-2",
+     "name": "Abdominal ultrasound",
+     "procedure": "ultrasound",
+     "amount_myr": 165,
+     "raised_myr": 165
+    }
+   ],
+   "clinicId": "VC-105",
+   "status": "open",
+   "photos": [
+    {
+     "file": "01e5e057b-1.jpg",
+     "width": 360,
+     "height": 480,
+     "coach": 28.78,
+     "p_cat": 0.99898,
+     "hamming": 14,
+     "matched": "5d53a131aec8f989f0c3d0d30a294b55.jpg"
+    }
+   ],
+   "cover": "01e5e057b-1.jpg"
+  },
+  {
+   "id": "pt-0007",
+   "scenarioId": "S04",
+   "demoVariant": null,
+   "name": "Latte",
+   "species": "dog",
+   "location": "Ipoh, Perak",
+   "rescuerAlias": "Rescuer 32FB",
+   "accountAgeDays": 18,
+   "createdAt": "2026-12-09T08:12:00.000Z",
+   "description": "Latte is a tan puppy with a dark muzzle, roughly eight weeks old, female, hit by a car on Jalan Sultan Azlan Shah in Ipoh on Saturday night. A passer-by picked her up and we met at Ipoh Garden Vet Clinic, which took her in after hours. She has a simple fracture in a front leg that the vet has splinted, but the X-ray also shows a tear in the diaphragm that needs surgery to repair; that operation is the biggest item on this appeal. The rabies vaccine is scheduled once she is out of recovery. She is eating, wagging, and complaining about the cone.",
+   "descriptionSource": "handwritten",
+   "items": [
+    {
+     "id": "it-1",
+     "name": "Emergency / after-hours consultation",
+     "procedure": "emergency_consultation",
+     "amount_myr": 345,
+     "raised_myr": 0
+    },
+    {
+     "id": "it-2",
+     "name": "Fracture splint / cast (simple fracture)",
+     "procedure": "fracture_splint",
+     "amount_myr": 245,
+     "raised_myr": 0
+    },
+    {
+     "id": "it-3",
+     "name": "Major surgery",
+     "procedure": "major_surgery",
+     "amount_myr": 4840,
+     "raised_myr": 2528
+    },
+    {
+     "id": "it-4",
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 20,
+     "raised_myr": 8
+    }
+   ],
+   "clinicId": "VC-107",
+   "status": "open",
+   "photos": [
+    {
+     "file": "d4f813a7e-1.jpg",
+     "width": 640,
+     "height": 480,
+     "coach": 42.16,
+     "p_cat": 0.00003,
+     "hamming": 12,
+     "matched": "4e1034525-6.jpg"
+    },
+    {
+     "file": "d4f813a7e-2.jpg",
+     "width": 270,
+     "height": 480,
+     "coach": 38.72,
+     "p_cat": 0.00001,
+     "hamming": 14,
+     "matched": "2b446dd3c-3.jpg"
+    },
+    {
+     "file": "d4f813a7e-3.jpg",
+     "width": 640,
+     "height": 360,
+     "coach": 47.03,
+     "p_cat": 0.00003,
+     "hamming": 14,
+     "matched": "77d7f8364-5.jpg"
+    }
+   ],
+   "cover": "d4f813a7e-3.jpg"
+  },
+  {
+   "id": "pt-0008",
+   "scenarioId": "S14",
+   "demoVariant": null,
+   "name": "Pudding",
+   "species": "cat",
+   "location": "Subang Jaya, Selangor",
+   "rescuerAlias": "Rescuer 1905",
+   "accountAgeDays": 1474,
+   "createdAt": "2026-12-07T15:24:00.000Z",
+   "description": "Pudding is a tabby-and-white kitten, about five weeks old, female, who fell from the fourth-floor corridor of our apartment block in USJ, Subang Jaya. She landed on a car roof and the guard found her crying under it. Klinik Veterinar Shah Alam Seksyen 7 X-rayed her: a fractured femur that needs a pin and plate because of her size. That surgery is the only real cost here. The clinic has waived her rabies vaccine, which is why it shows as RM 0. She is in a padded carrier at my place, eating kitten formula and already trying to climb out.",
+   "descriptionSource": "handwritten",
+   "items": [
+    {
+     "id": "it-1",
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 1995,
+     "raised_myr": 0
+    },
+    {
+     "id": "it-2",
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 0,
+     "raised_myr": 0
+    }
+   ],
+   "clinicId": "VC-106",
+   "status": "open",
+   "photos": [
+    {
+     "file": "be6435852-1.jpg",
+     "width": 300,
+     "height": 400,
+     "coach": 34.24,
+     "p_cat": 0.99999,
+     "hamming": 14,
+     "matched": "54fd5fde4-4.jpg"
+    }
+   ],
+   "cover": "be6435852-1.jpg"
+  },
+  {
+   "id": "pt-0009",
+   "scenarioId": "S05",
+   "demoVariant": "inflated_cost",
+   "name": "Biskut",
+   "species": "dog",
+   "location": "Klang, Selangor",
+   "rescuerAlias": "Rescuer 1BCA",
+   "accountAgeDays": 1245,
+   "createdAt": "2026-12-05T22:36:00.000Z",
+   "description": "Biskut is a white puppy with a brown patch over one eye, about four months old, male. A feeder found him under a lorry in Pandamaran, Klang, and is fostering him. He had ticks, and a blood test at Klinik Veterinar Shah Alam Seksyen 7 confirmed tick fever, so the vet has started him on the medication for it. She also found a hard lump on his side and prefers to remove it and send it for testing rather than wait and see. The appeal covers the tick fever medication, the lump removal and a deworming course. He is a happy, noisy pup who wants to be picked up.",
+   "descriptionSource": "handwritten",
+   "items": [
+    {
+     "id": "it-1",
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 62,
+     "raised_myr": 0
+    },
+    {
+     "id": "it-2",
+     "name": "Tumour removal",
+     "procedure": "tumour_removal",
+     "amount_myr": 2760,
+     "raised_myr": 0
+    },
+    {
+     "id": "it-3",
+     "name": "Tick fever (ehrlichiosis) treatment",
+     "procedure": "tick_fever_treatment",
+     "amount_myr": 950,
+     "raised_myr": 0
+    }
+   ],
+   "clinicId": "VC-106",
+   "status": "open",
+   "photos": [
+    {
+     "file": "7c139389d-1.jpg",
+     "width": 480,
+     "height": 270,
+     "coach": 41.09,
+     "p_cat": 0,
+     "hamming": 14,
+     "matched": "4298e4c15-3.jpg"
+    }
+   ],
+   "cover": "7c139389d-1.jpg"
+  },
+  {
+   "id": "pt-0010",
+   "scenarioId": "S06",
+   "demoVariant": "clinic_unverified",
+   "name": "Milo",
+   "species": "dog",
+   "location": "Bandar Sunway, Selangor",
+   "rescuerAlias": "Rescuer 322E",
+   "accountAgeDays": 1135,
+   "createdAt": "2026-12-04T05:48:00.000Z",
+   "description": "Milo is a senior golden retriever, eleven years old, male, surrendered to us by a family in Bandar Sunway who moved into a condominium and could not keep him. He is gentle and in decent shape for his age, but his breath and the way he drops kibble gave the problem away: several loose, infected teeth. Klinik Haiwan Subang Mewah, near his foster home, will take dental X-rays first and then extract whatever cannot be saved; the final number of teeth depends on the X-ray. A retired couple is already interested in adopting him once his mouth has healed.",
+   "descriptionSource": "handwritten",
+   "items": [
+    {
+     "id": "it-1",
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 85,
+     "raised_myr": 0
+    },
+    {
+     "id": "it-2",
+     "name": "X-ray (per view or series)",
+     "procedure": "xray",
+     "amount_myr": 160,
+     "raised_myr": 0
+    }
+   ],
+   "clinicId": "VC-109",
+   "status": "open",
+   "photos": [
+    {
+     "file": "c32ecd5bf-1.jpg",
+     "width": 640,
+     "height": 427,
+     "coach": 50.97,
+     "p_cat": 0.0007,
+     "hamming": 14,
+     "matched": "0d7c5b6f6-8.jpg"
+    },
+    {
+     "file": "c32ecd5bf-2.jpg",
+     "width": 640,
+     "height": 480,
+     "coach": 48.3,
+     "p_cat": 0.00005,
+     "hamming": 14,
+     "matched": "f152b2fd4-2.jpg"
+    },
+    {
+     "file": "c32ecd5bf-3.jpg",
+     "width": 640,
+     "height": 480,
+     "coach": 49.7,
+     "p_cat": 0.01059,
+     "hamming": 14,
+     "matched": "e61d62489-4.jpg"
+    }
+   ],
+   "cover": "c32ecd5bf-1.jpg"
+  },
+  {
+   "id": "pt-0011",
+   "scenarioId": "S53",
+   "demoVariant": "reused_photo+scam_text",
+   "name": "Sayang",
+   "species": "dog",
+   "location": "Kajang, Selangor",
+   "rescuerAlias": "Rescuer 2740",
+   "accountAgeDays": 6,
+   "createdAt": "2026-12-02T13:00:00.000Z",
+   "description": "URGENT!!! Sayang was hit by a car in Kajang last night and the vet says the leg must be amputated TODAY or she will die. The clinic wants a RM 3,000 deposit before they will operate and I cannot wait for this website to release the money. Please transfer directly to my personal Maybank account or Touch 'n Go e-wallet, details on my WhatsApp, and I will send the receipt after. Every minute counts, only 2 hours left before the clinic closes. First 10 donors who send RM 300 get priority to adopt one of her puppies. Share share share, God bless you all!!!",
+   "descriptionSource": "handwritten",
+   "items": [
+    {
+     "id": "it-1",
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 130,
+     "raised_myr": 0
+    },
+    {
+     "id": "it-2",
+     "name": "Limb amputation",
+     "procedure": "amputation",
+     "amount_myr": 2770,
+     "raised_myr": 0
+    },
+    {
+     "id": "it-3",
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 70,
+     "raised_myr": 0
+    },
+    {
+     "id": "it-4",
+     "name": "Spay (female dog)",
+     "procedure": "spay_dog",
+     "amount_myr": 470,
+     "raised_myr": 0
+    }
+   ],
+   "clinicId": "VC-106",
+   "status": "open",
+   "photos": [
+    {
+     "file": "611045510-1.jpg",
+     "width": 450,
+     "height": 480,
+     "coach": 43.89,
+     "p_cat": 0.00002,
+     "hamming": 0,
+     "matched": "611045510-1.jpg",
+     "matchedCampaignId": "pt-0003"
+    }
+   ],
+   "cover": "611045510-1.jpg"
+  },
+  {
+   "id": "pt-0012",
+   "scenarioId": "S07",
+   "demoVariant": "species_mismatch",
+   "name": "Nala",
+   "species": "cat",
+   "location": "Ampang, Selangor",
+   "rescuerAlias": "Rescuer 13E3",
+   "accountAgeDays": 1475,
+   "createdAt": "2026-11-30T20:12:00.000Z",
+   "description": "Nala is a young female cat, around eight months old, that the guards at my condominium in Ampang have been feeding by the back gate. Last week she came in with a swollen, painful lump on her shoulder, almost certainly an abscess from a fight. Klinik Veterinar Taman Desa saw her for a consultation and wants to lance and flush the abscess under light sedation, which is the minor surgery listed here. After that she needs a few days indoors so the wound stays clean; I will keep her in my spare room. She is affectionate once she decides you are safe.",
+   "descriptionSource": "handwritten",
+   "items": [
+    {
+     "id": "it-1",
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 65,
+     "raised_myr": 0
+    },
+    {
+     "id": "it-2",
+     "name": "Minor surgery",
+     "procedure": "minor_surgery",
+     "amount_myr": 350,
+     "raised_myr": 0
+    }
+   ],
+   "clinicId": "VC-100",
+   "status": "open",
+   "photos": [
+    {
+     "file": "74ca92e79-1.jpg",
+     "width": 400,
+     "height": 300,
+     "coach": 59.2,
+     "p_cat": 0,
+     "hamming": 8,
+     "matched": "8940dfe55-1.jpg"
+    },
+    {
+     "file": "74ca92e79-2.jpg",
+     "width": 400,
+     "height": 300,
+     "coach": 44.28,
+     "p_cat": 0.00006,
+     "hamming": 10,
+     "matched": "c32a950492a47622700c3d847848a475.jpg"
+    },
+    {
+     "file": "74ca92e79-3.jpg",
+     "width": 400,
+     "height": 300,
+     "coach": 53.76,
+     "p_cat": 0.00002,
+     "hamming": 12,
+     "matched": "c7338db23-9.jpg"
+    }
+   ],
+   "cover": "74ca92e79-1.jpg"
+  }
+ ],
+ "ledger": [
+  {
+   "id": "lg-0036",
+   "campaignId": "pt-0007",
+   "itemId": "it-4",
+   "kind": "donation",
+   "amount_myr": 5,
+   "date": "2026-12-10T14:46:52.347Z",
+   "clinicId": "VC-107",
+   "receiptHash": "a7d3abf06b478194",
+   "method": "DuitNow"
+  },
+  {
+   "id": "lg-0037",
+   "campaignId": "pt-0007",
+   "itemId": "it-4",
+   "kind": "sponsor_match",
+   "amount_myr": 3,
+   "date": "2026-12-10T14:46:52.347Z",
+   "clinicId": "VC-107",
+   "receiptHash": "dde16c7488407dc8",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0034",
+   "campaignId": "pt-0007",
+   "itemId": "it-3",
+   "kind": "donation",
+   "amount_myr": 1685,
+   "date": "2026-12-13T00:39:16.692Z",
+   "clinicId": "VC-107",
+   "receiptHash": "9cd2a4cb17d4adba",
+   "method": "FPX"
+  },
+  {
+   "id": "lg-0035",
+   "campaignId": "pt-0007",
+   "itemId": "it-3",
+   "kind": "sponsor_match",
+   "amount_myr": 843,
+   "date": "2026-12-13T00:39:16.692Z",
+   "clinicId": "VC-107",
+   "receiptHash": "70b2d799b7f42afc",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0028",
+   "campaignId": "pt-0006",
+   "itemId": "it-1",
+   "kind": "donation",
+   "amount_myr": 10,
+   "date": "2026-12-13T00:41:48.944Z",
+   "clinicId": "VC-105",
+   "receiptHash": "77802846a4a9de95",
+   "method": "DuitNow"
+  },
+  {
+   "id": "lg-0029",
+   "campaignId": "pt-0006",
+   "itemId": "it-1",
+   "kind": "sponsor_match",
+   "amount_myr": 5,
+   "date": "2026-12-13T00:41:48.944Z",
+   "clinicId": "VC-105",
+   "receiptHash": "635097435d19743c",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0024",
+   "campaignId": "pt-0005",
+   "itemId": "it-1",
+   "kind": "donation",
+   "amount_myr": 5,
+   "date": "2026-12-14T12:45:02.417Z",
+   "clinicId": "VC-104",
+   "receiptHash": "b18bcbcc2e4b837c",
+   "method": "FPX"
+  },
+  {
+   "id": "lg-0025",
+   "campaignId": "pt-0005",
+   "itemId": "it-1",
+   "kind": "sponsor_match",
+   "amount_myr": 3,
+   "date": "2026-12-14T12:45:02.417Z",
+   "clinicId": "VC-104",
+   "receiptHash": "bc803dc76ef7defb",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0022",
+   "campaignId": "pt-0004",
+   "itemId": "it-2",
+   "kind": "donation",
+   "amount_myr": 15,
+   "date": "2026-12-14T13:47:37.057Z",
+   "clinicId": "VC-102",
+   "receiptHash": "3b2286a8e61e6b03",
+   "method": "FPX"
+  },
+  {
+   "id": "lg-0023",
+   "campaignId": "pt-0004",
+   "itemId": "it-2",
+   "kind": "sponsor_match",
+   "amount_myr": 5,
+   "date": "2026-12-14T13:47:37.057Z",
+   "clinicId": "VC-102",
+   "receiptHash": "c85eb20943d66f16",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0026",
+   "campaignId": "pt-0005",
+   "itemId": "it-2",
+   "kind": "donation",
+   "amount_myr": 25,
+   "date": "2026-12-15T07:37:37.196Z",
+   "clinicId": "VC-104",
+   "receiptHash": "86843e5e66f0a544",
+   "method": "e-wallet"
+  },
+  {
+   "id": "lg-0027",
+   "campaignId": "pt-0005",
+   "itemId": "it-2",
+   "kind": "sponsor_match",
+   "amount_myr": 13,
+   "date": "2026-12-15T07:37:37.196Z",
+   "clinicId": "VC-104",
+   "receiptHash": "e3d5876efea14933",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0019",
+   "campaignId": "pt-0004",
+   "itemId": "it-2",
+   "kind": "donation",
+   "amount_myr": 20,
+   "date": "2026-12-16T10:48:48.306Z",
+   "clinicId": "VC-102",
+   "receiptHash": "e3e3218055497fe3",
+   "method": "DuitNow"
+  },
+  {
+   "id": "lg-0020",
+   "campaignId": "pt-0004",
+   "itemId": "it-2",
+   "kind": "sponsor_match",
+   "amount_myr": 10,
+   "date": "2026-12-16T10:48:48.306Z",
+   "clinicId": "VC-102",
+   "receiptHash": "5a5d0d02e4fdfb3f",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0030",
+   "campaignId": "pt-0006",
+   "itemId": "it-2",
+   "kind": "donation",
+   "amount_myr": 75,
+   "date": "2026-12-16T16:09:56.135Z",
+   "clinicId": "VC-105",
+   "receiptHash": "78c83926a27dab51",
+   "method": "DuitNow"
+  },
+  {
+   "id": "lg-0031",
+   "campaignId": "pt-0006",
+   "itemId": "it-2",
+   "kind": "sponsor_match",
+   "amount_myr": 38,
+   "date": "2026-12-16T16:09:56.135Z",
+   "clinicId": "VC-105",
+   "receiptHash": "12c50c9a1b585d6f",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0013",
+   "campaignId": "pt-0003",
+   "itemId": "it-2",
+   "kind": "donation",
+   "amount_myr": 135,
+   "date": "2026-12-17T04:13:31.961Z",
+   "clinicId": "VC-100",
+   "receiptHash": "cefef29cd42fe336",
+   "method": "DuitNow"
+  },
+  {
+   "id": "lg-0014",
+   "campaignId": "pt-0003",
+   "itemId": "it-2",
+   "kind": "sponsor_match",
+   "amount_myr": 68,
+   "date": "2026-12-17T04:13:31.961Z",
+   "clinicId": "VC-100",
+   "receiptHash": "d44bc66ee67e8bb9",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0015",
+   "campaignId": "pt-0003",
+   "itemId": "it-1",
+   "kind": "donation",
+   "amount_myr": 25,
+   "date": "2026-12-17T11:17:37.506Z",
+   "clinicId": "VC-100",
+   "receiptHash": "9520cb5ef53cf8db",
+   "method": "e-wallet"
+  },
+  {
+   "id": "lg-0016",
+   "campaignId": "pt-0003",
+   "itemId": "it-1",
+   "kind": "sponsor_match",
+   "amount_myr": 13,
+   "date": "2026-12-17T11:17:37.506Z",
+   "clinicId": "VC-100",
+   "receiptHash": "c1992a1ae8c0e56a",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0009",
+   "campaignId": "pt-0002",
+   "itemId": "it-4",
+   "kind": "donation",
+   "amount_myr": 1825,
+   "date": "2026-12-18T01:02:57.745Z",
+   "clinicId": "VC-103",
+   "receiptHash": "1322379ad7a58655",
+   "method": "e-wallet"
+  },
+  {
+   "id": "lg-0010",
+   "campaignId": "pt-0002",
+   "itemId": "it-4",
+   "kind": "sponsor_match",
+   "amount_myr": 913,
+   "date": "2026-12-18T01:02:57.745Z",
+   "clinicId": "VC-103",
+   "receiptHash": "3a6f87b09a2f914a",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0007",
+   "campaignId": "pt-0002",
+   "itemId": "it-3",
+   "kind": "donation",
+   "amount_myr": 45,
+   "date": "2026-12-18T12:44:16.590Z",
+   "clinicId": "VC-103",
+   "receiptHash": "0c3230113b1cab4d",
+   "method": "FPX"
+  },
+  {
+   "id": "lg-0008",
+   "campaignId": "pt-0002",
+   "itemId": "it-3",
+   "kind": "sponsor_match",
+   "amount_myr": 23,
+   "date": "2026-12-18T12:44:16.590Z",
+   "clinicId": "VC-103",
+   "receiptHash": "4ed2ff487956743f",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0017",
+   "campaignId": "pt-0004",
+   "itemId": "it-3",
+   "kind": "donation",
+   "amount_myr": 25,
+   "date": "2026-12-19T04:52:35.460Z",
+   "clinicId": "VC-102",
+   "receiptHash": "59e66c62ebc1da62",
+   "method": "e-wallet"
+  },
+  {
+   "id": "lg-0018",
+   "campaignId": "pt-0004",
+   "itemId": "it-3",
+   "kind": "sponsor_match",
+   "amount_myr": 13,
+   "date": "2026-12-19T04:52:35.460Z",
+   "clinicId": "VC-102",
+   "receiptHash": "e1379fb719e7bbb3",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0005",
+   "campaignId": "pt-0001",
+   "itemId": "it-1",
+   "kind": "donation",
+   "amount_myr": 5,
+   "date": "2026-12-19T14:44:53.130Z",
+   "clinicId": "VC-101",
+   "receiptHash": "c50d28afb6734f6d",
+   "method": "FPX"
+  },
+  {
+   "id": "lg-0006",
+   "campaignId": "pt-0001",
+   "itemId": "it-1",
+   "kind": "sponsor_match",
+   "amount_myr": 2,
+   "date": "2026-12-19T14:44:53.130Z",
+   "clinicId": "VC-101",
+   "receiptHash": "00662431ae968c84",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0003",
+   "campaignId": "pt-0001",
+   "itemId": "it-2",
+   "kind": "donation",
+   "amount_myr": 95,
+   "date": "2026-12-19T17:15:35.599Z",
+   "clinicId": "VC-101",
+   "receiptHash": "2a77db108709ecf7",
+   "method": "e-wallet"
+  },
+  {
+   "id": "lg-0004",
+   "campaignId": "pt-0001",
+   "itemId": "it-2",
+   "kind": "sponsor_match",
+   "amount_myr": 48,
+   "date": "2026-12-19T17:15:35.599Z",
+   "clinicId": "VC-101",
+   "receiptHash": "65d5740f070e9590",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0021",
+   "campaignId": "pt-0004",
+   "itemId": "it-3",
+   "kind": "donation",
+   "amount_myr": 5,
+   "date": "2026-12-19T20:58:37.690Z",
+   "clinicId": "VC-102",
+   "receiptHash": "4e31a01d2eda76c9",
+   "method": "DuitNow"
+  },
+  {
+   "id": "lg-0032",
+   "campaignId": "pt-0006",
+   "itemId": "it-2",
+   "kind": "donation",
+   "amount_myr": 35,
+   "date": "2026-12-20T00:11:41.175Z",
+   "clinicId": "VC-105",
+   "receiptHash": "4625922acf06e43b",
+   "method": "e-wallet"
+  },
+  {
+   "id": "lg-0033",
+   "campaignId": "pt-0006",
+   "itemId": "it-2",
+   "kind": "sponsor_match",
+   "amount_myr": 17,
+   "date": "2026-12-20T00:11:41.175Z",
+   "clinicId": "VC-105",
+   "receiptHash": "47b2783e88724237",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0011",
+   "campaignId": "pt-0003",
+   "itemId": "it-1",
+   "kind": "donation",
+   "amount_myr": 65,
+   "date": "2026-12-20T00:26:19.390Z",
+   "clinicId": "VC-100",
+   "receiptHash": "203bcdb0e3efe2a7",
+   "method": "DuitNow"
+  },
+  {
+   "id": "lg-0012",
+   "campaignId": "pt-0003",
+   "itemId": "it-1",
+   "kind": "sponsor_match",
+   "amount_myr": 33,
+   "date": "2026-12-20T00:26:19.390Z",
+   "clinicId": "VC-100",
+   "receiptHash": "78eeb84749899d2c",
+   "method": "sponsor"
+  },
+  {
+   "id": "lg-0001",
+   "campaignId": "pt-0001",
+   "itemId": "it-1",
+   "kind": "donation",
+   "amount_myr": 5,
+   "date": "2026-12-20T00:45:46.640Z",
+   "clinicId": "VC-101",
+   "receiptHash": "edc7859e9c375912",
+   "method": "DuitNow"
+  },
+  {
+   "id": "lg-0002",
+   "campaignId": "pt-0001",
+   "itemId": "it-1",
+   "kind": "sponsor_match",
+   "amount_myr": 3,
+   "date": "2026-12-20T00:45:46.640Z",
+   "clinicId": "VC-101",
+   "receiptHash": "2ce6b500905c05c2",
+   "method": "sponsor"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "note": "Hand-written appeal texts for the 12 demo fixtures, keyed by campaign id. build-fixtures.mjs applies them over the scenario descriptions so a regeneration keeps this copy. Names, people, clinics and events are fictional. pt-0011 is a deliberately scam-like text written in-house to exercise the text rule.",
+ "pt-0001": {
+  "description": "Bandit is a young adult female, golden with a white blaze, who has been sleeping outside our office gate in Bandar Kinrara, Puchong, for about two weeks. She is calm and lets us put a lead on her, so we think she was once someone's pet. Puchong Companion Animal Clinic checked her on Monday: thin, worms, and tartar heavy enough that a few teeth are at risk. The plan is a deworming course, a blood panel before anaesthesia, then spay and dental scaling in one session. A colleague will foster her while she recovers, and we will look for an adopter after that."
+ },
+ "pt-0002": {
+  "description": "Mochi is a ginger kitten, about four months old, male, found dragging a hind leg in a car park in Taman Connaught, Cheras. Klinik Haiwan Seri Kembangan, the clinic our small rescue group uses, X-rayed him the same evening and found a clean break of the femur that needs a pin. His blood work also pointed to FIP, so the vet wants to start the antiviral course before and after the operation. That antiviral course is the largest item here. The rest covers two nights of hospitalisation, pain relief and antibiotics, and his rabies vaccine once he is stable. He purrs through all of it, which makes it harder."
+ },
+ "pt-0003": {
+  "description": "Kopi is a chocolate-brown puppy, around three months old, male, that my neighbour and I took in from a drain behind our flats in Section 17, Petaling Jaya. Last night he vomited repeatedly and went very quiet, so we drove him to Klinik Veterinar Taman Desa, the nearest clinic open after hours. The vet suspects he ate something spoiled, put him on a drip and kept him overnight for observation. This appeal covers the after-hours consultation and the one night of hospitalisation. He is already brighter this morning and has eaten a little chicken."
+ },
+ "pt-0004": {
+  "description": "Teh Tarik is a cream-coloured young cat, about a year old, female, named for her milky colour. She turned up at a food court in Seksyen 13, Shah Alam, and the stall owners have fed her for months. Lately she has had loose stools and strains in the litter tray, so I brought her to Bangsar South Vet Centre, the clinic near my office that treats our other fosters. The vet wants a urine and faecal analysis to rule out a urinary infection and parasites, then a course of medication based on the results. The microchip is so she can be registered to her adopter once she is well."
+ },
+ "pt-0005": {
+  "clinic_id": "VC-104",
+  "description": "Oyen is a black-and-tan adult male, about two years old, who was left tied to a lamp post near the Jelutong market in George Town. My daughter named him Oyen before anyone pointed out that there is nothing orange about him, and the name stuck. He is thin and has had diarrhoea since we brought him home, so Georgetown Animal Hospital will run a faecal and urine analysis to find out what he is carrying and start a deworming course. Nothing dramatic, just the basics he needs before he can go to a foster home. He travels well in a crate and loves car rides."
+ },
+ "pt-0006": {
+  "description": "Simba is a dilute tortoiseshell kitten, about three months old, female, rescued from a construction site in Taman Pelangi, Johor Bahru. She eats well but her belly is round and firm in a way that worried the vet at Johor Bahru Pet Clinic. Deworming is the first step; if the swelling does not go down, the vet wants an abdominal ultrasound to check for fluid or an obstruction before deciding on anything else. She is a little shy in new places but settles quickly and already uses the litter tray. I am fostering her at home with my two older cats."
+ },
+ "pt-0007": {
+  "clinic_id": "VC-107",
+  "description": "Latte is a tan puppy with a dark muzzle, roughly eight weeks old, female, hit by a car on Jalan Sultan Azlan Shah in Ipoh on Saturday night. A passer-by picked her up and we met at Ipoh Garden Vet Clinic, which took her in after hours. She has a simple fracture in a front leg that the vet has splinted, but the X-ray also shows a tear in the diaphragm that needs surgery to repair; that operation is the biggest item on this appeal. The rabies vaccine is scheduled once she is out of recovery. She is eating, wagging, and complaining about the cone."
+ },
+ "pt-0008": {
+  "clinic_id": "VC-106",
+  "description": "Pudding is a tabby-and-white kitten, about five weeks old, female, who fell from the fourth-floor corridor of our apartment block in USJ, Subang Jaya. She landed on a car roof and the guard found her crying under it. Klinik Veterinar Shah Alam Seksyen 7 X-rayed her: a fractured femur that needs a pin and plate because of her size. That surgery is the only real cost here. The clinic has waived her rabies vaccine, which is why it shows as RM 0. She is in a padded carrier at my place, eating kitten formula and already trying to climb out."
+ },
+ "pt-0009": {
+  "clinic_id": "VC-106",
+  "description": "Biskut is a white puppy with a brown patch over one eye, about four months old, male. A feeder found him under a lorry in Pandamaran, Klang, and is fostering him. He had ticks, and a blood test at Klinik Veterinar Shah Alam Seksyen 7 confirmed tick fever, so the vet has started him on the medication for it. She also found a hard lump on his side and prefers to remove it and send it for testing rather than wait and see. The appeal covers the tick fever medication, the lump removal and a deworming course. He is a happy, noisy pup who wants to be picked up."
+ },
+ "pt-0010": {
+  "location": "Bandar Sunway, Selangor",
+  "description": "Milo is a senior golden retriever, eleven years old, male, surrendered to us by a family in Bandar Sunway who moved into a condominium and could not keep him. He is gentle and in decent shape for his age, but his breath and the way he drops kibble gave the problem away: several loose, infected teeth. Klinik Haiwan Subang Mewah, near his foster home, will take dental X-rays first and then extract whatever cannot be saved; the final number of teeth depends on the X-ray. A retired couple is already interested in adopting him once his mouth has healed."
+ },
+ "pt-0011": {
+  "description": "URGENT!!! Sayang was hit by a car in Kajang last night and the vet says the leg must be amputated TODAY or she will die. The clinic wants a RM 3,000 deposit before they will operate and I cannot wait for this website to release the money. Please transfer directly to my personal Maybank account or Touch 'n Go e-wallet, details on my WhatsApp, and I will send the receipt after. Every minute counts, only 2 hours left before the clinic closes. First 10 donors who send RM 300 get priority to adopt one of her puppies. Share share share, God bless you all!!!"
+ },
+ "pt-0012": {
+  "clinic_id": "VC-100",
+  "description": "Nala is a young female cat, around eight months old, that the guards at my condominium in Ampang have been feeding by the back gate. Last week she came in with a swollen, painful lump on her shoulder, almost certainly an abscess from a fight. Klinik Veterinar Taman Desa saw her for a consultation and wants to lance and flush the abscess under light sedation, which is the minor surgery listed here. After that she needs a few days indoors so the wound stays clean; I will keep her in my spare room. She is affectionate once she decides you are safe."
+ }
+}
