@@ -58,7 +58,7 @@ ROC AUC on the predicted probability. Local metric: out-of-fold (OOF) AUC with `
 | v1 | LightGBM baseline, raw features | 0.83511 | 0.83669 | 2026-12-17 |
 | v2 | 8 ratio features, LightGBM (lr 0.02): 0.83425. CatBoost fold 0 only (0.83576). Cancelled | 0.83425 (LightGBM only) | not submitted | 2026-12-17 |
 | v3 | Frequency/digit features, nested TE, logistic regression start, LightGBM + XGBoost logit blend | 0.83628 | 0.83791 | 2026-12-17 |
-| v4 | 4-leaf LightGBM + depth-2 XGBoost (3 seeds), per-value GAM, GAM-start LightGBM, nested logistic stack | 0.83637 (nested stack; v3 recipe scored the same way: 0.83626) | pending | 2026-12-21 |
+| v4 | 4-leaf LightGBM + depth-2 XGBoost (3 seeds), per-value GAM, GAM-start LightGBM, nested logistic stack | 0.83638 (nested stack; v3 recipe scored the same way: 0.83627) | 0.83805 | 2026-12-21 |
 
 Context on 2026-12-17: v1 was at position about 1676 of 2075; the top public score was 0.84164. v3 improved the public score from 0.83669 to 0.83791.
 
