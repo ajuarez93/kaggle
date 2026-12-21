@@ -258,10 +258,9 @@ Resources:
     Properties:
       StageName: !Ref StageName
       CorsConfiguration:
-        AllowOrigins: !If
-          - HasSiteOrigin
-          - [!Sub "https://${Distribution.DomainName}", "http://localhost:5178", !Ref SiteOrigin]
-          - [!Sub "https://${Distribution.DomainName}", "http://localhost:5178"]
+        # SAM does not resolve intrinsics inside CorsConfiguration (the origin list was dropped on the first deploy),
+        # so the browser origin is open: the public routes carry no cookies and the private ones require the JWT.
+        AllowOrigins: ["*"]
         AllowMethods: [GET, POST, PATCH, OPTIONS]
         AllowHeaders: [authorization, content-type, stripe-signature]
         MaxAge: 600
