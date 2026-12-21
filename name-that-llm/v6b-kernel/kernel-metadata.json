@@ -1,0 +1,16 @@
+{
+  "id": "ajuarez93/ntl-v6b-qwen3-8b-cls-groups",
+  "title": "NTL v6b Qwen3-8B cls groups",
+  "code_file": "v6b-qwen3-8b-cls-groups-inference.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": ["ajuarez93/ntl-qwen3-8b-cls-v6"],
+  "kernel_sources": [],
+  "competition_sources": ["name-that-llm"],
+  "model_sources": ["qwen-lm/qwen-3/transformers/8b-base/1"]
+}

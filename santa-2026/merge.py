@@ -41,6 +41,8 @@ ALLOWED = {
     "raunakdey07__santa-2026-solver": "Apache-2.0",
     "sefacicek46__santa-2026-hyperwalk-programs-127988": "Apache-2.0",
     "sefacicek46__santa-2026-verified-excess0-lineages-pool": "Apache-2.0",
+    "leoprovorov__santa-2026-ice-and-fire-programs": "CC0-1.0",
+    "goodpjw2008__santa-2026-dag-lns-programs": "Apache-2.0",
 }
 
 

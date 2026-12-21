@@ -1,0 +1,435 @@
+[
+ {
+  "arm": "control",
+  "game": "blarglike",
+  "steps": 625,
+  "robust": {},
+  "modes": {
+   "menu@p0_30s": 5,
+   "act@p0_30s": 27,
+   "unstick@p0_30s": 13,
+   "commit@p0_30s": 1,
+   "act@p30_120s": 132,
+   "commit@p30_120s": 30,
+   "commit@p120s+": 249,
+   "act@p120s+": 167,
+   "unstick@p120s+": 1
+  },
+  "slow": 0,
+  "max_s": 6.470810991999997,
+  "errors": 1,
+  "tools": {
+   "skip": 290,
+   "sequence": 225,
+   "press_key": 88,
+   "click": 22
+  },
+  "status": "ok",
+  "stop": {
+   "score": null,
+   "raw_best": null,
+   "elapsed_s": 300.0
+  },
+  "wall_s": 327
+ },
+ {
+  "arm": "v1",
+  "game": "blarglike",
+  "steps": 1066,
+  "robust": {
+   "stuck@p0_30s": 1,
+   "stuck@p30_120s": 5,
+   "stuck@p120s+": 21
+  },
+  "modes": {
+   "menu@p0_30s": 5,
+   "act@p0_30s": 40,
+   "unstick@p0_30s": 7,
+   "act@p30_120s": 127,
+   "repeat@p30_120s": 4,
+   "commit@p30_120s": 3,
+   "unstick@p30_120s": 2,
+   "turn@p30_120s": 1,
+   "turn-wait@p30_120s": 13,
+   "turn-wait@p120s+": 822,
+   "act@p120s+": 8,
+   "commit@p120s+": 15,
+   "turn@p120s+": 19
+  },
+  "slow": 0,
+  "max_s": 3.0135797380000895,
+  "errors": 0,
+  "tools": {
+   "skip": 842,
+   "sequence": 155,
+   "press_key": 59,
+   "click": 10
+  },
+  "status": "ok",
+  "stop": {
+   "score": null,
+   "raw_best": null,
+   "elapsed_s": 300.0
+  },
+  "wall_s": 320
+ },
+ {
+  "arm": "v2",
+  "game": "blarglike",
+  "steps": 842,
+  "robust": {
+   "escape_replay@p30_120s": 2,
+   "escape_replay@p120s+": 5
+  },
+  "modes": {
+   "menu@p0_30s": 5,
+   "act@p0_30s": 32,
+   "commit@p0_30s": 3,
+   "repeat@p0_30s": 1,
+   "unstick@p0_30s": 20,
+   "unstick@p30_120s": 11,
+   "act@p30_120s": 78,
+   "commit@p30_120s": 72,
+   "turn@p30_120s": 1,
+   "turn-wait@p30_120s": 84,
+   "repeat@p30_120s": 2,
+   "commit@p120s+": 195,
+   "act@p120s+": 145,
+   "turn@p120s+": 2,
+   "turn-wait@p120s+": 190,
+   "repeat@p120s+": 1
+  },
+  "slow": 0,
+  "max_s": 2.25266665800018,
+  "errors": 1,
+  "tools": {
+   "skip": 548,
+   "sequence": 210,
+   "press_key": 46,
+   "click": 38
+  },
+  "status": "ok",
+  "stop": {
+   "score": null,
+   "raw_best": null,
+   "elapsed_s": 300.0
+  },
+  "wall_s": 325
+ },
+ {
+  "arm": "v1",
+  "game": "cavebots",
+  "steps": 589,
+  "robust": {
+   "stuck@p30_120s": 7,
+   "stuck@p120s+": 2
+  },
+  "modes": {
+   "menu@p0_30s": 8,
+   "act@p0_30s": 46,
+   "act@p30_120s": 135,
+   "unstick@p30_120s": 3,
+   "commit@p30_120s": 5,
+   "act@p120s+": 232,
+   "unstick@p120s+": 3,
+   "commit@p120s+": 157
+  },
+  "slow": 0,
+  "max_s": 1.9327629670001443,
+  "errors": 0,
+  "tools": {
+   "skip": 165,
+   "sequence": 317,
+   "click": 96,
+   "move": 1,
+   "press_key": 10
+  },
+  "status": "ok",
+  "stop": {
+   "score": null,
+   "raw_best": null,
+   "elapsed_s": 300.0
+  },
+  "wall_s": 317
+ },
+ {
+  "arm": "v2",
+  "game": "cavebots",
+  "steps": 484,
+  "robust": {},
+  "modes": {
+   "menu@p0_30s": 8,
+   "act@p0_30s": 44,
+   "act@p30_120s": 134,
+   "commit@p30_120s": 2,
+   "unstick@p30_120s": 6,
+   "commit@p120s+": 39,
+   "act@p120s+": 249,
+   "unstick@p120s+": 2
+  },
+  "slow": 0,
+  "max_s": 4.052404568999918,
+  "errors": 0,
+  "tools": {
+   "skip": 46,
+   "sequence": 223,
+   "click": 159,
+   "move": 54,
+   "press_key": 2
+  },
+  "status": "ok",
+  "stop": {
+   "score": null,
+   "raw_best": null,
+   "elapsed_s": 300.0
+  },
+  "wall_s": 317
+ },
+ {
+  "arm": "control",
+  "game": "cavebots",
+  "steps": 521,
+  "robust": {},
+  "modes": {
+   "menu@p0_30s": 8,
+   "act@p0_30s": 40,
+   "unstick@p0_30s": 6,
+   "act@p30_120s": 136,
+   "menu@p30_120s": 3,
+   "commit@p30_120s": 16,
+   "unstick@p30_120s": 2,
+   "act@p120s+": 245,
+   "unstick@p120s+": 11,
+   "repeat@p120s+": 2,
+   "menu@p120s+": 48,
+   "commit@p120s+": 4
+  },
+  "slow": 0,
+  "max_s": 4.829830818000119,
+  "errors": 0,
+  "tools": {
+   "skip": 34,
+   "sequence": 136,
+   "click": 335,
+   "press_key": 12,
+   "move": 4
+  },
+  "status": "ok",
+  "stop": {
+   "score": null,
+   "raw_best": null,
+   "elapsed_s": 300.0
+  },
+  "wall_s": 317
+ },
+ {
+  "arm": "v2",
+  "game": "off_line",
+  "steps": 971,
+  "robust": {},
+  "modes": {
+   "menu@p0_30s": 33,
+   "act@p0_30s": 48,
+   "commit@p0_30s": 3,
+   "ctl@p0_30s": 6,
+   "act@p30_120s": 82,
+   "menu@p30_120s": 70,
+   "ctl@p30_120s": 140,
+   "repeat@p30_120s": 10,
+   "commit@p30_120s": 2,
+   "act@p120s+": 220,
+   "commit@p120s+": 91,
+   "ctl@p120s+": 106,
+   "menu@p120s+": 143,
+   "unstick@p120s+": 15,
+   "repeat@p120s+": 2
+  },
+  "slow": 0,
+  "max_s": 2.518740525999874,
+  "errors": 0,
+  "tools": {
+   "skip": 432,
+   "sequence": 408,
+   "click": 46,
+   "press_key": 66,
+   "move": 19
+  },
+  "status": "ok",
+  "stop": {
+   "score": null,
+   "raw_best": null,
+   "elapsed_s": 300.0
+  },
+  "wall_s": 317
+ },
+ {
+  "arm": "control",
+  "game": "off_line",
+  "steps": 929,
+  "robust": {},
+  "modes": {
+   "menu@p0_30s": 32,
+   "act@p0_30s": 46,
+   "ctl@p0_30s": 14,
+   "menu@p30_120s": 50,
+   "act@p30_120s": 139,
+   "commit@p30_120s": 4,
+   "repeat@p30_120s": 1,
+   "ctl@p30_120s": 35,
+   "unstick@p30_120s": 18,
+   "menu@p120s+": 142,
+   "act@p120s+": 188,
+   "repeat@p120s+": 1,
+   "unstick@p120s+": 8,
+   "ctl@p120s+": 249,
+   "commit@p120s+": 2
+  },
+  "slow": 0,
+  "max_s": 3.778215514999829,
+  "errors": 0,
+  "tools": {
+   "skip": 124,
+   "sequence": 602,
+   "click": 82,
+   "move": 8,
+   "press_key": 113
+  },
+  "status": "ok",
+  "stop": {
+   "score": null,
+   "raw_best": null,
+   "elapsed_s": 300.0
+  },
+  "wall_s": 316
+ },
+ {
+  "arm": "v1",
+  "game": "off_line",
+  "steps": 1349,
+  "robust": {},
+  "modes": {
+   "menu@p0_30s": 28,
+   "act@p0_30s": 52,
+   "commit@p0_30s": 1,
+   "ctl@p0_30s": 8,
+   "act@p30_120s": 66,
+   "menu@p30_120s": 59,
+   "ctl@p30_120s": 234,
+   "repeat@p30_120s": 1,
+   "ctl@p120s+": 836,
+   "menu@p120s+": 64
+  },
+  "slow": 0,
+  "max_s": 0.8994447290001517,
+  "errors": 0,
+  "tools": {
+   "skip": 146,
+   "sequence": 914,
+   "click": 3,
+   "press_key": 276,
+   "move": 10
+  },
+  "status": "ok",
+  "stop": {
+   "score": null,
+   "raw_best": null,
+   "elapsed_s": 300.0
+  },
+  "wall_s": 317
+ },
+ {
+  "arm": "control",
+  "game": "asteroid_capitalist",
+  "steps": 1308,
+  "robust": {},
+  "modes": {
+   "menu@p0_30s": 17,
+   "act@p0_30s": 16,
+   "commit@p0_30s": 55,
+   "ctl@p0_30s": 26,
+   "ctl@p30_120s": 361,
+   "act@p30_120s": 24,
+   "act@p120s+": 38,
+   "ctl@p120s+": 771
+  },
+  "slow": 0,
+  "max_s": 2.4826228479996644,
+  "errors": 1,
+  "tools": {
+   "skip": 250,
+   "sequence": 1018,
+   "click": 35,
+   "move": 5
+  },
+  "status": "ok",
+  "stop": {
+   "score": null,
+   "raw_best": null,
+   "elapsed_s": 300.0
+  },
+  "wall_s": 317
+ },
+ {
+  "arm": "v1",
+  "game": "asteroid_capitalist",
+  "steps": 1417,
+  "robust": {},
+  "modes": {
+   "menu@p0_30s": 17,
+   "act@p0_30s": 19,
+   "commit@p0_30s": 25,
+   "ctl@p0_30s": 47,
+   "ctl@p30_120s": 446,
+   "ctl@p120s+": 818,
+   "act@p120s+": 13,
+   "commit@p120s+": 32
+  },
+  "slow": 0,
+  "max_s": 0.8667202440001347,
+  "errors": 0,
+  "tools": {
+   "skip": 190,
+   "sequence": 1225,
+   "click": 2
+  },
+  "status": "ok",
+  "stop": {
+   "score": null,
+   "raw_best": null,
+   "elapsed_s": 300.0
+  },
+  "wall_s": 317
+ },
+ {
+  "arm": "v2",
+  "game": "asteroid_capitalist",
+  "steps": 550,
+  "robust": {},
+  "modes": {
+   "menu@p0_30s": 17,
+   "act@p0_30s": 41,
+   "commit@p0_30s": 6,
+   "repeat@p0_30s": 1,
+   "act@p30_120s": 115,
+   "commit@p30_120s": 74,
+   "act@p120s+": 234,
+   "commit@p120s+": 60,
+   "repeat@p120s+": 2
+  },
+  "slow": 0,
+  "max_s": 3.749921655000435,
+  "errors": 1,
+  "tools": {
+   "skip": 149,
+   "sequence": 393,
+   "click": 8
+  },
+  "status": "ok",
+  "stop": {
+   "score": null,
+   "raw_best": null,
+   "elapsed_s": 300.0
+  },
+  "wall_s": 318
+ }
+]

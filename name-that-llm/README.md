@@ -65,6 +65,11 @@ Balanced accuracy (mean per-class recall). Code competition: no internet in the 
 - Ops: data mirrored to `s3://kaggle-ajuarez93-117331419454/ntl-lora/data`, output in `.../ntl-lora/output`. [`sagemaker/fetch_adapter.py`](sagemaker/fetch_adapter.py) downloads `model.tar.gz` and writes `dataset-metadata.json` for `kaggle datasets create`.
 - Status: training in progress. Validation balanced accuracy and public score pending.
 
+### v5: ensemble of v3 and v4 ([notebook](v5-ensemble-v3-v4.ipynb))
+- Code competition: the hidden test replaces `test.csv` only in the scoring run, and the saved outputs of the v3 and v4 kernels cover the 3 public dummy rows. So v5 recomputes both models: the v3 final fit (CPU, about 12 min) and v4 scoring (T4), then blends them.
+- Blend: `log p = 0.5 * log p_v4 + 0.5 * log p_v3`, softmax, partial Sinkhorn 0.5. Fitted on the 540 held-out rows (fold 0), with v3's fold-0 OOF and the v4 adapter, which never saw those prompts. 0.6056 against 0.5222 (v3) and 0.5148 (v4). Prompt bootstrap: mean 0.606, 5th percentile 0.576. Weights 0.4-0.6 and Sinkhorn 0.25-1.0 all give 0.60-0.61.
+- Kaggle run (3 public rows): reproduces the v3 and v4 test arrays exactly. Not submitted yet.
+
 ### Superseded: blend of v1 and v2 ([notebook](v3-blend-tfidf-deberta.ipynb))
 - Weighted average of the v1 and v2 OOF probabilities. Superseded by the open-pool v3 because v2 did not beat v1. The file stays in the repo.
 
@@ -75,7 +80,8 @@ Balanced accuracy (mean per-class recall). Code competition: no internet in the 
 | v1 | TF-IDF char + word, Logistic Regression | 0.3438 | 0.339 | 2026-12-17 |
 | v2 | DeBERTa-v3-base, 4 epochs lr 2e-5 (fold 0: 0.2519), then 8 epochs lr 3e-5 (fold 0: 0.3074). Cancelled | fold 0 only, below v1 | not submitted | 2026-12-17 |
 | v3 | Open pool subsampled to 10,000 passages per model + hashed char 2-4 / word 1-2 TF-IDF + SGD logistic regression, Sinkhorn 0.25 | 0.5105 (raw 0.5005; folds 0.463, 0.478, 0.504, 0.541, 0.518) | 0.438 | 2026-12-18 |
-| v4 | Qwen3-4B-Base + LoRA (r=16) fine-tuned on 342,012 pairs (open pool 20,000 per model + official rows 3x), 8,000 steps on SageMaker `ml.g6e.xlarge`; scored by class-name log-probability, Sinkhorn 0.25 | pending (540 held-out rows, fold 0) | pending | 2026-12-18 |
+| v4 | Qwen3-4B-Base + LoRA (r=16) fine-tuned on 342,012 pairs (open pool 20,000 per model + official rows 3x), 8,000 steps on SageMaker `ml.g6e.xlarge`, then 400 steps on the official rows; scored by class-name log-probability, Sinkhorn 0.25 | 0.5074 (540 held-out rows, fold 0) | 0.535 | 2026-12-19 |
+| v5 | Geometric blend of v3 and v4 (weight 0.5 each in log space), Sinkhorn 0.5, both models recomputed in the notebook | 0.6056 (540 held-out rows, fold 0; v3 alone 0.5222, v4 alone 0.5148) | pending | 2026-12-19 |
 
 Context on 2026-12-17: v1 ranked 8931 of about 10,100. Top public score 0.842, tenth place 0.816.
 

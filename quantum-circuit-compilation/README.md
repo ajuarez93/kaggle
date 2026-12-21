@@ -67,6 +67,23 @@ kickmix and the verifiers come from the competition data (Apache-2.0). The reade
 | Version | What changed | Local metric (GM, mean of 8 salts) | Public LB | Date |
 |---|---|---|---|---|
 | v1 | Best public Apache-2.0 files per task, verified with 8 salts | 33.63072 | not submitted | 2026-12-18 |
+| v2 | Newer public invsqrt `6b4fea0dd9f2` and chemistry `3bff55d0c621`; DQI unchanged | 33.63408 (same basis as v1); 33.61724 with the 22-salt DQI mean | not submitted | 2026-12-19 |
+
+### v2: newer public files, DQI robustness check (2026-12-19)
+
+Source of the candidates: the manifest of `manwithacat/vqcc-apache-public-circuits` (Apache-2.0, 1,048 files). Research and the cost-model analysis are in [NOTES.md](NOTES.md); attribution in [NOTICE](NOTICE).
+
+| Kernel (private) | What it ran | Result |
+|---|---|---|
+| [qcc-v2-assemble](https://www.kaggle.com/code/ajuarez93/qcc-v2-assemble) ([notebook](v2-assemble-verified.ipynb)) | chemistry `3bff55d0c621` on 8 salts, invsqrt `6b4fea0dd9f2` on 4 salts, then `submission.zip` with DQI `52c16613d889` | all PASS; chemistry 244,110,051.09 (λ_eff 46.86214, -6.6e-8); invsqrt mean 60,058.02 (min 60,058.00, max 60,058.04; -0.030%) |
+| [qcc-v2-dqi-a](https://www.kaggle.com/code/ajuarez93/qcc-v2-dqi-a) ([notebook](v2-dqi-robustness.ipynb)) | DQI `52c16613d889`, 14 new salts | all PASS; 11 failed shots; mean 3.06042e11 |
+| [qcc-v2-dqi-b](https://www.kaggle.com/code/ajuarez93/qcc-v2-dqi-b) | DQI `d692a63ab7bd`, same 14 salts | all PASS; 14 failed shots; mean 3.06291e11 |
+| [qcc-v2-dqi-c](https://www.kaggle.com/code/ajuarez93/qcc-v2-dqi-c) | DQI `480869d9e6ed`, same 14 salts | all PASS; 15 failed shots; mean 3.06424e11 |
+
+- v2 gain over v1: +0.010% GM (invsqrt ×1.00030, chemistry ×1.00000007, DQI same file). Far below the +0.3% target.
+- DQI: `52c16613d889` stays the most robust public file. Over 22 salts (8 from v1, 14 new) it failed 13 shots (0.59 per salt), so its expected DQI ratio is about 79.93, not 80.05. Every failed shot raises the DQI cost by 0.46%.
+- Archive: `/Volumes/PortableSSD/dev/kaggle-data/quantum-circuit-compilation/v2-output/assemble/submission.zip`, 151,371,837 bytes, SHA-256 `2443cf3fa73093ec62962f723e0b2d0ada6afda40b9332319c644d32d2b1be4d`. Not submitted.
+- The invsqrt and DQI files are already public as a pair (helloromiro "Two Adders Earlier", badge 33.64708, per the manifest). v2 therefore lands at about the public frontier, not above it.
 
 ## Limitations
 

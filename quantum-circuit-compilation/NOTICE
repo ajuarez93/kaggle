@@ -1,0 +1,37 @@
+Google Quantum AI - Verifiable Quantum Circuit Compilation: ajuarez93 entries
+
+This folder contains no circuit of our own. All circuit files that our notebooks
+verify or package are unchanged copies of public files released under the
+Apache License 2.0. Builders are credited first, as the upstream notices require.
+
+Original circuit builder: Syed Asad Ali (Kaggle syed3000),
+  https://www.kaggle.com/datasets/syed3000/vqcc-own-circuit-portfolio
+  Copyright 2026 Syed Asad Ali. Licensed under Apache-2.0.
+
+Files used (SHA-256 prefix, author of the published file, source):
+- invsqrt f926b359206a: Atakan Aldemir (inverse V26), via the public 36-qubit
+  line. Used in v1.
+- invsqrt 6b4fea0dd9f2: Roman M, "VQCC | Two Adders Earlier | LB 33.64708" v1,
+  https://www.kaggle.com/code/helloromiro/vqcc-two-adders-earlier-lb-33-64708
+  (edit of f926b359206a).
+- dqi 52c16613d889: Youich Wada, "two-window DQI coset + DFTHC" v6,
+  https://www.kaggle.com/code/youichwada/vqcc-33-64372-two-window-dqi-coset-dfthc
+- dqi d692a63ab7bd: Youich Wada,
+  https://www.kaggle.com/code/youichwada/vqcc-33-64347-two-window-dqi-coset-dfthc
+- dqi 480869d9e6ed: Atakan Aldemir, "QCC Cost Surface and Phase Checks",
+  https://www.kaggle.com/code/atakanaldemir/qcc-cost-surface-and-phase-checks
+- dqi 3792b58e1a6c: Areeb Ali, "QAI Beyond the Quantum Frontier" v96.
+- dfthcsos 4dad446494b4: Kydyrbek Kozykorpesh's chemistry refit on maoxin123's
+  loaders, https://www.kaggle.com/code/kozykappa/vqcc-33-6437204459-lb-third-eigenvector-swap
+- dfthcsos 3bff55d0c621: 奶龙, published in
+  https://www.kaggle.com/code/dennis6886/qcc-verified-circuit-refit-lab
+  (same loaders, refit weights).
+
+Collections the files were taken from (Apache-2.0):
+- James Barlow (manwithacat), "VQCC public circuits (Apache-2.0)",
+  https://www.kaggle.com/datasets/manwithacat/vqcc-apache-public-circuits
+  and https://www.kaggle.com/code/manwithacat/the-real-150k-was-the-friends-we-made
+
+Competition data (kickmix library and official verifiers): Google Quantum AI,
+Apache-2.0, https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation
+Metric reader checks copied from the public notebook metric/google-quantum-ai-metric.

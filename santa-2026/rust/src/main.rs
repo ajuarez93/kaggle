@@ -167,6 +167,7 @@ struct Solver<'a> {
     alive: &'a [bool],
     work: u64,
     work_cap: u64,
+    bc_depth: usize,
 }
 
 impl<'a> Solver<'a> {
@@ -296,7 +297,7 @@ impl<'a> Solver<'a> {
                     cand.push(x);
                 }
             }
-            if free >= 2 && depth == 0 {
+            if free >= 2 && depth <= self.bc_depth {
                 // B: chain x -> y -> t with pool partners
                 for k in 0..pool_len {
                     let a = if k < self.base.len() { self.base[k] } else { self.extra[k - self.base.len()] };
@@ -595,6 +596,7 @@ struct Lns<'a> {
     work_cap: u64,
     gf1: VMap,
     pair_kmax: usize,
+    cone_s: usize,
 }
 
 impl<'a> Lns<'a> {
@@ -929,6 +931,10 @@ impl<'a> Lns<'a> {
     }
 
     fn try_set(&mut self, nodes: &[Node], children: &[Vec<u32>], d: &[u32]) -> Option<Vec<Node>> {
+        self.try_set_s(nodes, children, d, d.len() - 1, 0)
+    }
+
+    fn try_set_s(&mut self, nodes: &[Node], children: &[Vec<u32>], d: &[u32], smax: usize, bc_depth: usize) -> Option<Vec<Node>> {
         let n = nodes.len();
         let k = d.len();
         let mut in_d = vec![false; n];
@@ -942,7 +948,7 @@ impl<'a> Lns<'a> {
                 r.push(nodes[x].v);
             }
         }
-        if r.len() >= k {
+        if r.len() >= k || r.len() > smax {
             return None;
         }
         let dmin = *d.iter().min().unwrap() as usize;
@@ -966,8 +972,8 @@ impl<'a> Lns<'a> {
                 alive[i] = true;
             }
         }
-        let mut sv = Solver { lim: self.p.lim, base: &base, set: &set, extra: Vec::new(), gf1: &self.gf1, alive: &alive, work: 0, work_cap: self.work_cap };
-        let steps = sv.solve(&r, k - 1, 0)?;
+        let mut sv = Solver { lim: self.p.lim, base: &base, set: &set, extra: Vec::new(), gf1: &self.gf1, alive: &alive, work: 0, work_cap: self.work_cap, bc_depth };
+        let steps = sv.solve(&r, smax.min(k - 1), 0)?;
         if steps.len() >= k {
             return None;
         }
@@ -1030,6 +1036,30 @@ impl<'a> Lns<'a> {
             if let Some(cand) = self.helper_moves(&nodes, &children) {
                 nodes = cand;
                 continue 'outer;
+            }
+            if self.cone_s >= 2 {
+                // full exclusive-cone rebuild: v's private cone (any size) re-made in <= cone_s steps
+                for v in (self.nstart..n).rev() {
+                    if Instant::now() > deadline {
+                        break 'outer;
+                    }
+                    let d = self.cone(&nodes, &children, v);
+                    if d.len() < 3 || (d.len() <= self.kmax && d.len() - 1 <= 3) {
+                        continue;
+                    }
+                    let smax = self.cone_s.min(d.len() - 1);
+                    if let Some(cand) = self.try_set_s(&nodes, &children, &d, smax, 1) {
+                        let cand = clean(self.nstart, &cand, &self.tset);
+                        if cand.len() < nodes.len() {
+                            if let Some(rp) = alloc(self.nstart, &cand) {
+                                if simulate(self.p, &rp).is_ok() {
+                                    nodes = cand;
+                                    continue 'outer;
+                                }
+                            }
+                        }
+                    }
+                }
             }
             if self.kmax < 2 && self.pair_kmax < 4 {
                 break;
@@ -1182,6 +1212,7 @@ fn main() {
     let work_cap: u64 = args.get(8).map(|s| s.parse::<f64>().unwrap() as u64).unwrap_or(30_000_000);
     let order = args.get(9).cloned().unwrap_or("asc".into());
     let pair_kmax: usize = args.get(10).map(|s| s.parse().unwrap()).unwrap_or(0);
+    let cone_s: usize = args.get(11).map(|s| s.parse().unwrap()).unwrap_or(0);
     let t0 = Instant::now();
     let deadline_all = t0 + Duration::from_secs(secs);
 
@@ -1199,26 +1230,40 @@ fn main() {
     }
     let stext = std::fs::read_to_string(&args[2]).unwrap();
     let srows = parse_csv(&stext);
-    let mut progmap = std::collections::HashMap::new();
+    let ids: Vec<String> = puzzles.iter().map(|p| p.id.clone()).collect();
+    let pos: std::collections::HashMap<String, usize> = ids.iter().enumerate().map(|(i, x)| (x.clone(), i)).collect();
+    // every row is a seed; several rows per puzzle allowed. Best = shortest valid seed.
+    let mut seeds: Vec<(usize, RegProg)> = Vec::new();
     for r in &srows[1..] {
         if r.len() >= 2 {
-            progmap.insert(r[0].clone(), parse_prog(&r[1]));
+            if let Some(&pi) = pos.get(&r[0]) {
+                let pr = parse_prog(&r[1]);
+                if simulate(&puzzles[pi], &pr).is_ok() {
+                    seeds.push((pi, pr));
+                }
+            }
         }
     }
-    let ids: Vec<String> = puzzles.iter().map(|p| p.id.clone()).collect();
-    let mut progs: Vec<RegProg> = ids.iter().map(|i| progmap[i].clone()).collect();
+    let mut progs: Vec<Option<RegProg>> = vec![None; puzzles.len()];
+    for (pi, pr) in &seeds {
+        if progs[*pi].as_ref().map_or(true, |b| pr.len() < b.len()) {
+            progs[*pi] = Some(pr.clone());
+        }
+    }
+    let mut progs: Vec<RegProg> = progs.into_iter().map(|x| x.expect("puzzle without a valid program")).collect();
     let mut base_total = 0;
     for (p, pr) in puzzles.iter().zip(&progs) {
         base_total += simulate(p, pr).expect("baseline invalid");
     }
-    eprintln!("loaded {} puzzles, baseline total {}", puzzles.len(), base_total);
+    eprintln!("loaded {} puzzles, {} seeds, baseline total {}", puzzles.len(), seeds.len(), base_total);
 
-    // order puzzles: by program length
-    let mut idx: Vec<usize> = (0..puzzles.len()).collect();
-    idx.sort_by_key(|&i| progs[i].len());
+    // order seeds by program length
+    let mut idx: Vec<usize> = (0..seeds.len()).collect();
+    idx.sort_by_key(|&i| seeds[i].1.len());
     if order == "desc" {
         idx.reverse();
     }
+    let seeds = Arc::new(seeds);
     let best = Arc::new(Mutex::new(progs.clone()));
     let next = Arc::new(AtomicUsize::new(0));
     let gain = Arc::new(AtomicUsize::new(0));
@@ -1229,16 +1274,16 @@ fn main() {
     let last_save = Arc::new(Mutex::new(Instant::now()));
     let mut hs = Vec::new();
     for _ in 0..threads {
-        let (best, next, gain, puzzles, idx, out_path, ids_a, last_save) =
-            (best.clone(), next.clone(), gain.clone(), puzzles.clone(), idx.clone(), out_path.clone(), ids_a.clone(), last_save.clone());
+        let (best, next, gain, puzzles, idx, out_path, ids_a, last_save, seeds) =
+            (best.clone(), next.clone(), gain.clone(), puzzles.clone(), idx.clone(), out_path.clone(), ids_a.clone(), last_save.clone(), seeds.clone());
         hs.push(std::thread::spawn(move || loop {
             let k = next.fetch_add(1, Ordering::SeqCst);
             if k >= idx.len() || Instant::now() > deadline_all {
                 break;
             }
-            let pi = idx[k];
+            let pi = seeds[idx[k]].0;
             let p = &puzzles[pi];
-            let prog = best.lock().unwrap()[pi].clone();
+            let prog = seeds[idx[k]].1.clone();
             let mut tset = VMap::new(p.targets.len());
             let sset: HashSet<u64> = p.start.iter().copied().collect();
             for &t in &p.targets {
@@ -1246,17 +1291,20 @@ fn main() {
                     tset.insert(t, 0);
                 }
             }
-            let mut lns = Lns { p, nstart: p.start.len(), tset, kmax, sets_cap: 4000, work_cap, gf1: VMap::new(1 << 18), pair_kmax };
+            let mut lns = Lns { p, nstart: p.start.len(), tset, kmax, sets_cap: 4000, work_cap, gf1: VMap::new(1 << 18), pair_kmax, cone_s };
             let nodes = to_ssa(p, &prog);
             let dl = std::cmp::min(deadline_all, Instant::now() + Duration::from_secs(per_puzzle));
             let res = lns.improve(nodes, dl);
             if let Some(rp) = alloc(lns.nstart, &res) {
                 if let Ok(n) = simulate(p, &rp) {
                     if n < prog.len() {
-                        let g = prog.len() - n;
+                        eprintln!("[{:.0}s] seed {} {} -> {}", t0.elapsed().as_secs_f64(), p.id, prog.len(), n);
+                    }
+                    let mut b = best.lock().unwrap();
+                    if n < b[pi].len() {
+                        let g = b[pi].len() - n;
                         let tot = gain.fetch_add(g, Ordering::SeqCst) + g;
-                        eprintln!("[{:.0}s] {} {} -> {} (total gain {})", t0.elapsed().as_secs_f64(), p.id, prog.len(), n, tot);
-                        let mut b = best.lock().unwrap();
+                        eprintln!("[{:.0}s] NEW BEST {} {} -> {} (total gain {})", t0.elapsed().as_secs_f64(), p.id, b[pi].len(), n, tot);
                         b[pi] = rp;
                         let mut ls = last_save.lock().unwrap();
                         if ls.elapsed() > Duration::from_secs(60) {

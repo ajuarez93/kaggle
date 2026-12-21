@@ -1,0 +1,15 @@
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+fold 0 bal acc 0.5222 75s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+fold 1 bal acc 0.5167 88s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+fold 2 bal acc 0.487 81s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+fold 3 bal acc 0.5074 112s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+fold 4 bal acc 0.4932 77s

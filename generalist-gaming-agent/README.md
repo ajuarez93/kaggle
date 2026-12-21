@@ -87,17 +87,117 @@ Local test of the layer only (no model): fake observations against `gga.protocol
 Full local games need Playwright + Chromium (`python -m gga.runner --game off_line --agent ...`), and are
 unscored.
 
+## Why v1 scored 0.346 (investigation, 2026-12-19)
+
+**The scored rerun logs are not available.** `kaggle kernels output` returns only the commit run's files. In that
+run the server writes a placeholder parquet and plays no games, so `serve.log` holds only the startup and 3 warmup
+calls. It has 0 `[robust]` lines and is the same size (36,846 bytes) for v1 and the control. A log diff of real play
+must come from our own run of the games.
+
+**Diagnostic A/B kernel** ([ajuarez93/gga-diag-ab](https://www.kaggle.com/code/ajuarez93/gga-diag-ab) v1). It is the
+commit run of the same notebook, with the model server up. It plays the 4 sample games with the local gateway from
+the data kit (Chromium + Xvfb). Each game runs 5 minutes per arm, through the **model path**: `game_id` is removed
+and the scripted solvers are not used, so the sample games stand in for hidden games. There are 3 arms: control
+(upstream start step + Qwen, unchanged), the v1 layer, and the v2 layer (escape memory r1). Every decision is logged
+in `diag/<arm>/<game>/steps.jsonl` (kernel output), and the per-episode summary is copied to
+`results/diag-ab-2026-12-19-summary.json`. The kit has no score readers, so this measures behaviour, not score.
+
+How often each v1 guard fired, out of 4,421 v1 decisions:
+
+| v1 guard | blarglike | cavebots | off_line | asteroid_capitalist | Phase |
+|---|---|---|---|---|---|
+| (a) watchdog 60 s | 0 | 0 | 0 | 0 | slowest step 3.0 s (6.5 s over all arms) |
+| (b) start screen | 0 | 0 | 0 | 0 | |
+| (c) stuck probes | 27 | 9 | 0 | 0 | 1 in 0-30 s, 12 in 30-120 s, 23 after 120 s |
+| (d) invalid reply | 0 | 0 | 0 | 0 | |
+
+What the stuck probes did:
+- **blarglike** (turn-based): 27 probes. The keys were the arrows plus `0` and `r` taken from the brief, and `r`
+  restarts the run. They came in bursts of 3-6 at t = 28, 127, 189, 226 and 288 s. In those periods upstream was
+  in `turn-wait`: the screen was still on purpose while the coach planned. Each arrow press costs battery and
+  makes the coach's plan stale.
+- **cavebots** (strategy): 9 probes, including the keys `q w e r` (build hotkeys) and a centre click.
+- In the real-time games (off_line, asteroid_capitalist) the screen never stays still, so nothing fired.
+
+Upstream already covers what (b) and (c) were for:
+- The start step plays menu candidates for the first 15 s and again whenever the coach reads a menu.
+- Upstream has its own unstick: `FROZEN_EPS 0.004` and `UNSTICK_AFTER 6`. It probes only on a menu, or after
+  60 frozen replies.
+- Its `commit` mode answers `skip` on purpose, so that running programs are not cut.
+
+v1's (c) fired after 25 s of a still screen, whatever upstream was doing. Its probes also replaced running
+programs, because `press_key` replaces a program and `skip` does not. v1 (b) also included `Escape`, which upstream
+never sends.
+
+**Conclusion.** The v1 layer hurts in turn-based and strategy games, and those make up much of the 28 hidden
+games. (a), (b) and (d) never fired, so they cost nothing but add nothing either. The gap to 0.429 is also partly
+noise: copies score 0.358-0.409, one team reports 0.358 for a straight copy, and the diag shows large differences
+between arms on the same game when no layer fired. For example, asteroid_capitalist was played in controller mode
+in one arm and in act mode in another, with 550 to 1,417 steps. The control submission measures this noise.
+
+## v2 (changelog)
+
+`src/robust_layer_v2.py`, built into two notebooks:
+
+- **v2-clean-layer.ipynb** (`ESCAPE_MEMORY = False`): upstream + a thin safety layer.
+  - Removed v1 (b), the start-screen probes, and v1 (c), the stuck probes.
+  - Watchdog 60 s -> 75 s, and it answers only `skip`, so a running program plays on. It is a net for a hung call
+    only.
+  - Kept (d): invalid replies and exceptions become `skip`.
+  - Logs a `[robust] game N summary` line per game.
+  - In the diag, the v2 layer with escape memory off fired 0 times in 4 games, so this version should play like
+    the control.
+- **v2-escape-memory.ipynb** (`ESCAPE_MEMORY = True`): improvement 1, inspired by the "escape memory" of
+  phucthaiv02 and AshishGautamX on GitHub. It remembers the input that took the game off a still menu or
+  game-over screen, and replays it when the same still screen comes back in the same game. Limits: at most 2
+  tries per still period, 3 s apart, and no replay while a program is running.
+  - **r1 failed in the diag.** In blarglike it learned a centre click from upstream's unstick on the still game
+    board, then replayed it 7 times while the agent waited in turn mode. It was harmless there, but the match
+    was a false positive.
+  - **r2, the current version:** learns only from the start step's menu inputs, never replays in the upstream
+    modes `turn`, `turn-wait`, `commit` or `ctl`, and uses a match eps of 0.003 instead of 0.006. Unit-tested
+    locally with fake observations (no replay in turn-wait, nothing learned from unstick). Not yet measured in a
+    diag run.
+- Improvement 2 was not shipped. The research found no source with scores for per-genre macros, frame-diff
+  rewards or multi-frame actors. Two candidates had weak or conflicting evidence: `ACT_SECONDS = 0` was the best
+  of one repo at LB 0.400 and conflicts with the 0.429 setup, and warmup of 4:3 and 1:1 frames does little,
+  because the actor crops the game area to arbitrary shapes. A second change in the same submission would also
+  hide the effect of the first under about ±0.03 of run noise.
+
+Startup is unchanged: the layer only runs inside `step`.
+
+## Own SGLang cache builder
+
+[ajuarez93/gga-sglang-cache-builder](https://www.kaggle.com/code/ajuarez93/gga-sglang-cache-builder) v1
+(`kernels/cache-builder/`, target `cache` in `build_notebook.py`):
+- It is the upstream notebook with no prebuilt cache attached. Its sources are only the dfranzen models and the
+  `pennyroyal-v253` dataset, so it does not use `ozertuu/gga-sglang-jit-cache`.
+- It is pinned to the same Docker image as ozertuu's builder (`sha256:9a6bcf...`), which has `/usr/bin/python3.12`.
+- The last cell waits for the server, then packs `/tmp/sgl-intel/{venv,cache}`. That image has no zstd, so the
+  output is `.tar.gz`.
+- Result (2026-12-20): cold build, model ready at 887 s, packed `sgl-intel-prebuilt.tar.gz` (6.71 GB) in 432 s.
+
+This matters because the upstream dependency moves: ozertuu's builder output was rebuilt on 2026-12-19 17:50 UTC
+from a newer notebook. Every kernel that lists it gets the newest output, so the control is not byte-identical to
+the run that scored 0.429 on Dec 8. Validation kernel: [ajuarez93/gga-v2-own-cache](https://www.kaggle.com/code/ajuarez93/gga-v2-own-cache)
+(v2-clean with our cache instead of ozertuu's), see Results.
+
 ## Results
 
 | Version | Kernel | Commit run | Public LB |
 |---|---|---|---|
-| v1 | [ajuarez93/gga-v1-actor-coach-fork](https://www.kaggle.com/code/ajuarez93/gga-v1-actor-coach-fork) v1 | COMPLETE on RTX PRO 6000 Blackwell (2026-12-18): model ready at 399 s, server at 401 s, agent loaded, placeholder parquet written, no errors | not submitted yet |
+| v1 | [ajuarez93/gga-v1-actor-coach-fork](https://www.kaggle.com/code/ajuarez93/gga-v1-actor-coach-fork) v1 | COMPLETE (2026-12-18): model ready at 399 s | **0.346** (sub 60081382) |
+| control | [ajuarez93/gga-control-upstream-0-429](https://www.kaggle.com/code/ajuarez93/gga-control-upstream-0-429) v1 | COMPLETE (2026-12-19): byte-identical upstream notebook; model ready at 396 s | not submitted |
+| v2 clean | [ajuarez93/gga-v2-clean-layer](https://www.kaggle.com/code/ajuarez93/gga-v2-clean-layer) v1 | COMPLETE: model ready at 406 s, agent loaded, no errors (layer r1 code, escape off: same behaviour as r2) | not submitted |
+| v2 escape | [ajuarez93/gga-v2-escape-memory](https://www.kaggle.com/code/ajuarez93/gga-v2-escape-memory) v2 (r2) | QUEUED since 2026-12-20 (v1 of this kernel, layer r1: COMPLETE, ready at 397 s) | not submitted |
+| v2 own cache | [ajuarez93/gga-v2-own-cache](https://www.kaggle.com/code/ajuarez93/gga-v2-own-cache) v1 | QUEUED since 2026-12-20: check "Flash-Next ready at" in its log (< 840 s needed) | not submitted |
 
 ## Next steps
 
-1. Submit v1 and compare with 0.429 (expected range 0.36-0.43; reruns vary 0.001-0.01).
-2. Read the rerun logs (`[robust]` lines) to see how often each guard fires; tune `STUCK_STILL_S` and the probes.
-3. Private LB has no sample games: the solvers add up to about 0.19 to the public score only. Work on the
-   hidden-game path: faster actor cadence, genre macros, better use of the brief's controls.
-4. Watch startup time: the cache comes from another user's kernel output. If it changes or disappears,
-   startup can go over 15 min. Build our own cache kernel as a fallback.
+1. Submit the control and v2-clean on the same day. Control vs 0.346 measures noise plus layer damage, and
+   v2-clean vs control should be within noise.
+2. If v2-clean holds against the control, A/B v2-escape-memory (r2) alone. Run the diag again first, with
+   `kernels/diag` rebuilt (`python3 -I build_notebook.py diag`).
+3. Switch to our own cache when the own-cache kernel starts within the 15-minute limit with margin.
+4. Hidden-game work, one change per submission: a "score stopped rising" coach trigger, and
+   frozen-screen throttling of actor calls.

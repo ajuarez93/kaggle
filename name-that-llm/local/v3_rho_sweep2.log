@@ -1,0 +1,64 @@
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.95 fold 0 69s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.95 fold 1 65s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.95 fold 2 74s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.95 fold 3 67s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.95 fold 4 61s
+RESULT rho 0.95 OOF balanced accuracy 0.5038 (baseline 5x official weight: 0.5053)
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.9 fold 0 68s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.9 fold 1 68s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.9 fold 2 68s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.9 fold 3 62s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.9 fold 4 60s
+RESULT rho 0.9 OOF balanced accuracy 0.5046 (baseline 5x official weight: 0.5053)
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.8 fold 0 58s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.8 fold 1 59s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.8 fold 2 55s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.8 fold 3 57s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.8 fold 4 56s
+RESULT rho 0.8 OOF balanced accuracy 0.4931 (baseline 5x official weight: 0.5053)
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.65 fold 0 56s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.65 fold 1 55s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.65 fold 2 56s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.65 fold 3 56s
+/Users/josealfonsoguerrerojuarez/Library/Python/3.9/lib/python/site-packages/sklearn/linear_model/_stochastic_gradient.py:738: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+rho 0.65 fold 4 53s
+RESULT rho 0.65 OOF balanced accuracy 0.4709 (baseline 5x official weight: 0.5053)

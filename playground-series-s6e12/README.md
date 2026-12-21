@@ -44,6 +44,13 @@ ROC AUC on the predicted probability. Local metric: out-of-fold (OOF) AUC with `
 - Blend in logit space, weights chosen on OOF: logistic regression 0, LightGBM 0.4, XGBoost 0.6. OOF AUC 0.83628.
 - Recipe credit: community write-ups for this competition (GLM-start boosting, small trees, synthetic-data digit and frequency features).
 
+### v4: small trees, per-value GAM, nested logistic stack ([notebook](v4-small-trees-gam-nested-stack.ipynb))
+- Same features, folds and nested target encoding as v3. Tree members use fewer leaves and several seeds: LightGBM 4 leaves from the logistic start (3 seeds), XGBoost depth 2 (3 seeds). Single models: 0.83609 and 0.83620 (v3: 0.83604 and 0.83613).
+- New member: per-value GAM (one logit weight per column value, plus integer/decimal/income digit columns; L2 logistic regression on a sparse one-hot matrix, L-BFGS). OOF AUC 0.83513. It is also the out-of-fold starting margin of a second 4-leaf LightGBM (0.83569, worse alone than the logistic start).
+- Stack: logistic regression (C=0.01) on standardised member logits, scored with a nested second 5-fold split. Nested OOF AUC 0.83637 against 0.83626 for the v3 recipe scored the same way (+0.00011, positive in 5 of 5 stacker folds, fold sd 0.00002).
+- Honest reading: the gain is consistent but about 1e-4. Fewer leaves alone gave about +1e-5. Early stopping uses the validation fold in v1 to v4 alike (small optimistic bias, same for all versions).
+- Ideas taken from public notebooks of this competition (per-value target encoding, GAM-start boosting, small leaf counts, nested stack); all code written here. No other participant's predictions or files are used.
+
 ## Results
 
 | Version | What changed | Local metric (OOF AUC) | Public LB | Date |
@@ -51,6 +58,7 @@ ROC AUC on the predicted probability. Local metric: out-of-fold (OOF) AUC with `
 | v1 | LightGBM baseline, raw features | 0.83511 | 0.83669 | 2026-12-17 |
 | v2 | 8 ratio features, LightGBM (lr 0.02): 0.83425. CatBoost fold 0 only (0.83576). Cancelled | 0.83425 (LightGBM only) | not submitted | 2026-12-17 |
 | v3 | Frequency/digit features, nested TE, logistic regression start, LightGBM + XGBoost logit blend | 0.83628 | 0.83791 | 2026-12-17 |
+| v4 | 4-leaf LightGBM + depth-2 XGBoost (3 seeds), per-value GAM, GAM-start LightGBM, nested logistic stack | 0.83637 (nested stack; v3 recipe scored the same way: 0.83626) | pending | 2026-12-21 |
 
 Context on 2026-12-17: v1 was at position about 1676 of 2075; the top public score was 0.84164. v3 improved the public score from 0.83669 to 0.83791.
 

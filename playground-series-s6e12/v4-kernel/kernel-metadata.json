@@ -1,0 +1,16 @@
+{
+  "id": "ajuarez93/ps-s6e12-v4-small-trees-gam-nested-stack",
+  "title": "PS S6E12 v4 small trees GAM nested stack",
+  "code_file": "v4-small-trees-gam-nested-stack.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": ["playground-series-s6e12"],
+  "model_sources": []
+}
