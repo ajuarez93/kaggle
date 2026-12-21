@@ -213,7 +213,8 @@ def webhook(raw_body: bytes, signature: Optional[str]) -> dict:
         event = stripe.Webhook.construct_event(raw_body, signature or "", whsec)
     except Exception:
         raise ApiError(400, "bad_signature")
-    return handle_stripe_event(event if isinstance(event, dict) else event.to_dict_recursive())
+    # construct_event verified the signature; the raw JSON is the event (StripeObject has no public dict export in v17)
+    return handle_stripe_event(json.loads(raw_body.decode("utf-8") if isinstance(raw_body, bytes) else raw_body))
 
 
 def handle_stripe_event(event: dict) -> dict:
