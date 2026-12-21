@@ -44,11 +44,20 @@ def require_user(event: dict) -> dict:
     return item
 
 
-def require_admin(event: dict) -> dict:
+def has_group(user: dict, group: str) -> bool:
+    return group in groups(user.get("claims") or {})
+
+
+def require_group(event: dict, group: str) -> dict:
+    """USER item of a caller who belongs to the Cognito group (`cognito:groups` claim of the ID token)."""
     user = require_user(event)
-    if "admin" not in groups(user["claims"]):
-        raise ApiError(403, "forbidden", "admin group required")
+    if not has_group(user, group):
+        raise ApiError(403, "forbidden", "%s group required" % group)
     return user
+
+
+def require_admin(event: dict) -> dict:
+    return require_group(event, "admin")
 
 
 def account_age_days(user: dict) -> int:

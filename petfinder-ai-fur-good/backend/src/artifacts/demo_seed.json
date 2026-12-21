@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21.2",
+ "generated": "2026-12-21.3",
  "note": "Synthetic appeals: photos and cost items from the competition data (v3 scenarios), hand-written texts (scripts/demo-copy.json), fictional clinics, sponsor, names, aliases and ledger. Trust status is computed live by the app from these signals.",
  "clinics": [
   {
@@ -275,28 +275,32 @@
      "name": "Deworming (per tablet)",
      "procedure": "deworming",
      "amount_myr": 15,
-     "raised_myr": 15
+     "raised_myr": 15,
+     "paid_out_myr": 0
     },
     {
      "id": "it-2",
      "name": "Blood test (CBC + biochemistry)",
      "procedure": "blood_test",
      "amount_myr": 160,
-     "raised_myr": 143
+     "raised_myr": 143,
+     "paid_out_myr": 0
     },
     {
      "id": "it-3",
      "name": "Spay (female dog)",
      "procedure": "spay_dog",
      "amount_myr": 1355,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     },
     {
      "id": "it-4",
      "name": "Dental scaling",
      "procedure": "dental_scaling",
      "amount_myr": 650,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     }
    ],
    "clinicId": "VC-101",
@@ -350,35 +354,40 @@
      "name": "Hospitalisation (per day)",
      "procedure": "hospitalisation_day",
      "amount_myr": 370,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     },
     {
      "id": "it-2",
      "name": "Pain medication and antibiotics (course)",
      "procedure": "medication_course",
      "amount_myr": 145,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     },
     {
      "id": "it-3",
      "name": "Rabies vaccine",
      "procedure": "rabies_vaccine",
      "amount_myr": 95,
-     "raised_myr": 68
+     "raised_myr": 68,
+     "paid_out_myr": 0
     },
     {
      "id": "it-4",
      "name": "Fracture surgery (pin / plate)",
      "procedure": "fracture_surgery",
      "amount_myr": 2965,
-     "raised_myr": 2738
+     "raised_myr": 2738,
+     "paid_out_myr": 0
     },
     {
      "id": "it-5",
      "name": "FIP antiviral treatment",
      "procedure": "fip_treatment",
      "amount_myr": 2300,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     }
    ],
    "clinicId": "VC-103",
@@ -432,14 +441,16 @@
      "name": "Hospitalisation (per day)",
      "procedure": "hospitalisation_day",
      "amount_myr": 160,
-     "raised_myr": 136
+     "raised_myr": 136,
+     "paid_out_myr": 0
     },
     {
      "id": "it-2",
      "name": "Emergency / after-hours consultation",
      "procedure": "emergency_consultation",
      "amount_myr": 295,
-     "raised_myr": 203
+     "raised_myr": 203,
+     "paid_out_myr": 0
     }
    ],
    "clinicId": "VC-100",
@@ -493,21 +504,24 @@
      "name": "Pain medication and antibiotics (course)",
      "procedure": "medication_course",
      "amount_myr": 115,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     },
     {
      "id": "it-2",
      "name": "Microchip",
      "procedure": "microchip",
      "amount_myr": 50,
-     "raised_myr": 50
+     "raised_myr": 50,
+     "paid_out_myr": 0
     },
     {
      "id": "it-3",
      "name": "Urine / faecal analysis",
      "procedure": "urine_faecal_test",
      "amount_myr": 40,
-     "raised_myr": 43
+     "raised_myr": 43,
+     "paid_out_myr": 0
     }
    ],
    "clinicId": "VC-102",
@@ -561,14 +575,16 @@
      "name": "Deworming (per tablet)",
      "procedure": "deworming",
      "amount_myr": 15,
-     "raised_myr": 8
+     "raised_myr": 8,
+     "paid_out_myr": 0
     },
     {
      "id": "it-2",
      "name": "Urine / faecal analysis",
      "procedure": "urine_faecal_test",
      "amount_myr": 70,
-     "raised_myr": 38
+     "raised_myr": 38,
+     "paid_out_myr": 0
     }
    ],
    "clinicId": "VC-104",
@@ -622,14 +638,16 @@
      "name": "Deworming (per tablet)",
      "procedure": "deworming",
      "amount_myr": 15,
-     "raised_myr": 15
+     "raised_myr": 15,
+     "paid_out_myr": 0
     },
     {
      "id": "it-2",
      "name": "Abdominal ultrasound",
      "procedure": "ultrasound",
      "amount_myr": 165,
-     "raised_myr": 165
+     "raised_myr": 165,
+     "paid_out_myr": 0
     }
    ],
    "clinicId": "VC-105",
@@ -665,28 +683,32 @@
      "name": "Emergency / after-hours consultation",
      "procedure": "emergency_consultation",
      "amount_myr": 345,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     },
     {
      "id": "it-2",
      "name": "Fracture splint / cast (simple fracture)",
      "procedure": "fracture_splint",
      "amount_myr": 245,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     },
     {
      "id": "it-3",
      "name": "Major surgery",
      "procedure": "major_surgery",
      "amount_myr": 4840,
-     "raised_myr": 2528
+     "raised_myr": 2528,
+     "paid_out_myr": 0
     },
     {
      "id": "it-4",
      "name": "Rabies vaccine",
      "procedure": "rabies_vaccine",
      "amount_myr": 20,
-     "raised_myr": 8
+     "raised_myr": 8,
+     "paid_out_myr": 0
     }
    ],
    "clinicId": "VC-107",
@@ -740,14 +762,16 @@
      "name": "Fracture surgery (pin / plate)",
      "procedure": "fracture_surgery",
      "amount_myr": 1995,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     },
     {
      "id": "it-2",
      "name": "Rabies vaccine",
      "procedure": "rabies_vaccine",
      "amount_myr": 0,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     }
    ],
    "clinicId": "VC-106",
@@ -783,21 +807,24 @@
      "name": "Deworming (per tablet)",
      "procedure": "deworming",
      "amount_myr": 62,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     },
     {
      "id": "it-2",
      "name": "Tumour removal",
      "procedure": "tumour_removal",
      "amount_myr": 2760,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     },
     {
      "id": "it-3",
      "name": "Tick fever (ehrlichiosis) treatment",
      "procedure": "tick_fever_treatment",
      "amount_myr": 950,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     }
    ],
    "clinicId": "VC-106",
@@ -833,14 +860,16 @@
      "name": "Tooth extraction (per tooth)",
      "procedure": "tooth_extraction",
      "amount_myr": 85,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     },
     {
      "id": "it-2",
      "name": "X-ray (per view or series)",
      "procedure": "xray",
      "amount_myr": 160,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     }
    ],
    "clinicId": "VC-109",
@@ -894,28 +923,32 @@
      "name": "IV drip and fluid therapy (per day)",
      "procedure": "iv_drip_day",
      "amount_myr": 130,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     },
     {
      "id": "it-2",
      "name": "Limb amputation",
      "procedure": "amputation",
      "amount_myr": 2770,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     },
     {
      "id": "it-3",
      "name": "General consultation",
      "procedure": "consultation",
      "amount_myr": 70,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     },
     {
      "id": "it-4",
      "name": "Spay (female dog)",
      "procedure": "spay_dog",
      "amount_myr": 470,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     }
    ],
    "clinicId": "VC-106",
@@ -952,14 +985,16 @@
      "name": "General consultation",
      "procedure": "consultation",
      "amount_myr": 65,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     },
     {
      "id": "it-2",
      "name": "Minor surgery",
      "procedure": "minor_surgery",
      "amount_myr": 350,
-     "raised_myr": 0
+     "raised_myr": 0,
+     "paid_out_myr": 0
     }
    ],
    "clinicId": "VC-100",
@@ -1006,7 +1041,9 @@
    "date": "2026-12-10T14:46:52.347Z",
    "clinicId": "VC-107",
    "receiptHash": "a7d3abf06b478194",
-   "method": "DuitNow"
+   "method": "DuitNow",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0037",
@@ -1017,7 +1054,9 @@
    "date": "2026-12-10T14:46:52.347Z",
    "clinicId": "VC-107",
    "receiptHash": "dde16c7488407dc8",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0034",
@@ -1028,7 +1067,9 @@
    "date": "2026-12-13T00:39:16.692Z",
    "clinicId": "VC-107",
    "receiptHash": "9cd2a4cb17d4adba",
-   "method": "FPX"
+   "method": "FPX",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0035",
@@ -1039,7 +1080,9 @@
    "date": "2026-12-13T00:39:16.692Z",
    "clinicId": "VC-107",
    "receiptHash": "70b2d799b7f42afc",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0028",
@@ -1050,7 +1093,9 @@
    "date": "2026-12-13T00:41:48.944Z",
    "clinicId": "VC-105",
    "receiptHash": "77802846a4a9de95",
-   "method": "DuitNow"
+   "method": "DuitNow",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0029",
@@ -1061,7 +1106,9 @@
    "date": "2026-12-13T00:41:48.944Z",
    "clinicId": "VC-105",
    "receiptHash": "635097435d19743c",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0024",
@@ -1072,7 +1119,9 @@
    "date": "2026-12-14T12:45:02.417Z",
    "clinicId": "VC-104",
    "receiptHash": "b18bcbcc2e4b837c",
-   "method": "FPX"
+   "method": "FPX",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0025",
@@ -1083,7 +1132,9 @@
    "date": "2026-12-14T12:45:02.417Z",
    "clinicId": "VC-104",
    "receiptHash": "bc803dc76ef7defb",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0022",
@@ -1094,7 +1145,9 @@
    "date": "2026-12-14T13:47:37.057Z",
    "clinicId": "VC-102",
    "receiptHash": "3b2286a8e61e6b03",
-   "method": "FPX"
+   "method": "FPX",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0023",
@@ -1105,7 +1158,9 @@
    "date": "2026-12-14T13:47:37.057Z",
    "clinicId": "VC-102",
    "receiptHash": "c85eb20943d66f16",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0026",
@@ -1116,7 +1171,9 @@
    "date": "2026-12-15T07:37:37.196Z",
    "clinicId": "VC-104",
    "receiptHash": "86843e5e66f0a544",
-   "method": "e-wallet"
+   "method": "e-wallet",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0027",
@@ -1127,7 +1184,9 @@
    "date": "2026-12-15T07:37:37.196Z",
    "clinicId": "VC-104",
    "receiptHash": "e3d5876efea14933",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0019",
@@ -1138,7 +1197,9 @@
    "date": "2026-12-16T10:48:48.306Z",
    "clinicId": "VC-102",
    "receiptHash": "e3e3218055497fe3",
-   "method": "DuitNow"
+   "method": "DuitNow",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0020",
@@ -1149,7 +1210,9 @@
    "date": "2026-12-16T10:48:48.306Z",
    "clinicId": "VC-102",
    "receiptHash": "5a5d0d02e4fdfb3f",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0030",
@@ -1160,7 +1223,9 @@
    "date": "2026-12-16T16:09:56.135Z",
    "clinicId": "VC-105",
    "receiptHash": "78c83926a27dab51",
-   "method": "DuitNow"
+   "method": "DuitNow",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0031",
@@ -1171,7 +1236,9 @@
    "date": "2026-12-16T16:09:56.135Z",
    "clinicId": "VC-105",
    "receiptHash": "12c50c9a1b585d6f",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0013",
@@ -1182,7 +1249,9 @@
    "date": "2026-12-17T04:13:31.961Z",
    "clinicId": "VC-100",
    "receiptHash": "cefef29cd42fe336",
-   "method": "DuitNow"
+   "method": "DuitNow",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0014",
@@ -1193,7 +1262,9 @@
    "date": "2026-12-17T04:13:31.961Z",
    "clinicId": "VC-100",
    "receiptHash": "d44bc66ee67e8bb9",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0015",
@@ -1204,7 +1275,9 @@
    "date": "2026-12-17T11:17:37.506Z",
    "clinicId": "VC-100",
    "receiptHash": "9520cb5ef53cf8db",
-   "method": "e-wallet"
+   "method": "e-wallet",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0016",
@@ -1215,7 +1288,9 @@
    "date": "2026-12-17T11:17:37.506Z",
    "clinicId": "VC-100",
    "receiptHash": "c1992a1ae8c0e56a",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0009",
@@ -1226,7 +1301,9 @@
    "date": "2026-12-18T01:02:57.745Z",
    "clinicId": "VC-103",
    "receiptHash": "1322379ad7a58655",
-   "method": "e-wallet"
+   "method": "e-wallet",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0010",
@@ -1237,7 +1314,9 @@
    "date": "2026-12-18T01:02:57.745Z",
    "clinicId": "VC-103",
    "receiptHash": "3a6f87b09a2f914a",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0007",
@@ -1248,7 +1327,9 @@
    "date": "2026-12-18T12:44:16.590Z",
    "clinicId": "VC-103",
    "receiptHash": "0c3230113b1cab4d",
-   "method": "FPX"
+   "method": "FPX",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0008",
@@ -1259,7 +1340,9 @@
    "date": "2026-12-18T12:44:16.590Z",
    "clinicId": "VC-103",
    "receiptHash": "4ed2ff487956743f",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0017",
@@ -1270,7 +1353,9 @@
    "date": "2026-12-19T04:52:35.460Z",
    "clinicId": "VC-102",
    "receiptHash": "59e66c62ebc1da62",
-   "method": "e-wallet"
+   "method": "e-wallet",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0018",
@@ -1281,7 +1366,9 @@
    "date": "2026-12-19T04:52:35.460Z",
    "clinicId": "VC-102",
    "receiptHash": "e1379fb719e7bbb3",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0005",
@@ -1292,7 +1379,9 @@
    "date": "2026-12-19T14:44:53.130Z",
    "clinicId": "VC-101",
    "receiptHash": "c50d28afb6734f6d",
-   "method": "FPX"
+   "method": "FPX",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0006",
@@ -1303,7 +1392,9 @@
    "date": "2026-12-19T14:44:53.130Z",
    "clinicId": "VC-101",
    "receiptHash": "00662431ae968c84",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0003",
@@ -1314,7 +1405,9 @@
    "date": "2026-12-19T17:15:35.599Z",
    "clinicId": "VC-101",
    "receiptHash": "2a77db108709ecf7",
-   "method": "e-wallet"
+   "method": "e-wallet",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0004",
@@ -1325,7 +1418,9 @@
    "date": "2026-12-19T17:15:35.599Z",
    "clinicId": "VC-101",
    "receiptHash": "65d5740f070e9590",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0021",
@@ -1336,7 +1431,9 @@
    "date": "2026-12-19T20:58:37.690Z",
    "clinicId": "VC-102",
    "receiptHash": "4e31a01d2eda76c9",
-   "method": "DuitNow"
+   "method": "DuitNow",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0032",
@@ -1347,7 +1444,9 @@
    "date": "2026-12-20T00:11:41.175Z",
    "clinicId": "VC-105",
    "receiptHash": "4625922acf06e43b",
-   "method": "e-wallet"
+   "method": "e-wallet",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0033",
@@ -1358,7 +1457,9 @@
    "date": "2026-12-20T00:11:41.175Z",
    "clinicId": "VC-105",
    "receiptHash": "47b2783e88724237",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0011",
@@ -1369,7 +1470,9 @@
    "date": "2026-12-20T00:26:19.390Z",
    "clinicId": "VC-100",
    "receiptHash": "203bcdb0e3efe2a7",
-   "method": "DuitNow"
+   "method": "DuitNow",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0012",
@@ -1380,7 +1483,9 @@
    "date": "2026-12-20T00:26:19.390Z",
    "clinicId": "VC-100",
    "receiptHash": "78eeb84749899d2c",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0001",
@@ -1391,7 +1496,9 @@
    "date": "2026-12-20T00:45:46.640Z",
    "clinicId": "VC-101",
    "receiptHash": "edc7859e9c375912",
-   "method": "DuitNow"
+   "method": "DuitNow",
+   "held": false,
+   "simulated": true
   },
   {
    "id": "lg-0002",
@@ -1402,7 +1509,9 @@
    "date": "2026-12-20T00:45:46.640Z",
    "clinicId": "VC-101",
    "receiptHash": "2ce6b500905c05c2",
-   "method": "sponsor"
+   "method": "sponsor",
+   "held": false,
+   "simulated": true
   }
  ]
 }

@@ -51,7 +51,7 @@ if _bundle:
 
 import store  # noqa: E402
 
-MODULES = ["common", "store", "dupindex", "signals", "auth", "photos", "campaigns", "donations", "demo", "app"]
+MODULES = ["common", "store", "dupindex", "signals", "auth", "photos", "campaigns", "clinics", "donations", "demo", "app"]
 
 
 @pytest.fixture()

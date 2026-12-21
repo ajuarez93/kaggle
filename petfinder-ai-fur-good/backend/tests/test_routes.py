@@ -6,8 +6,8 @@ import pytest
 CAMPAIGN_KEYS = {"id", "name", "species", "location", "rescuerAlias", "accountAgeDays", "createdAt", "description", "descriptionSource",
                  "photos", "cover", "items", "clinicId", "status", "trust"}
 PHOTO_KEYS = {"photoId", "url", "width", "height", "coach", "p_cat", "hamming", "matched"}
-ITEM_KEYS = {"id", "name", "procedure", "amount_myr", "raised_myr"}
-LEDGER_KEYS = {"id", "campaignId", "itemId", "kind", "amount_myr", "date", "clinicId", "receiptHash", "method", "simulated", "held"}
+ITEM_KEYS = {"id", "name", "procedure", "amount_myr", "raised_myr", "paid_out_myr"}
+LEDGER_KEYS = {"id", "campaignId", "itemId", "kind", "amount_myr", "date", "clinicId", "receiptHash", "method", "simulated", "held", "releasedAt"}
 RULES = {"reused_photo", "species_mismatch", "text_anomalous", "cost_out_of_range", "clinic_unverified", "new_account"}
 
 
@@ -21,7 +21,8 @@ def test_public_seeds(api):
     s, clinics = api("GET", "/clinics")
     assert s == 200 and len(clinics) == 12 and {"id", "name", "city", "state", "verified", "registration", "fictional"} <= set(clinics[0])
     s, sp = api("GET", "/sponsor")
-    assert s == 200 and {"id", "name", "matchRate", "capPerCampaignMyr", "note", "fictional"} <= set(sp)
+    assert s == 200 and {"id", "name", "matchRate", "capPerCampaignMyr", "note", "fictional", "matchedTotal_myr", "appealsMatched", "matches"} <= set(sp)
+    assert sp["matches"] == [] and sp["matchedTotal_myr"] == 0, "nothing seeded yet"
     s, procs = api("GET", "/procedures")
     assert s == 200 and len(procs) == 30 and {"key", "label", "species", "low", "high", "unit"} == set(procs[0])
 
@@ -87,7 +88,7 @@ def test_create_campaign_validation(api, seeded):
 def test_admin_reset(api, seeded):
     assert api("POST", "/admin/reset", sub="u1")[0] == 403
     s, b = api("POST", "/admin/reset", sub="admin-1", groups=["admin"])
-    assert s == 200 and b["campaigns"] == 12 and b["deleted"] > 0
+    assert s == 200 and b["campaigns"] == 12 and b["clinics"] == 12 and b["deleted"] > 0
     assert len(api("GET", "/campaigns")[1]) == 12
 
 

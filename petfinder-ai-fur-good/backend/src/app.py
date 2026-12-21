@@ -6,6 +6,7 @@ import traceback
 
 import auth
 import campaigns
+import clinics
 import donations
 import photos
 from common import ApiError
@@ -57,8 +58,15 @@ ROUTES = {
     "GET /donations/{sessionId}": lambda e: donations.get_session(_path(e).get("sessionId", "")),
     "POST /stripe/webhook": lambda e: donations.webhook(_raw_body(e), _header(e, "stripe-signature")),
     "POST /admin/reset": lambda e: campaigns.admin_reset(auth.require_admin(e)),
+    "GET /admin/alerts": lambda e: campaigns.admin_alerts(auth.require_admin(e)),
+    "POST /clinic/claim": lambda e: clinics.claim(auth.require_user(e), _body(e)),
+    "POST /clinic/verify": lambda e: clinics.verify(*clinics.require_clinic(e), _body(e)),
+    "GET /clinic/me": lambda e: clinics.me(*clinics.require_clinic(e)),
+    "POST /clinic/payouts": lambda e: clinics.create_payout(*clinics.require_clinic(e), _body(e)),
+    "GET /payouts/{id}": lambda e: clinics.get_payout(_path(e).get("id", "")),
     "GET /health": lambda e: {"ok": True},
 }
+CREATED = ("POST /campaigns", "POST /photos/upload-url", "POST /clinic/payouts")
 
 
 def route_key(event: dict) -> str:
@@ -81,7 +89,7 @@ def handler(event, context=None):
         if fn is None:
             raise ApiError(404, "route_not_found", rk)
         result = fn(event)
-        status = 201 if rk in ("POST /campaigns", "POST /photos/upload-url") else 200
+        status = 201 if rk in CREATED else 200
         out = respond(status, result)
     except ApiError as e:
         out = respond(e.status, e.body())

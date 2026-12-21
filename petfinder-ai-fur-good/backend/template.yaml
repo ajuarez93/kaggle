@@ -1,9 +1,9 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
 Description: >
-  PawTrust (PetFinder.my AI Fur Good) S4 backend: HTTP API + one Python 3.12 Lambda (arm64), Cognito user pool with
-  hosted UI, DynamoDB single table, private S3 bucket for uploads and the duplicate index, CloudFront in front of the
-  static site (/) and the uploads (/media/*). No custom domain.
+  PawTrust (PetFinder.my AI Fur Good) S5 backend: HTTP API + one Python 3.12 Lambda (arm64), Cognito user pool with
+  hosted UI (groups admin and clinic), DynamoDB single table, private S3 bucket for uploads and the duplicate index,
+  CloudFront in front of the static site (/) and the uploads (/media/*). No custom domain.
 
 Parameters:
   StageName:
@@ -15,7 +15,7 @@ Parameters:
     Type: String
     Default: "true"
     AllowedValues: ["true", "false"]
-    Description: Enables PATCH /me (account-age slider), POST /admin/reset and the visibility of blocked demo appeals.
+    Description: Enables PATCH /me (account-age slider), POST /admin/reset, the visibility of blocked demo appeals, clinic routes without the clinic group, and several accounts claiming the same clinic.
   SiteOrigin:
     Type: String
     Default: ""
@@ -250,7 +250,14 @@ Resources:
     Properties:
       GroupName: admin
       UserPoolId: !Ref UserPool
-      Description: May call POST /admin/reset (DemoMode only)
+      Description: May call GET /admin/alerts and POST /admin/reset (DemoMode only)
+
+  ClinicGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      GroupName: clinic
+      UserPoolId: !Ref UserPool
+      Description: May call /clinic/verify, /clinic/me and /clinic/payouts once linked to a clinic (not required when DemoMode=true)
 
   # ------------------------------------------------------------------------------------------------ API
   HttpApi:
@@ -335,6 +342,12 @@ Resources:
         Analyze: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: POST, Path: /photos/analyze, Auth: { Authorizer: CognitoJwt } } }
         CreateCampaign: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: POST, Path: /campaigns, Auth: { Authorizer: CognitoJwt } } }
         AdminReset: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: POST, Path: /admin/reset, Auth: { Authorizer: CognitoJwt } } }
+        AdminAlerts: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: GET, Path: /admin/alerts, Auth: { Authorizer: CognitoJwt } } }
+        ClinicClaim: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: POST, Path: /clinic/claim, Auth: { Authorizer: CognitoJwt } } }
+        ClinicVerify: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: POST, Path: /clinic/verify, Auth: { Authorizer: CognitoJwt } } }
+        ClinicMe: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: GET, Path: /clinic/me, Auth: { Authorizer: CognitoJwt } } }
+        ClinicPayouts: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: POST, Path: /clinic/payouts, Auth: { Authorizer: CognitoJwt } } }
+        Payout: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: GET, Path: "/payouts/{id}" } }
 
   ApiFunctionLogGroup:
     Type: AWS::Logs::LogGroup

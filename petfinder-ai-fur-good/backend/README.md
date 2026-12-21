@@ -1,6 +1,6 @@
-# PawTrust backend (S4)
+# PawTrust backend (S5)
 
-One Python 3.12 Lambda (arm64, 1024 MB, 30 s) behind an HTTP API, Cognito for rescuers, DynamoDB single table, a
+One Python 3.12 Lambda (arm64, 1024 MB, 30 s) behind an HTTP API, Cognito for rescuers, clinics and admins, DynamoDB single table, a
 private S3 bucket for uploads and the duplicate index, CloudFront for the static front (`/`) and the photos (`/media/*`),
 Stripe Checkout in test mode. The contract is [API.md](API.md) (shared with the front).
 
@@ -14,18 +14,19 @@ backend/
     app.py             router (API Gateway v2 events -> modules), error envelope
     auth.py            Cognito claims, USER# item, alias, account age
     photos.py          presigned upload, analyze, photo views
-    campaigns.py       clinics, sponsor, procedures, campaigns, /me, /admin/reset
+    campaigns.py       clinics (seed + live CLINIC# rows), sponsor (+ match totals), procedures, campaigns, /me, /admin/reset, /admin/alerts
+    clinics.py         S5 clinic panel: /clinic/claim, /clinic/verify (registry check, escrow release), /clinic/me, /clinic/payouts, /payouts/{id}
     donations.py       sponsor-match/tip maths (same as the mock), ledger, Stripe Checkout + webhook
     signals.py         ONNX embedding, heads, pHash, text/cost signals, trust evaluation
     dupindex.py        dataset index (npz + csv from S3 `index/`) + live index (published PHOTO# items)
     store.py           DynamoDB/S3 access + in-memory stubs (PAWTRUST_STORE=memory)
-    demo.py            seed of the 12 demo appeals (also behind POST /admin/reset)
+    demo.py            seed of the 12 clinics (CLINIC# rows) and the 12 demo appeals (also behind POST /admin/reset)
     trust_rules.py     GENERATED copy of ../artifacts/trust_rules.py
     artifacts/         GENERATED copies: coach_ridge, species_logreg, text_anomaly_compact, vet_price_reference,
-                       dup_thresholds_v4, demo_seed (= app/src/data/demoCampaigns.json)
+                       dup_thresholds_v4, clinic_registry (fictional veterinary registry), demo_seed (= app/src/data/demoCampaigns.json)
   scripts/
     upload_index.sh    copies the index bundle + ONNX model to s3://<UploadsBucket>/index/
-    seed_demo.py       writes the 12 demo campaigns, photos and ledger (DynamoDB + S3, or --memory)
+    seed_demo.py       writes the 12 clinics, the 12 demo campaigns, photos and ledger (DynamoDB + S3, or --memory)
   tests/               pytest, offline (in-memory store); pipeline parity against the real index files
 ```
 
@@ -61,7 +62,8 @@ them from `PAWTRUST_V4_DIR` (`index_vectors_multicrop_int8.npz`, `index_phash_mu
 and `backend/.index/v1-out` (gitignored; symlinks to the downloaded kernel outputs work), and skips with a message when
 they are missing or `onnxruntime` is not installed.
 
-Results on 2026-12-21 (Apple Silicon Mac, Python 3.12, onnxruntime 1.32 CPU, 23 tests, 2 s):
+Results on 2026-12-21 (Apple Silicon Mac, Python 3.12, onnxruntime 1.32 CPU, 29 tests, 2 s; `tests/test_clinic.py` covers the S5
+routes: claim, verify + escrow release, /clinic/me totals, payout maths and idempotency, public receipt, sponsor stats, admin alerts):
 
 | Check | cosine | Hamming | fused | Result |
 |---|---|---|---|---|
@@ -110,12 +112,16 @@ methods stay simulated.
    ```
    The Lambda downloads `index/*` to `/tmp` on its first invocation (cold start of a few seconds); until the files are
    there, `POST /photos/analyze` fails with 500 and every other route works.
-3. **Seed the demo** (12 campaigns, 28 photo items, 37 ledger entries, photo files to `uploads/demo/`):
+3. **Seed the demo** (12 clinics as `CLINIC#` rows with the fixture `verified` flags and `paid_out_myr` 0 everywhere, 12 campaigns,
+   28 photo items, 37 ledger entries, photo files to `uploads/demo/`):
    ```bash
    TABLE_NAME=<TableName> UPLOADS_BUCKET=<UploadsBucket> AWS_PROFILE=... python3 scripts/seed_demo.py --photos-dir ../app/public/demo
    ```
-   Later resets: `POST /admin/reset` with an `admin`-group user (table only; the photo files stay).
-4. **Create users**: Cognito console or `aws cognito-idp admin-create-user`; add the demo admin to the `admin` group.
+   Later resets: `POST /admin/reset` with an `admin`-group user (table only; the photo files stay). A reset rewrites the clinic
+   rows too (claims and payouts are gone), so clinic accounts claim again afterwards.
+4. **Create users**: Cognito console or `aws cognito-idp admin-create-user`; add the demo admin to the `admin` group
+   (`GET /admin/alerts`, `POST /admin/reset`). Clinic accounts: with `DemoMode=true` nothing to do in Cognito, see below;
+   with `DemoMode=false` add them to the `clinic` group as well.
 5. **Build the front** with the outputs and publish it:
    ```bash
    cd ../app
@@ -130,13 +136,33 @@ methods stay simulated.
    StripeWebhookParam=/pawtrust/stripe/webhook`, and register `<ApiUrl>/stripe/webhook` for `checkout.session.completed`
    and `checkout.session.expired` in the Stripe dashboard. Without this, every payment is simulated and flagged.
 
+## Clinic panel (S5)
+
+A clinic account is any Cognito user linked to a clinic. The link is made by `POST /clinic/claim {registration}` with the
+registration of a seed clinic (`GET /clinics` lists the 12 with their `VC/<n>/2026` numbers). `verified` comes from
+`src/artifacts/clinic_registry.json`: a fictional registry in the Malaysian Veterinary Council style that lists the 8 seed
+clinics marked verified (VC/100-107/2026) plus 5 extra numbers (VC/120-124/2026); the 4 unverified seed clinics
+(VC/108-111/2026) are absent on purpose.
+
+**How a judge becomes a clinic in DemoMode**: sign in with any account (self sign-up through the hosted UI works), open the
+clinic panel and claim e.g. `VC/109/2026` (Klinik Haiwan Subang Mewah, unverified; appeal pt-0010 is in `review` with its
+donations `held`). `POST /clinic/verify` with the clinic's own number answers 422 `registration_not_in_registry` and, in
+DemoMode, a `hint` with a number that works (`GET /clinic/me` also returns it as `registryHint`); verifying with that number
+flips the clinic to verified, releases the held entries (`held=false`, `releasedAt`) and re-evaluates pt-0010 to `verified`.
+`POST /clinic/payouts {campaignId}` then pays out `raised − paid_out` per item (tips never, held never), writes a public
+`payout` ledger entry and a receipt at `GET /payouts/{id}`. Several judges may claim the same clinic in DemoMode and the
+Cognito group `clinic` is not required. Outside DemoMode a clinic can be claimed by one account only, an account can be
+linked to one clinic, and `/clinic/verify`, `/clinic/me` and `/clinic/payouts` need the `clinic` group (template `ClinicGroup`).
+
+Payments stay simulated: a payout is a ledger movement plus a receipt hash (`sha256(payoutId + ':' + lines)`), no money moves.
+
 ## Environment variables (set by the template)
 
 | Variable | Meaning |
 |---|---|
 | `TABLE_NAME`, `UPLOADS_BUCKET` | DynamoDB table and private bucket |
 | `INDEX_PREFIX` | S3 prefix of the index bundle (`index/`) |
-| `DEMO_MODE` | `true`/`false` |
+| `DEMO_MODE` | `true`/`false` (also: clinic routes without the `clinic` group, several accounts per clinic, `registryHint`) |
 | `MEDIA_BASE` | `https://<CloudFront domain>/media`; every photo `url` is `MEDIA_BASE/<key>` |
 | `SITE_URL` | front origin used for the Stripe success/cancel URLs (`SiteOrigin` or the CloudFront domain) |
 | `STRIPE_SECRET_PARAM`, `STRIPE_WEBHOOK_PARAM` | SSM parameter names (empty = simulated) |

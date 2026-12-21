@@ -41,10 +41,10 @@ def _photo_item(p: dict, campaign_id: str, created_at: str) -> dict:
 
 
 def clear() -> dict:
-    """Removes every campaign, ledger entry, demo photo and demo user pointer (admin reset)."""
+    """Removes every campaign, ledger entry, clinic row (claims included), payout, demo photo and demo user pointer (admin reset)."""
     t = table()
     n = 0
-    for prefix in ("CAMPAIGN#", "LEDGER", "SESSION#", "USER#" + DEMO_OWNER_PREFIX):
+    for prefix in ("CAMPAIGN#", "LEDGER", "SESSION#", "CLINIC#", "PAYOUT#", "USER#" + DEMO_OWNER_PREFIX):
         for r in t.scan_prefix(prefix):
             t.delete(r["PK"], r["SK"])
             n += 1
@@ -58,6 +58,10 @@ def reseed(upload_photos: bool = False, photos_dir: Optional[str] = None, clear_
     stats = clear() if clear_first else {"deleted": 0}
     t, b = table(), bucket()
     n_photos = n_uploaded = 0
+    # clinics: one CLINIC# META per seed clinic, verified flag from the fixture, no claims, nothing paid out yet
+    seeded_at = now_iso()
+    for cl in SEED["clinics"]:
+        t.put(campaigns.clinic_meta_item(cl, verified_at=seeded_at if cl["verified"] else None))
     for c0 in SEED["campaigns"]:
         owner = DEMO_OWNER_PREFIX + c0["id"]
         photo_items = [_photo_item(p, c0["id"], c0["createdAt"]) for p in c0["photos"]]
@@ -78,14 +82,13 @@ def reseed(upload_photos: bool = False, photos_dir: Optional[str] = None, clear_
             "photos": [_campaign_photo(pi) for pi in photo_items],
             "items": [dict(it) for it in c0["items"]],
         }
-        c["trust"] = signals.evaluate(c, campaigns.CLINIC_BY_ID.get(c["clinicId"]))
+        c["trust"] = signals.evaluate(c, campaigns.clinic_record(c["clinicId"]))
         campaigns.write_campaign(c, owner, c["items"])
     for e in SEED["ledger"]:
-        clinic = campaigns.CLINIC_BY_ID.get(e.get("clinicId") or "")
-        row = dict(e, simulated=True, held=bool(e.get("clinicId")) and not bool(clinic and clinic.get("verified")))
+        row = dict(e, simulated=True, held=bool(e.get("clinicId")) and not campaigns.clinic_verified(e["clinicId"]))
         row["method"] = {"FPX": "fpx", "DuitNow": "duitnow", "e-wallet": "ewallet", "sponsor": "sponsor"}.get(row["method"], str(row["method"]).lower())
         t.put(dict(row, PK="LEDGER", SK="ENTRY#%s#%s" % (e["date"], e["id"]), entity="LEDGER"))
-    return {**stats, "campaigns": len(SEED["campaigns"]), "photos": n_photos, "uploaded": n_uploaded, "ledger": len(SEED["ledger"]), "seedVersion": SEED["generated"], "at": now_iso()}
+    return {**stats, "clinics": len(SEED["clinics"]), "campaigns": len(SEED["campaigns"]), "photos": n_photos, "uploaded": n_uploaded, "ledger": len(SEED["ledger"]), "seedVersion": SEED["generated"], "at": now_iso()}
 
 
 def _campaign_photo(item: dict) -> dict:

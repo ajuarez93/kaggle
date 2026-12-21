@@ -1,0 +1,85 @@
+{
+ "generated": "2026-12-21",
+ "fictional": true,
+ "note": "Fictional demo registry. Numbers follow the Malaysian Veterinary Council style VC/<serial>/<year>; no real clinic, number or person is listed. The seed clinics marked verified in app/src/data/demoCampaigns.json appear here with their exact registration; the unverified seed clinics (VC/108-111/2026) are absent on purpose so the verify flow can fail, then succeed with one of the extra numbers (VC/120-124/2026).",
+ "entries": [
+  {
+   "registration": "VC/100/2026",
+   "name": "Klinik Veterinar Taman Desa",
+   "city": "Kuala Lumpur",
+   "state": "W.P. Kuala Lumpur"
+  },
+  {
+   "registration": "VC/101/2026",
+   "name": "Puchong Companion Animal Clinic",
+   "city": "Puchong",
+   "state": "Selangor"
+  },
+  {
+   "registration": "VC/102/2026",
+   "name": "Bangsar South Vet Centre",
+   "city": "Kuala Lumpur",
+   "state": "W.P. Kuala Lumpur"
+  },
+  {
+   "registration": "VC/103/2026",
+   "name": "Klinik Haiwan Seri Kembangan",
+   "city": "Seri Kembangan",
+   "state": "Selangor"
+  },
+  {
+   "registration": "VC/104/2026",
+   "name": "Georgetown Animal Hospital",
+   "city": "George Town",
+   "state": "Pulau Pinang"
+  },
+  {
+   "registration": "VC/105/2026",
+   "name": "Johor Bahru Pet Clinic",
+   "city": "Johor Bahru",
+   "state": "Johor"
+  },
+  {
+   "registration": "VC/106/2026",
+   "name": "Klinik Veterinar Shah Alam Seksyen 7",
+   "city": "Shah Alam",
+   "state": "Selangor"
+  },
+  {
+   "registration": "VC/107/2026",
+   "name": "Ipoh Garden Vet Clinic",
+   "city": "Ipoh",
+   "state": "Perak"
+  },
+  {
+   "registration": "VC/120/2026",
+   "name": "Klinik Haiwan Damansara Perdana",
+   "city": "Petaling Jaya",
+   "state": "Selangor"
+  },
+  {
+   "registration": "VC/121/2026",
+   "name": "Melaka Raya Veterinary Clinic",
+   "city": "Melaka",
+   "state": "Melaka"
+  },
+  {
+   "registration": "VC/122/2026",
+   "name": "Klinik Veterinar Kuantan Bandar",
+   "city": "Kuantan",
+   "state": "Pahang"
+  },
+  {
+   "registration": "VC/123/2026",
+   "name": "Kota Kinabalu Animal Care Centre",
+   "city": "Kota Kinabalu",
+   "state": "Sabah"
+  },
+  {
+   "registration": "VC/124/2026",
+   "name": "Seremban 2 Pet Hospital",
+   "city": "Seremban",
+   "state": "Negeri Sembilan"
+  }
+ ]
+}

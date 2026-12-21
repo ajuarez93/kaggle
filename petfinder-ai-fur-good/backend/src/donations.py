@@ -102,8 +102,11 @@ def ledger() -> List[dict]:
     return [entry_view(r) for r in rows]
 
 
+LEDGER_VIEW_KEYS = ("id", "campaignId", "itemId", "kind", "amount_myr", "date", "clinicId", "receiptHash", "method", "simulated", "held", "releasedAt")
+
+
 def entry_view(r: dict) -> dict:
-    return {k: r.get(k) for k in ("id", "campaignId", "itemId", "kind", "amount_myr", "date", "clinicId", "receiptHash", "method", "simulated", "held")}
+    return {k: r.get(k) for k in LEDGER_VIEW_KEYS}
 
 
 # ----------------------------------------------------------------------------------------------- POST /donations
@@ -139,8 +142,8 @@ def donate(body: dict) -> dict:
 
 def _simulated(campaign: dict, allocations: List[dict], tip: int, method: str, sponsor_match: bool) -> dict:
     receipt = sha256("simulated:" + uuid.uuid4().hex)
-    held = not bool(campaigns.CLINIC_BY_ID.get(campaign["clinicId"], {}).get("verified"))
-    entries, inc = build_entries(campaign, allocations, tip, method, sponsor_match, campaigns.sponsor(), matched_so_far(campaign["id"]),
+    held = not campaigns.clinic_verified(campaign["clinicId"])
+    entries, inc = build_entries(campaign, allocations, tip, method, sponsor_match, campaigns.SPONSOR, matched_so_far(campaign["id"]),
                                  receipt, simulated=True, held=held, date=now_iso())
     commit(campaign, entries, inc)
     return {"receiptHash": receipt, "entries": entries, "simulated": True}
@@ -177,8 +180,8 @@ def finalize(session_id: str, payment_intent: str) -> dict:
         return s
     campaign = campaigns.get_campaign(s["campaignId"], include_hidden=True)
     receipt = sha256(payment_intent)
-    held = not bool(campaigns.CLINIC_BY_ID.get(campaign["clinicId"], {}).get("verified"))
-    entries, inc = build_entries(campaign, s["allocations"], int(s.get("tipMyr") or 0), "card", bool(s.get("sponsorMatch")), campaigns.sponsor(),
+    held = not campaigns.clinic_verified(campaign["clinicId"])
+    entries, inc = build_entries(campaign, s["allocations"], int(s.get("tipMyr") or 0), "card", bool(s.get("sponsorMatch")), campaigns.SPONSOR,
                                  matched_so_far(campaign["id"]), receipt, simulated=False, held=held, date=now_iso())
     commit(campaign, entries, inc)
     return t.update(s["PK"], s["SK"], {"status": "paid", "receiptHash": receipt, "entries": entries, "paidAt": now_iso(), "paymentIntent": payment_intent})
