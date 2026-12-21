@@ -56,7 +56,8 @@ Campaign = { id, name, species, location, rescuerAlias, accountAgeDays, createdA
   // photos[].matched = ref of the matched photo (dataset file name or photoId) when the v4 rule fired, else null;
   // photos[].hamming = raw min Hamming to the nearest indexed hash (shown as-is; the rule is the fused score).
 
-Donation = { campaignId, allocations: [{ itemId, amount_myr }], tipMyr, method: 'card'|'fpx'|'duitnow'|'ewallet', sponsorMatch }
+Donation = { campaignId, allocations: [{ itemId, amount_myr }], tipMyr, method: 'card'|'fpx'|'duitnow'|'ewallet', sponsorMatch,
+  returnOrigin? }   // optional string, the browser's window.location.origin; see Payments (ignored unless on the allowed list)
 LedgerEntry = { id, campaignId, itemId|null, kind: 'donation'|'sponsor_match'|'tip'|'payout', amount_myr, date, clinicId|null,
   receiptHash, method, simulated, held, releasedAt|null }   // held = clinic unverified at payment time (escrow); no donor or rescuer identity
   // releasedAt (S5) = when /clinic/verify flipped held to false; null for every entry that was never held
@@ -103,8 +104,12 @@ distribution at `/media/<key>` (origin access control; a CloudFront Function str
 
 ## Payments
 Stripe Checkout, test mode, currency `myr`, one line item per allocation plus the tip; `metadata` carries
-`campaignId`, `allocations` (JSON), `sponsorMatch`, `tipMyr`. Success URL `${SiteOrigin}/appeal/{campaignId}?session={CHECKOUT_SESSION_ID}`,
-cancel URL `${SiteOrigin}/appeal/{campaignId}` (`SiteOrigin` = the parameter when set, else the CloudFront domain).
+`campaignId`, `allocations` (JSON), `sponsorMatch`, `tipMyr`; the tip line item is named "Tip to PetFinder.my". The Checkout
+session is created with `currency: 'myr'` (Adaptive Pricing must be off in the sandbox Dashboard for MYR to show first, see
+README). Success URL `${origin}/appeal/{campaignId}?session={CHECKOUT_SESSION_ID}`, cancel URL `${origin}/appeal/{campaignId}`,
+where `origin` is the request's `returnOrigin` **only if** it is one of: `SITE_URL` (the `SiteOrigin` parameter when set, else
+the CloudFront domain), `http://localhost:5178`, `http://localhost:5179`; any other value, or no `returnOrigin`, falls back to
+`SITE_URL`. The remote client sends `window.location.origin`.
 `receiptHash = sha256(payment_intent id)`; simulated payments use `sha256('simulated:' + random)`; sponsor-match entries get
 `sha256(receiptHash + ':match:' + itemId)`. Keys in SSM Parameter Store (`/pawtrust/stripe/secret`, `/pawtrust/stripe/webhook`);
 when absent the server answers every method as simulated, flagged `simulated: true`, so the demo never breaks. Only

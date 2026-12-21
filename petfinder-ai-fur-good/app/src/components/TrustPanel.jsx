@@ -1,10 +1,22 @@
-import { Check, AlertTriangle, Ban, Scale, ChevronDown } from 'lucide-react'
-import { RULES, RULE_META, PHASH_MAX_HAMMING } from '../lib/trustRules.js'
+import { Check, AlertTriangle, Ban, Scale, ChevronDown, CircleDashed } from 'lucide-react'
+import { RULES, RULE_META, PHASH_MAX_HAMMING, TEXT_THRESHOLD } from '../lib/trustRules.js'
 import { TrustChip } from './ui/Badge.jsx'
 import Notice from './Notice.jsx'
 
 const EFFECT_ICON = { blocked: Ban, review: AlertTriangle, limits: Scale }
 const INDEX_SIZE = '68,223'
+const pct = (x) => Math.round(100 * x)
+
+/** A rule with nothing to judge yet: no species chosen (the form blocks publishing; the rule stays neutral, not blocked). */
+const isNeutral = (rule, evaluation) => rule === 'species_mismatch' && !evaluation.scenario?.species_declared
+
+/** Row presentation shared by the detailed panel and the compact summary. */
+function rowState(rule, evaluation) {
+  const meta = RULE_META[rule]
+  const hit = Boolean(evaluation.result.rules[rule])
+  if (isNeutral(rule, evaluation)) return { meta, hit: false, cls: 'neutral', Icon: CircleDashed, effect: 'choose' }
+  return { meta, hit, cls: hit ? `hit ${meta.effect}` : 'pass', Icon: hit ? EFFECT_ICON[meta.effect] : Check, effect: hit ? meta.effect : 'pass' }
+}
 
 /** One-line reason per rule; the reused-photo copy follows DESIGN.md (never "could not be checked yet"). */
 function reason(rule, hit, evaluation) {
@@ -19,6 +31,73 @@ function reason(rule, hit, evaluation) {
     return `Checked against ${INDEX_SIZE} indexed photos and every published appeal: no match.`
   }
   return details?.[rule] ?? RULE_META[rule].explain(signals, scenario)
+}
+
+/** A few words per rule for the compact summary; the long explanation stays in the detailed panel only. */
+function shortReason(rule, hit, evaluation) {
+  const { signals, scenario } = evaluation
+  const photos = signals.photos || []
+  switch (rule) {
+    case 'reused_photo': {
+      if (hit) return 'Matches a published photo'
+      return photos.length ? `No match in ${INDEX_SIZE} photos` : 'No photos yet'
+    }
+    case 'species_mismatch': {
+      if (isNeutral(rule, evaluation)) return 'Choose the species'
+      const p = signals.species?.p_cat
+      if (p === null || p === undefined) return photos.length ? 'Not read from the photos' : 'No photos yet'
+      const pred = p >= 0.5 ? 'cat' : 'dog'
+      const conf = pct(Math.max(p, 1 - p))
+      return hit ? `Photos look like a ${pred} (${conf}%)` : `Photos agree: ${pred} (${conf}%)`
+    }
+    case 'text_anomalous':
+      return `Score ${Number(signals.text_score || 0).toFixed(3)}, ${hit ? 'above' : 'under'} ${TEXT_THRESHOLD.toFixed(3)}`
+    case 'cost_out_of_range': {
+      const cost = signals.cost || []
+      if (!cost.length) return 'No items yet'
+      const high = cost.filter((c) => c.status === 'above_range').length
+      return hit ? `${high} item${high > 1 ? 's' : ''} above range` : 'Within published ranges'
+    }
+    case 'clinic_unverified':
+      return hit ? 'Not verified: funds held' : 'Verified clinic'
+    case 'new_account': {
+      const d = Number(scenario.account_age_days || 0)
+      return hit ? `${d} days old: limits apply` : `${d} days old`
+    }
+    default:
+      return ''
+  }
+}
+
+/**
+ * Compact summary for the appeal page: status chip, headline, six one-line rows (icon, rule, short reason) and a link to
+ * the detailed panel. Full width above the two-column grid so it is visible without scrolling at 1080p.
+ */
+export function TrustSummary({ evaluation }) {
+  const { result } = evaluation
+  const hits = RULES.filter((r) => result.rules[r]).length
+  const headline = hits === 0 ? 'All six checks passed' : `${hits} of six checks flagged`
+  return (
+    <section className="card trust-summary" aria-labelledby="trust-sum-h">
+      <div className="head">
+        <TrustChip status={result.status} size="lg" />
+        <h2 id="trust-sum-h">{headline}</h2>
+        <a href="#trust-h">How this appeal was checked</a>
+      </div>
+      <ul className="rows">
+        {RULES.map((rule) => {
+          const st = rowState(rule, evaluation)
+          return (
+            <li key={rule} className={st.cls}>
+              <span className="icon" aria-hidden="true"><st.Icon size={16} /></span>
+              <b>{st.meta.label}</b>
+              <span title={reason(rule, st.hit, evaluation)}>{shortReason(rule, st.hit, evaluation)}</span>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
 }
 
 /** Explicit, hand-weighted rules; each row: status icon, title, one-line reason, effect. */
@@ -39,17 +118,15 @@ export default function TrustPanel({ evaluation, compact = false, modelNotice = 
       {modelNotice}
       <div>
         {RULES.map((rule) => {
-          const meta = RULE_META[rule]
-          const hit = result.rules[rule]
-          const Icon = hit ? EFFECT_ICON[meta.effect] : Check
+          const st = rowState(rule, evaluation)
           return (
-            <div key={rule} className={`trust-rule ${hit ? `hit ${meta.effect}` : 'pass'}`}>
-              <span className="icon" aria-hidden="true"><Icon size={18} /></span>
+            <div key={rule} className={`trust-rule ${st.cls}`}>
+              <span className="icon" aria-hidden="true"><st.Icon size={18} /></span>
               <div>
-                <div className="t">{meta.label}</div>
-                <div className="d">{reason(rule, hit, evaluation)}</div>
+                <div className="t">{st.meta.label}</div>
+                <div className="d">{reason(rule, st.hit, evaluation)}</div>
               </div>
-              <span className="effect">{hit ? (meta.effect === 'limits' ? 'limits' : meta.effect) : 'pass'}</span>
+              <span className="effect">{st.effect}</span>
             </div>
           )
         })}

@@ -118,6 +118,7 @@ def test_stripe_checkout_path_and_webhook(api, seeded, monkeypatch):
     assert created["success_url"] == "https://d123.cloudfront.net/appeal/%s?session={CHECKOUT_SESSION_ID}" % c["id"]
     assert created["cancel_url"] == "https://d123.cloudfront.net/appeal/%s" % c["id"]
     assert [li["price_data"]["unit_amount"] for li in created["line_items"]] == [4000, 300] and created["line_items"][0]["price_data"]["currency"] == "myr"
+    assert created["currency"] == "myr" and created["line_items"][1]["price_data"]["product_data"]["name"] == "Tip to PetFinder.my"
     assert json.loads(created["metadata"]["allocations"]) == alloc and created["metadata"]["sponsorMatch"] == "true"
     s, st = api("GET", "/donations/cs_test_1", route="GET /donations/{sessionId}", params={"sessionId": "cs_test_1"})
     assert s == 200 and st == {"status": "pending", "receiptHash": None, "entries": []}
@@ -148,3 +149,41 @@ def test_build_entries_is_pure_and_rounds_like_js(fresh):
     entries, inc = donations.build_entries(campaign, [{"itemId": "it-1", "amount_myr": 5}], 2.5, "fpx", True, sponsor, 0, "h", True, False, "2026-01-01T00:00:00.000Z")
     assert [(e["kind"], e["amount_myr"]) for e in entries] == [("donation", 5), ("sponsor_match", 3), ("tip", 3)]  # JS Math.round(2.5)=3, match limited to the RM 5 left
     assert inc == {"it-1": 8}
+
+
+def test_stripe_return_origin_allowlist(api, seeded, monkeypatch):
+    """`returnOrigin` drives the Stripe return URLs only when it is the site origin or a local dev origin; anything else falls back to SITE_URL."""
+    import donations
+
+    monkeypatch.setattr(donations, "stripe_keys", lambda force=False: ("sk_test_x", "whsec_x"))
+    created = {}
+
+    class FakeSession:
+        id, url = "cs_test_2", "https://checkout.stripe.com/c/pay/cs_test_2"
+
+        @classmethod
+        def create(cls, **kw):
+            created.clear()
+            created.update(kw)
+            return cls()
+
+    import stripe
+
+    monkeypatch.setattr(stripe.checkout, "Session", FakeSession)
+    c = _campaign(api, "pt-0002")
+    base = {"campaignId": c["id"], "allocations": [{"itemId": c["items"][0]["id"], "amount_myr": 10}], "tipMyr": 0, "method": "card", "sponsorMatch": False}
+    # allowed local origin (trailing slash tolerated) -> used as-is
+    assert api("POST", "/donations", body=dict(base, returnOrigin="http://localhost:5179/"))[0] == 200
+    assert created["success_url"] == "http://localhost:5179/appeal/%s?session={CHECKOUT_SESSION_ID}" % c["id"]
+    assert created["cancel_url"] == "http://localhost:5179/appeal/%s" % c["id"]
+    # the site origin itself is allowed too
+    api("POST", "/donations", body=dict(base, returnOrigin="https://d123.cloudfront.net"))
+    assert created["cancel_url"] == "https://d123.cloudfront.net/appeal/%s" % c["id"]
+    # unknown origin (or a non-string) -> ignored, SITE_URL wins
+    for bad in ("https://evil.example", "http://localhost:5180", 42, ""):
+        api("POST", "/donations", body=dict(base, returnOrigin=bad))
+        assert created["success_url"] == "https://d123.cloudfront.net/appeal/%s?session={CHECKOUT_SESSION_ID}" % c["id"], bad
+        assert created["cancel_url"] == "https://d123.cloudfront.net/appeal/%s" % c["id"], bad
+    # absent -> SITE_URL
+    api("POST", "/donations", body=base)
+    assert created["cancel_url"] == "https://d123.cloudfront.net/appeal/%s" % c["id"]

@@ -4,11 +4,11 @@ import { MapPin, Stethoscope, HandCoins, Check, Sparkles, ChevronDown, Loader2 }
 import api, { isRemote } from '../api/index.js'
 import { trustFor } from '../lib/trustEval.js'
 import { dateShort, photoKey, photoSrc, photoSrcIn } from '../lib/format.js'
-import TrustPanel from '../components/TrustPanel.jsx'
+import TrustPanel, { TrustSummary } from '../components/TrustPanel.jsx'
 import Notice from '../components/Notice.jsx'
 import NotFound from './NotFound.jsx'
 import Button from '../components/ui/Button.jsx'
-import Badge, { TrustChip, SimulatedChip, HeldChip, ClinicChip } from '../components/ui/Badge.jsx'
+import Badge, { SimulatedChip, HeldChip, ClinicChip } from '../components/ui/Badge.jsx'
 import Progress from '../components/ui/Progress.jsx'
 import Money from '../components/ui/Money.jsx'
 import { money } from '../components/ui/formatMoney.js'
@@ -202,8 +202,9 @@ export default function CampaignPage() {
             <span>by {c.rescuerAlias}</span>
           </div>
         </div>
-        <TrustChip status={status} size="lg" />
       </div>
+
+      <TrustSummary evaluation={ev} />
 
       <div className="appeal-grid">
         <div className="grid" style={{ gap: 24 }}>
@@ -318,7 +319,7 @@ export default function CampaignPage() {
 
                     <div style={{ marginTop: 4 }}>
                       <div className="summary-line"><span>Items</span><Money value={subtotal} /></div>
-                      {tip && <div className="summary-line"><span>Tip (5%)</span><Money value={tipMyr} /></div>}
+                      {tip && <div className="summary-line"><span>Tip to PetFinder.my (5%)</span><Money value={tipMyr} /></div>}
                       <div className="summary-line total"><span>Total</span><Money value={total} /></div>
                     </div>
                     <Button type="submit" block loading={paying} disabled={total <= 0} style={{ marginTop: 12 }}>

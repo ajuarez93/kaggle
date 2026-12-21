@@ -53,7 +53,7 @@ export default function Ledger() {
         const c = byC[r.campaignId]
         const item = c?.items.find((i) => i.id === r.itemId)
         const clinic = r.clinicId ? byK[r.clinicId]?.name || r.clinicId : 'PetFinder.my'
-        return { r, c, item: item ? item.name : r.kind === 'tip' ? 'Platform tip' : r.kind === 'payout' ? 'All funded items' : '—', clinic }
+        return { r, c, item: item ? item.name : r.kind === 'tip' ? 'Tip to PetFinder.my' : r.kind === 'payout' ? 'All funded items' : '—', clinic }
       })
       .filter(({ r, c, item, clinic }) => {
         if (type === 'held' && !r.held) return false

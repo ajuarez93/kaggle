@@ -28,7 +28,9 @@ function Banner() {
   }
   return (
     <div className="demo-banner" role="note">
-      <p><strong>Demo build.</strong> Payments simulated, no real money moves; clinics, sponsor and rescuers are fictional.</p>
+      <p><strong>Demo build.</strong> {isRemote
+        ? 'Card payments use Stripe test mode; other methods are simulated; clinics, sponsor and rescuers are fictional. No real money moves.'
+        : 'Payments simulated, no real money moves; clinics, sponsor and rescuers are fictional.'}</p>
       <button type="button" onClick={dismiss} aria-label="Dismiss this notice for the session"><X size={16} aria-hidden="true" /></button>
     </div>
   )

@@ -49,8 +49,8 @@ export function trustStatus(scenario, signals) {
   if (rules.reused_photo) reasons.push(`Photo already published elsewhere (pHash distance ${Math.min(...ham)}).`)
 
   const pCat = signals.species?.p_cat
-  if (pCat === null || pCat === undefined) {
-    rules.species_mismatch = false
+  if (pCat === null || pCat === undefined || !scenario.species_declared) {
+    rules.species_mismatch = false // no reading, or no species chosen yet (the form blocks publishing without one)
   } else {
     const pred = pCat >= 0.5 ? 'cat' : 'dog'
     const conf = Math.max(pCat, 1 - pCat)
@@ -109,6 +109,7 @@ export const RULE_META = {
     effect: 'blocked',
     explain: (s, sc) => {
       const p = s.species?.p_cat
+      if (!sc.species_declared) return 'Choose the species.'
       if (!(s.photos || []).length) return 'No photos yet.'
       if (p === null || p === undefined) return 'Species could not be read from the photos (model unavailable).'
       const pred = p >= 0.5 ? 'cat' : 'dog'

@@ -4,7 +4,7 @@ import { ImagePlus, X, Star, Loader2, Trash2, Plus, ArrowRight, ArrowLeft, Cpu, 
 import api, { isRemote } from '../api/index.js'
 import { isAuthError } from '../api/remote.js'
 import { isSignedIn, signIn, signOut } from '../lib/auth.js'
-import { evaluateCampaign, reference } from '../lib/trustEval.js'
+import { evaluateCampaign, meanPCat, reference } from '../lib/trustEval.js'
 import { analysePhoto, modelState } from '../lib/photoAnalysis.js'
 import { costCheck, COST_TOLERANCE, NEW_ACCOUNT_LIMITS, NEW_ACCOUNT_DAYS, PHASH_MAX_HAMMING } from '../lib/trustRules.js'
 import TrustPanel from '../components/TrustPanel.jsx'
@@ -53,7 +53,8 @@ export default function CreateCampaign() {
   const [pending, setPending] = useState(0)
   const [cover, setCover] = useState(null)
   const [coverManual, setCoverManual] = useState(false)
-  const [form, setForm] = useState({ name: '', species: 'cat', location: '', description: '' })
+  const [form, setForm] = useState({ name: '', species: '', location: '', description: '' }) // species starts empty: the photos pre-select it
+  const [speciesManual, setSpeciesManual] = useState(false)
   const [items, setItems] = useState([newItem()])
   const [clinicId, setClinicId] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -82,6 +83,15 @@ export default function CreateCampaign() {
     if (!coverManual && ranked.length) setCover(ranked[0].file)
     if (!ranked.length) setCover(null)
   }, [ranked, coverManual])
+
+  // Species the model reads from the photos (mean p_cat over photos; server values win in remote mode). Pre-selects the radio
+  // until the rescuer picks one by hand; publishing with no species is blocked by validation, not by the trust rule.
+  const detected = useMemo(() => { const p = meanPCat(photos); return p === null ? '' : p >= 0.5 ? 'cat' : 'dog' }, [photos])
+  useEffect(() => {
+    if (speciesManual) return
+    setForm((f) => (f.species === detected ? f : { ...f, species: detected }))
+  }, [detected, speciesManual])
+  const speciesAuto = Boolean(form.species) && !speciesManual
 
   const procFor = (it) => procedures.find((p) => p.key === it.procedure)
   const draft = useMemo(() => ({
@@ -139,7 +149,7 @@ export default function CreateCampaign() {
 
   const descLen = form.description.trim().length
   const valid = [
-    photos.length > 0 && pending === 0 && (!isRemote || (!uploadsPending && !uploadsFailed && photos.every((p) => p.photoId))) && form.name.trim() && form.location.trim() && descLen >= 40,
+    photos.length > 0 && pending === 0 && (!isRemote || (!uploadsPending && !uploadsFailed && photos.every((p) => p.photoId))) && form.name.trim() && form.species && form.location.trim() && descLen >= 40,
     draft.items.length > 0 && draft.items.every((i) => i.amount_myr > 0 && i.name) && !overCap && Boolean(clinicId),
     true,
   ].map(Boolean)
@@ -258,10 +268,11 @@ export default function CreateCampaign() {
                   <span className="label-text" id="f-species-l">Species</span>
                   <div className="row" role="radiogroup" aria-labelledby="f-species-l">
                     {['cat', 'dog'].map((s) => (
-                      <label key={s} className="check" htmlFor={`sp-${s}`}><input id={`sp-${s}`} type="radio" name="species" value={s} checked={form.species === s} onChange={() => setForm({ ...form, species: s })} /> {s[0].toUpperCase() + s.slice(1)}</label>
+                      <label key={s} className="check" htmlFor={`sp-${s}`}><input id={`sp-${s}`} type="radio" name="species" value={s} checked={form.species === s} onChange={() => { setSpeciesManual(true); setForm({ ...form, species: s }) }} onBlur={() => setTouched({ ...touched, species: true })} aria-describedby="f-species-h" /> {s[0].toUpperCase() + s.slice(1)}</label>
                     ))}
                   </div>
-                  <span className="help">The photos are checked against this. Declaring the wrong species blocks the appeal.</span>
+                  <span className="help" id="f-species-h">{speciesAuto ? 'Detected from the photos, change if wrong.' : 'The photos are checked against this. Declaring the wrong species blocks the appeal.'}</span>
+                  {fieldError('species', !form.species, 'Choose the species.') && <span className="error" role="alert">Choose the species.</span>}
                 </div>
                 <Field id="f-loc" label="Location" error={fieldError('location', !form.location.trim(), 'Town and state help donors nearby.')}>
                   {(p) => <input {...p} type="text" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} onBlur={() => setTouched({ ...touched, location: true })} placeholder="Town, State" />}
@@ -368,7 +379,7 @@ export default function CreateCampaign() {
           <div className="row between">
             <Button variant="secondary" icon={<ArrowLeft size={16} aria-hidden="true" />} onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>Back</Button>
             {step < STEPS.length - 1 ? (
-              <Button onClick={() => { setTouched({ name: true, location: true, description: true }); if (valid[step]) setStep((s) => s + 1) }} disabled={!valid[step] && step !== 0}>Next <ArrowRight size={16} aria-hidden="true" /></Button>
+              <Button onClick={() => { setTouched({ name: true, species: true, location: true, description: true }); if (valid[step]) setStep((s) => s + 1) }} disabled={!valid[step] && step !== 0}>Next <ArrowRight size={16} aria-hidden="true" /></Button>
             ) : (
               <Button onClick={submit} disabled={!allValid} loading={submitting}>{ev.result.status === 'blocked' ? 'Publish (will be blocked)' : ev.result.status === 'review' ? 'Publish for review' : 'Publish appeal'}</Button>
             )}

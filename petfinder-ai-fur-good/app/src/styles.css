@@ -311,6 +311,21 @@ details.disclosure .body { color: var(--ink-2); font-size: 0.875rem; padding-bot
 .trust-rule .t { font-weight: 500; font-size: 0.9375rem; }
 .trust-rule .d { color: var(--ink-2); font-size: 0.8125rem; }
 .trust-rule .effect { font-size: 0.6875rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; padding-top: 4px; font-weight: 500; }
+.trust-rule.neutral .icon { color: var(--ink-3); }
+/* Compact trust summary: chip + six one-line rows, full width above the appeal grid (visible without scrolling at 1080p). */
+.trust-summary { padding: 14px 20px 6px; margin-bottom: 24px; }
+.trust-summary .head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.trust-summary .head h2 { font-size: 1.125rem; margin: 0; flex: 1; }
+.trust-summary .head a { font-size: 0.8125rem; color: var(--ink-2); white-space: nowrap; }
+.trust-summary .rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 24px; }
+.trust-summary .rows li { display: grid; grid-template-columns: 18px auto minmax(0, 1fr); gap: 8px; align-items: center; font-size: 0.875rem; padding: 7px 0; border-top: 1px solid var(--line); white-space: nowrap; }
+.trust-summary .rows li b { font-weight: 500; }
+.trust-summary .rows li span { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; }
+.trust-summary .rows li .icon { display: grid; color: var(--ink-3); }
+.trust-summary .rows li.pass .icon { color: var(--green); }
+.trust-summary .rows li.hit.blocked .icon { color: var(--red); }
+.trust-summary .rows li.hit.review .icon { color: var(--amber); }
+.trust-summary .rows li.hit.limits .icon { color: var(--ink-2); }
 .pay-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; padding: 12px 0; border-top: 1px solid var(--line); align-items: center; }
 .pay-item:first-of-type { border-top: 0; }
 .pay-item .pi-main { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }

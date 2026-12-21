@@ -17,6 +17,9 @@ from store import table
 STRIPE_SECRET_PARAM = os.environ.get("STRIPE_SECRET_PARAM", "")
 STRIPE_WEBHOOK_PARAM = os.environ.get("STRIPE_WEBHOOK_PARAM", "")
 LEDGER_LIMIT = 500
+TIP_LABEL = "Tip to PetFinder.my"
+# Origins the browser may ask Stripe to return to (`returnOrigin`); anything else falls back to SITE_URL.
+RETURN_ORIGINS = {SITE_URL, "http://localhost:5178", "http://localhost:5179"}
 
 _keys: Optional[Tuple[Optional[str], Optional[str]]] = None
 _keys_lock = threading.Lock()
@@ -110,6 +113,12 @@ def entry_view(r: dict) -> dict:
 
 
 # ----------------------------------------------------------------------------------------------- POST /donations
+def return_base(origin) -> str:
+    """The front origin for the Stripe success/cancel URLs: `returnOrigin` when it is on the allowed list, else SITE_URL."""
+    o = str(origin or "").strip().rstrip("/")
+    return o if o in RETURN_ORIGINS else SITE_URL
+
+
 def _validate(body: dict) -> Tuple[dict, List[dict], int, str, bool]:
     body = body or {}
     campaign = campaigns.get_campaign(str(body.get("campaignId") or ""))
@@ -136,7 +145,7 @@ def _validate(body: dict) -> Tuple[dict, List[dict], int, str, bool]:
 def donate(body: dict) -> dict:
     campaign, allocations, tip, method, sponsor_match = _validate(body)
     if method == "card" and stripe_enabled():
-        return _checkout(campaign, allocations, tip, sponsor_match)
+        return _checkout(campaign, allocations, tip, sponsor_match, return_base((body or {}).get("returnOrigin")))
     return _simulated(campaign, allocations, tip, method, sponsor_match)
 
 
@@ -149,7 +158,7 @@ def _simulated(campaign: dict, allocations: List[dict], tip: int, method: str, s
     return {"receiptHash": receipt, "entries": entries, "simulated": True}
 
 
-def _checkout(campaign: dict, allocations: List[dict], tip: int, sponsor_match: bool) -> dict:
+def _checkout(campaign: dict, allocations: List[dict], tip: int, sponsor_match: bool, site_url: str = SITE_URL) -> dict:
     import stripe
 
     stripe.api_key = stripe_keys()[0]
@@ -157,11 +166,11 @@ def _checkout(campaign: dict, allocations: List[dict], tip: int, sponsor_match: 
     line_items = [{"quantity": 1, "price_data": {"currency": "myr", "unit_amount": a["amount_myr"] * 100,
                    "product_data": {"name": "%s - %s" % (campaign["name"], names[a["itemId"]])}}} for a in allocations if a["amount_myr"] > 0]
     if tip > 0:
-        line_items.append({"quantity": 1, "price_data": {"currency": "myr", "unit_amount": tip * 100, "product_data": {"name": "PawTrust tip"}}})
+        line_items.append({"quantity": 1, "price_data": {"currency": "myr", "unit_amount": tip * 100, "product_data": {"name": TIP_LABEL}}})
     session = stripe.checkout.Session.create(
-        mode="payment", line_items=line_items,  # payment methods come from the Dashboard defaults (API 2026-09-30+)
-        success_url="%s/appeal/%s?session={CHECKOUT_SESSION_ID}" % (SITE_URL, campaign["id"]),
-        cancel_url="%s/appeal/%s" % (SITE_URL, campaign["id"]),
+        mode="payment", currency="myr", line_items=line_items,  # payment methods come from the Dashboard defaults (API 2026-09-30+)
+        success_url="%s/appeal/%s?session={CHECKOUT_SESSION_ID}" % (site_url, campaign["id"]),
+        cancel_url="%s/appeal/%s" % (site_url, campaign["id"]),
         metadata={"campaignId": campaign["id"], "allocations": json.dumps(allocations), "sponsorMatch": "true" if sponsor_match else "false", "tipMyr": str(tip)},
     )
     table().put({"PK": "SESSION#" + session.id, "SK": "META", "entity": "SESSION", "sessionId": session.id, "status": "pending", "campaignId": campaign["id"],

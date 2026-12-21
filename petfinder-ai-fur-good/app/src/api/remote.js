@@ -80,7 +80,8 @@ export function createRemoteApi(baseUrl) {
     createCampaign: (payload) => call('POST', '/campaigns', { auth: true, body: payload }),
     /** POST /donations -> {checkoutUrl, sessionId} (card + Stripe) or {receiptHash, entries} (simulated) */
     donate: ({ campaignId, allocations, tipMyr = 0, method, sponsorMatch = false }) =>
-      call('POST', '/donations', { body: { campaignId, allocations, tipMyr, method, sponsorMatch } }),
+      // returnOrigin: where Stripe sends the donor back; the server uses it only when it is on its allowed list (API.md).
+      call('POST', '/donations', { body: { campaignId, allocations, tipMyr, method, sponsorMatch, returnOrigin: window.location.origin } }),
     /** GET /donations/{sessionId} -> {status, receiptHash, entries} */
     getDonation: (sessionId) => call('GET', `/donations/${encodeURIComponent(sessionId)}`),
     /** GET /ledger (redacted) */

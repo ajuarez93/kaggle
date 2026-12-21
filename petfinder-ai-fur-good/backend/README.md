@@ -135,6 +135,10 @@ methods stay simulated.
    same for `/pawtrust/stripe/webhook`), redeploy with `StripeSecretParam=/pawtrust/stripe/secret
    StripeWebhookParam=/pawtrust/stripe/webhook`, and register `<ApiUrl>/stripe/webhook` for `checkout.session.completed`
    and `checkout.session.expired` in the Stripe dashboard. Without this, every payment is simulated and flagged.
+   Checkout sessions are created in `myr` (session `currency` and every line item). For MYR to be shown first on the Checkout
+   page, turn **Adaptive Pricing off** in the sandbox: Dashboard → Settings → Payments → Checkout and Payment Links →
+   Adaptive Pricing. That is a Dashboard setting the account owner flips; the code never changes it. The return URLs use
+   the request's `returnOrigin` when it is `SITE_URL`, `http://localhost:5178` or `http://localhost:5179` (see API.md).
 
 ## Clinic panel (S5)
 
@@ -164,7 +168,7 @@ Payments stay simulated: a payout is a ledger movement plus a receipt hash (`sha
 | `INDEX_PREFIX` | S3 prefix of the index bundle (`index/`) |
 | `DEMO_MODE` | `true`/`false` (also: clinic routes without the `clinic` group, several accounts per clinic, `registryHint`) |
 | `MEDIA_BASE` | `https://<CloudFront domain>/media`; every photo `url` is `MEDIA_BASE/<key>` |
-| `SITE_URL` | front origin used for the Stripe success/cancel URLs (`SiteOrigin` or the CloudFront domain) |
+| `SITE_URL` | front origin used for the Stripe success/cancel URLs (`SiteOrigin` or the CloudFront domain); also the default when `returnOrigin` is not on the allowed list |
 | `STRIPE_SECRET_PARAM`, `STRIPE_WEBHOOK_PARAM` | SSM parameter names (empty = simulated) |
 | `LIVE_INDEX_CROPS` | crops embedded per uploaded photo for the live index (`full,c80,c60`) |
 | `ORT_THREADS` | onnxruntime intra-op threads (2) |
