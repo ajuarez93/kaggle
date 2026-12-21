@@ -1,0 +1,8 @@
+.aws-sam/
+.pytest-bundle/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+samconfig.toml
+.index/

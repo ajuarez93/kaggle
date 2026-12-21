@@ -1,8 +1,14 @@
-// Thin API module. Today: in-memory + localStorage mock seeded from src/data/demoCampaigns.json.
-// S4 swaps each function body for a fetch() to the Lambda API; the shapes below are the contract
-// (documented in README.md, "Mock API contract").
+// Thin API module with two modes (README.md, "API modes"):
+//  - mock (default): in-memory + localStorage, seeded from src/data/demoCampaigns.json;
+//  - remote: when VITE_API_BASE is set, every call goes to the S4 API through ./remote.js
+//    (contract in ../../backend/API.md). Pages only ever import `api` from here.
 import seed from '../data/demoCampaigns.json'
 import reference from '../data/vet_price_reference.json'
+import { createRemoteApi } from './remote.js'
+
+const REMOTE_BASE = (import.meta.env.VITE_API_BASE || '').trim()
+export const API_MODE = REMOTE_BASE ? 'remote' : 'mock'
+export const isRemote = API_MODE === 'remote'
 
 const KEY = 'pawtrust.db.v1'
 const latency = (ms = 120) => new Promise((r) => setTimeout(r, ms))
@@ -36,7 +42,8 @@ function save() {
 }
 const hex16 = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('')
 
-export const api = {
+const mock = {
+  mode: 'mock',
   /** GET /clinics -> [{id, name, city, state, verified, registration, fictional}] */
   async listClinics() {
     await latency(40)
@@ -150,4 +157,6 @@ export const api = {
     return load() && true
   },
 }
+
+export const api = isRemote ? createRemoteApi(REMOTE_BASE) : mock
 export default api

@@ -4,7 +4,7 @@
 import compact from '../data/text_anomaly_compact.json'
 import reference from '../data/vet_price_reference.json'
 import { scoreTextCompact } from './textAnomaly.js'
-import { costCheck, trustStatus } from './trustRules.js'
+import { costCheck, trustStatus, RULES, STATUSES, NEW_ACCOUNT_LIMITS } from './trustRules.js'
 
 export function meanPCat(photos) {
   const ps = (photos || []).map((p) => p.p_cat).filter((p) => p !== null && p !== undefined && !Number.isNaN(p))
@@ -26,7 +26,45 @@ export function buildSignals(campaign, clinics) {
 export function evaluateCampaign(campaign, clinics) {
   const signals = buildSignals(campaign, clinics)
   const scenario = { species_declared: campaign.species, account_age_days: campaign.accountAgeDays ?? 0 }
-  return { signals, scenario, result: trustStatus(scenario, signals) }
+  return { signals, scenario, result: trustStatus(scenario, signals), source: 'browser' }
 }
+
+/**
+ * Same shape as evaluateCampaign(), built from the `trust` the S4 API stores on each campaign
+ * ({status, rules: {<rule>: {fired, detail}}, signals}). Server values win; anything the server
+ * did not send falls back to the browser computation so every rule still has an explanation.
+ * `details[rule]` carries the server's own one-line detail for the trust panel.
+ */
+export function fromServerTrust(campaign, clinics) {
+  const trust = campaign.trust || {}
+  const rules = {}
+  const details = {}
+  const reasons = []
+  for (const rule of RULES) {
+    const v = trust.rules?.[rule]
+    const fired = v && typeof v === 'object' ? Boolean(v.fired) : Boolean(v)
+    rules[rule] = fired
+    if (v && typeof v === 'object' && v.detail) {
+      details[rule] = String(v.detail)
+      if (fired) reasons.push(details[rule])
+    }
+  }
+  const s = trust.signals && typeof trust.signals === 'object' ? trust.signals : {}
+  const species = typeof s.species === 'number' ? { p_cat: s.species, simulated: false } : s.species
+  const signals = { ...buildSignals(campaign, clinics), ...s, ...(species ? { species } : {}) }
+  const scenario = { species_declared: campaign.species, account_age_days: campaign.accountAgeDays ?? 0 }
+  const status = STATUSES.includes(trust.status) ? trust.status : 'review'
+  const result = {
+    status,
+    payout_blocked: status === 'blocked' || rules.clinic_unverified,
+    limits: rules.new_account ? { ...NEW_ACCOUNT_LIMITS } : null,
+    rules,
+    reasons,
+  }
+  return { signals, scenario, result, details, source: 'server' }
+}
+
+/** What the pages display: the server's stored trust when the campaign carries one, else the browser evaluation. */
+export const trustFor = (campaign, clinics) => (campaign?.trust ? fromServerTrust(campaign, clinics) : evaluateCampaign(campaign, clinics))
 
 export { reference, compact }

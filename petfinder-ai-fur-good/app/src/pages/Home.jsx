@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { MapPin, Stethoscope, Plus, ScrollText } from 'lucide-react'
 import api from '../api/index.js'
-import { evaluateCampaign } from '../lib/trustEval.js'
-import { rm, sumBy, demoUrl } from '../lib/format.js'
+import { trustFor } from '../lib/trustEval.js'
+import { rm, sumBy, coverSrc } from '../lib/format.js'
 import TrustChip from '../components/TrustChip.jsx'
 import ItemProgress from '../components/ItemProgress.jsx'
 
@@ -27,7 +27,7 @@ export default function Home() {
     })
     return () => { alive = false }
   }, [])
-  const rows = useMemo(() => (campaigns || []).map((c) => ({ c, ev: evaluateCampaign(c, clinics), clinic: clinics.find((k) => k.id === c.clinicId) })), [campaigns, clinics])
+  const rows = useMemo(() => (campaigns || []).map((c) => ({ c, ev: trustFor(c, clinics), clinic: clinics.find((k) => k.id === c.clinicId) })), [campaigns, clinics])
   const shown = rows.filter((r) => filter === 'all' || r.ev.result.status === filter)
   const totals = useMemo(() => ({
     raised: sumBy(rows, (r) => sumBy(r.c.items, (i) => i.raised_myr)),
@@ -74,7 +74,7 @@ export default function Home() {
           return (
             <Link key={c.id} to={`/appeal/${c.id}`} className="card appeal-card" aria-label={`${c.name}, ${c.species}, ${ev.result.status}`}>
               <div className="cover">
-                <img src={demoUrl(c.cover)} alt={`${c.name}, ${c.species}`} loading="lazy" />
+                <img src={coverSrc(c)} alt={`${c.name}, ${c.species}`} loading="lazy" />
                 <TrustChip status={ev.result.status} />
               </div>
               <div className="body">

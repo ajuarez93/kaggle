@@ -6,7 +6,7 @@ const EFFECT_ICON = { blocked: Ban, review: AlertTriangle, limits: Scale }
 
 /** Explicit, hand-weighted rules; every signal gets a one-line plain-English explanation. */
 export default function TrustPanel({ evaluation, compact = false, modelNotice = null }) {
-  const { signals, scenario, result } = evaluation
+  const { signals, scenario, result, details } = evaluation
   return (
     <section className="card pad trust-panel" aria-labelledby="trust-h">
       <div className="head">
@@ -30,7 +30,7 @@ export default function TrustPanel({ evaluation, compact = false, modelNotice = 
               <span className="icon" aria-hidden="true"><Icon size={18} /></span>
               <div>
                 <div className="t">{meta.label}</div>
-                <div className="d">{meta.explain(signals, scenario)}</div>
+                <div className="d">{details?.[rule] ?? meta.explain(signals, scenario)}</div>
               </div>
               <span className="effect">{hit ? (meta.effect === 'limits' ? 'limits' : `→ ${meta.effect}`) : 'pass'}</span>
             </div>

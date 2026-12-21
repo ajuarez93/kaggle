@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ImagePlus, X, Star, Loader2, BadgeCheck, Trash2, Plus, ArrowRight, ArrowLeft, Cpu } from 'lucide-react'
-import api from '../api/index.js'
+import { ImagePlus, X, Star, Loader2, BadgeCheck, Trash2, Plus, ArrowRight, ArrowLeft, Cpu, LogIn, LogOut, CloudUpload } from 'lucide-react'
+import api, { isRemote } from '../api/index.js'
+import { isAuthError } from '../api/remote.js'
+import { isSignedIn, signIn, signOut } from '../lib/auth.js'
 import { evaluateCampaign, reference } from '../lib/trustEval.js'
 import { analysePhoto, modelState } from '../lib/photoAnalysis.js'
-import { COST_TOLERANCE, NEW_ACCOUNT_LIMITS, NEW_ACCOUNT_DAYS } from '../lib/trustRules.js'
+import { COST_TOLERANCE, NEW_ACCOUNT_LIMITS, NEW_ACCOUNT_DAYS, PHASH_MAX_HAMMING } from '../lib/trustRules.js'
 import { rm, sumBy } from '../lib/format.js'
 import TrustPanel from '../components/TrustPanel.jsx'
 import Notice from '../components/Notice.jsx'
@@ -13,8 +15,29 @@ import SimulatedTag from '../components/SimulatedTag.jsx'
 const STEPS = ['Photos', 'Details', 'Costs', 'Clinic']
 const newItem = () => ({ key: Math.random().toString(36).slice(2), procedure: '', name: '', amount_myr: '' })
 
+/** Server PhotoAnalysis (backend/API.md) folded into the browser photo record; server values win. */
+function mergeServerAnalysis(p, a) {
+  const dup = a.duplicate || {}
+  return {
+    ...p,
+    photoId: a.photoId,
+    url: a.url,
+    width: a.width ?? p.width,
+    height: a.height ?? p.height,
+    coach: a.coach === null || a.coach === undefined ? p.coach : +Number(a.coach).toFixed(2),
+    p_cat: a.p_cat === null || a.p_cat === undefined ? p.p_cat : +Number(a.p_cat).toFixed(5),
+    hamming: dup.hamming ?? p.hamming,
+    matched: dup.matched ? dup.source?.ref || 'server' : null,
+    dupMatched: Boolean(dup.matched),
+    dupCampaignId: dup.source?.campaignId || null,
+    uploading: false,
+    uploadError: null,
+  }
+}
+
 export default function CreateCampaign() {
   const nav = useNavigate()
+  const signedIn = !isRemote || isSignedIn()
   const [step, setStep] = useState(0)
   const [clinics, setClinics] = useState([])
   const [procedures, setProcedures] = useState([])
@@ -33,16 +56,19 @@ export default function CreateCampaign() {
   const fileRef = useRef(null)
 
   useEffect(() => {
+    if (!signedIn) return undefined
     let alive = true
-    Promise.all([api.listClinics(), api.listProcedures(), api.getPhotoIndex(), api.getMe()]).then(([k, p, idx, m]) => {
-      if (!alive) return
-      setClinics(k)
-      setProcedures(p)
-      setPhotoIndex(idx)
-      setMe(m)
-    })
+    Promise.all([api.listClinics(), api.listProcedures(), api.getPhotoIndex(), api.getMe()])
+      .then(([k, p, idx, m]) => {
+        if (!alive) return
+        setClinics(k)
+        setProcedures(p)
+        setPhotoIndex(idx)
+        setMe(m)
+      })
+      .catch((e) => { if (alive) setError(isAuthError(e) ? 'Your session has expired. Sign in again.' : e.message) })
     return () => { alive = false }
-  }, [])
+  }, [signedIn])
 
   const ranked = useMemo(() => photos.slice().sort((a, b) => (b.coach ?? -1) - (a.coach ?? -1)), [photos])
   useEffect(() => {
@@ -62,6 +88,16 @@ export default function CreateCampaign() {
   const overCap = newAccount && goal > NEW_ACCOUNT_LIMITS.max_goal_myr
   const overCampaigns = newAccount && (me?.activeCampaigns ?? 0) >= NEW_ACCOUNT_LIMITS.max_active_campaigns
 
+  // Remote mode: upload-url -> PUT -> analyze runs while the browser model gives the instant preview;
+  // when the server answers, its coach / p_cat / duplicate values replace the browser ones.
+  const uploadToServer = (file, localKey) => {
+    api.uploadAndAnalyze(file)
+      .then((a) => setPhotos((ps) => ps.map((p) => (p.file === localKey ? mergeServerAnalysis(p, a) : p))))
+      .catch((e) => {
+        const msg = isAuthError(e) ? 'session expired, sign in again' : e.message
+        setPhotos((ps) => ps.map((p) => (p.file === localKey ? { ...p, uploading: false, uploadError: msg } : p)))
+      })
+  }
   const onFiles = async (fileList) => {
     const files = Array.from(fileList || []).filter((f) => f.type.startsWith('image/')).slice(0, 8 - photos.length)
     if (!files.length) return
@@ -69,7 +105,8 @@ export default function CreateCampaign() {
     for (const f of files) {
       try {
         const res = await analysePhoto(f, photoIndex)
-        setPhotos((ps) => [...ps, res])
+        setPhotos((ps) => [...ps, isRemote ? { ...res, uploading: true, uploadError: null } : res])
+        if (isRemote) uploadToServer(f, res.file)
       } catch (e) {
         setError(`Could not read ${f.name}: ${e.message}`)
       } finally {
@@ -78,6 +115,8 @@ export default function CreateCampaign() {
       }
     }
   }
+  const uploadsPending = photos.some((p) => p.uploading)
+  const uploadsFailed = photos.some((p) => p.uploadError)
   const removePhoto = (file) => {
     setPhotos((ps) => ps.filter((p) => p.file !== file))
     if (cover === file) setCoverManual(false)
@@ -89,7 +128,7 @@ export default function CreateCampaign() {
   }
 
   const validStep = {
-    0: photos.length > 0 && pending === 0,
+    0: photos.length > 0 && pending === 0 && (!isRemote || (!uploadsPending && !uploadsFailed && photos.every((p) => p.photoId))),
     1: form.name.trim() && form.description.trim().length >= 40 && form.location.trim(),
     2: draft.items.length > 0 && draft.items.every((i) => i.amount_myr > 0) && !overCap,
     3: Boolean(clinicId),
@@ -101,16 +140,36 @@ export default function CreateCampaign() {
     setSubmitting(true)
     setError('')
     try {
-      const c = await api.createCampaign({
-        ...form, clinicId, cover: cover || photos[0].file,
-        items: draft.items.map(({ name, procedure, amount_myr }) => ({ name, procedure, amount_myr })),
-        photos: photos.map(({ file, width, height, coach, p_cat, hash, hamming, matched }) => ({ file, width, height, coach, p_cat, hash, hamming, matched })),
-      })
+      const items = draft.items.map(({ name, procedure, amount_myr }) => ({ name, procedure, amount_myr }))
+      const coverPhoto = photos.find((p) => p.file === cover) || photos[0]
+      const c = isRemote
+        ? await api.createCampaign({
+          // CreateCampaign from backend/API.md: ids of the uploaded photos only, never data URLs.
+          name: form.name, species: form.species, location: form.location, description: form.description,
+          items, clinicId, photoIds: photos.map((p) => p.photoId), cover: coverPhoto.photoId,
+        })
+        : await api.createCampaign({
+          ...form, clinicId, cover: cover || photos[0].file, items,
+          photos: photos.map(({ file, width, height, coach, p_cat, hash, hamming, matched }) => ({ file, width, height, coach, p_cat, hash, hamming, matched })),
+        })
       nav(`/appeal/${c.id}`)
     } catch (e) {
-      setError(e.message)
+      setError(isAuthError(e) ? 'Your session has expired. Sign in again to publish.' : e.message)
       setSubmitting(false)
     }
+  }
+
+  if (!signedIn) {
+    return (
+      <>
+        <div className="eyebrow">Start an appeal</div>
+        <h1>One animal, one clinic, itemised costs</h1>
+        <div className="card pad" style={{ maxWidth: 560 }}>
+          <p className="muted" style={{ marginTop: 0 }}>Publishing an appeal needs a rescuer account: the trust rules use your account age and your active appeals. Donors never sign in.</p>
+          <button type="button" className="btn btn-primary" onClick={() => signIn('/new')}><LogIn size={16} aria-hidden="true" /> Sign in</button>
+        </div>
+      </>
+    )
   }
 
   const modelNotice = modelState.status === 'failed' ? (
@@ -124,6 +183,12 @@ export default function CreateCampaign() {
       <div className="eyebrow">Start an appeal</div>
       <h1>One animal, one clinic, itemised costs</h1>
       <p className="muted" style={{ maxWidth: '62ch' }}>Everything you enter is checked as you type. The panel on the right shows exactly which rule would block, review or limit your appeal, and why.</p>
+      {isRemote && (
+        <p className="row muted" style={{ fontSize: '0.9rem', marginTop: -8 }}>
+          Signed in as <b>{me?.alias || '…'}</b>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => signOut()}><LogOut size={14} aria-hidden="true" /> Sign out</button>
+        </p>
+      )}
 
       <div className="steps" role="tablist" aria-label="Steps">
         {STEPS.map((s, i) => (
@@ -140,7 +205,7 @@ export default function CreateCampaign() {
           {step === 0 && (
             <section aria-labelledby="s-photos">
               <h2 id="s-photos" style={{ fontSize: '1.3rem' }}>Photos and photo coach</h2>
-              <p className="muted" style={{ fontSize: '0.95rem' }}>Upload up to 8 photos. Each one is scored in your browser by the photo coach (a model trained on 9,912 PetFinder.my photos with real engagement scores, RMSE 18.3) and the best is suggested as the cover. Nothing is uploaded to a server in this demo.</p>
+              <p className="muted" style={{ fontSize: '0.95rem' }}>Upload up to 8 photos. Each one is scored in your browser by the photo coach (a model trained on 9,912 PetFinder.my photos with real engagement scores, RMSE 18.3) and the best is suggested as the cover. {isRemote ? 'Each photo is also uploaded to PawTrust and re-checked on the server (coach, species, reuse against the full index); the server result replaces the preview.' : 'Nothing is uploaded to a server in this demo.'}</p>
               <div className="dropzone" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); onFiles(e.dataTransfer.files) }}>
                 <ImagePlus size={28} aria-hidden="true" style={{ margin: '0 auto 8px' }} />
                 <div><label htmlFor="photo-input" className="btn btn-secondary btn-sm" style={{ cursor: 'pointer' }}>Choose photos</label> or drop them here</div>
@@ -168,7 +233,10 @@ export default function CreateCampaign() {
                             <div className="muted">{p.p_cat >= 0.5 ? 'cat' : 'dog'} {Math.round(100 * Math.max(p.p_cat, 1 - p.p_cat))}%</div>
                           </>
                         ) : <div className="muted">Not scored (model unavailable)</div>}
-                        {p.hamming !== null && p.hamming <= 9 ? <div style={{ color: 'var(--bad)', fontWeight: 600 }}>Matches a published photo</div> : <div className="muted">No reuse detected{p.hamming !== null ? ` (distance ${p.hamming})` : ''}</div>}
+                        {p.dupMatched || (p.hamming !== null && p.hamming <= PHASH_MAX_HAMMING) ? <div style={{ color: 'var(--bad)', fontWeight: 600 }}>Matches a published photo</div> : <div className="muted">No reuse detected{p.hamming !== null ? ` (distance ${p.hamming})` : ''}</div>}
+                        {p.uploading && <div className="row muted" style={{ gap: 4 }}><Loader2 size={12} className="spin" aria-hidden="true" /> Uploading, server check pending…</div>}
+                        {p.uploadError && <div style={{ color: 'var(--bad)' }}>Upload failed: {p.uploadError}</div>}
+                        {p.photoId && !p.uploadError && <div className="row muted" style={{ gap: 4 }}><CloudUpload size={12} aria-hidden="true" /> Checked on the server</div>}
                         <button type="button" className="btn btn-ghost btn-sm" style={{ justifyContent: 'flex-start', padding: '2px 6px', minHeight: 28 }} onClick={() => { setCover(p.file); setCoverManual(true) }} aria-pressed={cover === p.file}>
                           <Star size={13} aria-hidden="true" /> {cover === p.file ? 'Cover' : 'Use as cover'}
                         </button>
@@ -207,8 +275,14 @@ export default function CreateCampaign() {
               </div>
               <div className="field">
                 <label htmlFor="f-age">Demo control: your account age (days)</label>
-                <input id="f-age" type="range" min={0} max={400} value={me?.accountAgeDays ?? 0} onChange={async (e) => setMe(await api.setAccountAgeDays(e.target.value))} />
-                <span className="hint">{me?.accountAgeDays ?? 0} days. There is no login in this build; in S4 this comes from the Cognito account. Under {NEW_ACCOUNT_DAYS} days: 1 active appeal, goal capped at {rm(NEW_ACCOUNT_LIMITS.max_goal_myr)}.</span>
+                <input id="f-age" type="range" min={0} max={400} value={me?.accountAgeDays ?? 0} onChange={async (e) => {
+                  try {
+                    setMe(await api.setAccountAgeDays(e.target.value))
+                  } catch (err) {
+                    setError(isAuthError(err) ? 'Your session has expired. Sign in again.' : `The server did not accept the demo account age (${err.message}).`)
+                  }
+                }} />
+                <span className="hint">{me?.accountAgeDays ?? 0} days. {isRemote ? 'Read from your account on the server; this control only works when the API runs in demo mode.' : 'There is no login in this build; in S4 this comes from the Cognito account.'} Under {NEW_ACCOUNT_DAYS} days: 1 active appeal, goal capped at {rm(NEW_ACCOUNT_LIMITS.max_goal_myr)}.</span>
               </div>
             </section>
           )}
@@ -271,7 +345,9 @@ export default function CreateCampaign() {
               </div>
               {overCampaigns && <Notice kind="warn" style={{ marginTop: 12 }}>New-account limit: you already have an active appeal. Wait until it closes or your account is {NEW_ACCOUNT_DAYS} days old.</Notice>}
               <div style={{ marginTop: 16 }} className="row">
-                <SimulatedTag>Publishing stores the appeal in this browser only</SimulatedTag>
+                {isRemote
+                  ? <span className="tag"><CloudUpload size={12} aria-hidden="true" /> Publishing sends the appeal to the PawTrust API; the server recomputes every signal</span>
+                  : <SimulatedTag>Publishing stores the appeal in this browser only</SimulatedTag>}
               </div>
             </section>
           )}

@@ -1,0 +1,6 @@
+# Lambda runtime dependencies (boto3 is provided by the python3.12 runtime). scipy is NOT needed: the 8x8 DCT of the
+# pHash is a numpy matrix product (src/signals.py), which saves ~100 MB of package.
+numpy==2.5.5
+pillow==13.0.0
+onnxruntime==1.32.0
+stripe==17.2.0

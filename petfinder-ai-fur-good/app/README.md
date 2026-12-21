@@ -96,32 +96,46 @@ numbers and that copy file, so a regeneration keeps the texts.
 - Very old browsers without `createImageBitmap`/`OffscreenCanvas` are not supported (canvas fallback exists for
   OffscreenCanvas only).
 
-## Mock API contract (for S4)
+## API modes
 
-`src/api/index.js` is the only module the pages call. Replace each body with a `fetch` to the Lambda API; keep the shapes.
+`src/api/index.js` is the only module the pages call. It picks one of two implementations at build time from
+`VITE_API_BASE`:
 
-| Function | S4 endpoint | Returns |
-|---|---|---|
-| `listClinics()` | `GET /clinics` | `[{id, name, city, state, verified, registration}]` |
-| `getSponsor()` | `GET /sponsor` | `{id, name, matchRate, capPerCampaignMyr, note}` |
-| `listProcedures()` | `GET /procedures` | `[{key, label, species, low, high, unit}]` |
-| `listCampaigns()` / `getCampaign(id)` | `GET /campaigns`, `GET /campaigns/:id` | `Campaign` (below) |
-| `getPhotoIndex()` | `POST /photos/check {hash}` instead | `{hamming, matched, campaignId}` |
-| `getMe()` / `setAccountAgeDays()` | `GET /me` (Cognito) | `{alias, accountAgeDays, activeCampaigns}` |
-| `createCampaign(payload)` | `POST /campaigns` | `Campaign`; the server recomputes all signals |
-| `donate({campaignId, allocations:[{itemId, amount_myr}], tipMyr, method, sponsorMatch})` | `POST /donations` → Stripe Checkout | `{receiptHash, entries: LedgerEntry[]}` |
-| `getLedger()` | `GET /ledger` | `LedgerEntry[]` (already redacted) |
+| Mode | When | Data | Auth | Payments |
+|---|---|---|---|---|
+| **mock** (default) | `VITE_API_BASE` unset or empty | In-memory + localStorage (`pawtrust.db.v1`), seeded from `src/data/demoCampaigns.json`; trust computed in the browser with `evaluateCampaign()` | None (demo account-age slider) | All simulated |
+| **remote** | `VITE_API_BASE` set | `src/api/remote.js`: `fetch` client for every route in `../backend/API.md`; the server's stored `trust` is displayed (`trustFor()` in `src/lib/trustEval.js`) | Cognito hosted UI with PKCE (`src/lib/auth.js`, no SDK): rescuers sign in to create an appeal, admins to reset; donors never sign in | Card through Stripe Checkout (test mode); FPX / DuitNow / e-wallet stay simulated and labelled so |
 
+What changes in remote mode, page by page:
+
+- `/new`: shows a **Sign in** button until there is an ID token in `sessionStorage`. Each photo still gets the instant
+  browser preview (coach, species, pHash against the fixture hashes) while the file goes `POST /photos/upload-url` →
+  `PUT` to the presigned URL → `POST /photos/analyze`; the server `PhotoAnalysis` (coach, `p_cat`, `duplicate`) then
+  replaces the preview values, and the step cannot advance until every photo has a `photoId`. Publishing sends
+  `CreateCampaign` (`photoIds` + `cover`, no data URLs); the server recomputes all signals and returns `trust`.
+  The account-age slider calls `PATCH /me`, which the API only accepts with `DEMO_MODE=true`.
+- `/appeal/:id` (also `/campaign/:id`, Stripe's success URL): `POST /donations` with `method: 'card'` returns
+  `{checkoutUrl, sessionId}` and the page redirects to Stripe; on return with `?session=…` it polls
+  `GET /donations/{sessionId}` every 2 s for up to 60 s and shows the receipt (`receiptHash`, entries). Any
+  `{receiptHash, entries}` answer (other methods, or Stripe keys absent) renders as today with the SIMULATED tag.
+  Entries with `held: true` show "held (clinic pending verification)" here and on `/ledger`.
+- `/admin`: the list is public; "Reset demo data" needs an admin sign-in (`POST /admin/reset`).
+- Photos: the API returns `{photoId, url}` instead of `{file}`; `photoSrc()`/`coverSrc()` in `src/lib/format.js`
+  accept both. A relative `url` (`/media/<key>`) is prefixed with `VITE_MEDIA_BASE` when set.
+
+### Run against a deployed stack
+
+```bash
+cp .env.example .env.local      # gitignored
+# fill in: VITE_API_BASE, VITE_COGNITO_DOMAIN, VITE_COGNITO_CLIENT_ID
+#          VITE_COGNITO_REDIRECT (default: <origin>/auth/callback), VITE_MEDIA_BASE (optional)
+npm run dev                      # the Cognito app client must list http://localhost:<port>/auth/callback as a callback URL
+npm run build                    # same variables at build time for the hosted bundle
 ```
-Campaign = { id, name, species: 'cat'|'dog', location, rescuerAlias, accountAgeDays, createdAt, description,
-  photos: [{ file, width, height, coach, p_cat, hamming, matched }], cover,
-  items: [{ id, name, procedure|null, amount_myr, raised_myr }], clinicId, status: 'open'|'closed' }
-LedgerEntry = { id, campaignId, itemId|null, kind: 'donation'|'sponsor_match'|'tip', amount_myr, date, clinicId|null,
-  receiptHash, method }
-```
 
-Trust status is derived client-side from `Campaign` with `evaluateCampaign()` (`src/lib/trustEval.js`); in S4 the
-server stores the same result and the client only displays it.
+The API's CORS must allow the dev origin (API.md lists `http://localhost:5178`), and the Cognito app client must be a
+public client (no secret, PKCE) with `/auth/callback` as callback URL and the site origin as sign-out URL. Tokens live
+in `sessionStorage` and are refreshed with the refresh token; "Sign out" clears them and ends the Cognito session.
 
 ## Verification scripts
 

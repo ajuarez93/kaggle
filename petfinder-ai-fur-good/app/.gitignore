@@ -4,3 +4,5 @@ public/models/*.onnx
 public/models/*.ort
 .eslintcache
 *.log
+.env.local
+.env.*.local
