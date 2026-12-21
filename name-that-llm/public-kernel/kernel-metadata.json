@@ -1,0 +1,20 @@
+{
+  "id": "ajuarez93/ntl-v6-writeup-charts",
+  "title": "NTL v6 writeup charts",
+  "code_file": "v6-public-writeup.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "ajuarez93/ntl-v6-artifacts"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": []
+}

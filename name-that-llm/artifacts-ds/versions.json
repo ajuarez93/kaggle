@@ -1,0 +1,42 @@
+[
+ {
+  "version": "v1",
+  "label": "TF-IDF + LogReg",
+  "local": 0.3438,
+  "public": 0.339,
+  "date": "2026-12-17",
+  "local_note": "5-fold grouped OOF"
+ },
+ {
+  "version": "v3",
+  "label": "open pool + hashed TF-IDF + SGD, Sinkhorn",
+  "local": 0.5105,
+  "public": 0.438,
+  "date": "2026-12-18",
+  "local_note": "5-fold grouped OOF (v3 notebook folds)"
+ },
+ {
+  "version": "v4",
+  "label": "Qwen3-4B LoRA, class-name log-likelihood",
+  "local": 0.5074,
+  "public": 0.535,
+  "date": "2026-12-19",
+  "local_note": "fold 0 only (540 rows)"
+ },
+ {
+  "version": "v5",
+  "label": "geometric blend v3 + v4",
+  "local": 0.6056,
+  "public": 0.558,
+  "date": "2026-12-19",
+  "local_note": "fold 0 only (540 rows), Sinkhorn 0.5"
+ },
+ {
+  "version": "v6b",
+  "label": "Qwen3-8B 24-layer LoRA classifier + prompt groups",
+  "local": 0.6387,
+  "public": 0.577,
+  "date": "2026-12-20",
+  "local_note": "5-fold grouped OOF, before the group assignment (0.78 after, with full groups)"
+ }
+]

@@ -1,0 +1,31 @@
+{
+ "report": {
+  "fold0_stage1_ba": 0.6055555555555555,
+  "fold0_ba": 0.6129629629629628,
+  "oof_ba": 0.6129629629629628,
+  "oof_ba_testlike_k2": 0.6009513597105509
+ },
+ "args": {
+  "model_name": "Qwen/Qwen3-8B-Base",
+  "n_layers": 24,
+  "pool_layers": "6,12,18,24",
+  "max_len": 384,
+  "max_chars": 1500,
+  "batch_size": 16,
+  "grad_accum": 1,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lr": 0.0001,
+  "head_lr": 0.001,
+  "label_smoothing": 0.05,
+  "stage1_epochs": 1.25,
+  "stage1_max_steps": 0,
+  "stage2_epochs": 2.0,
+  "stage2_lr": 5e-05,
+  "folds": "0,-1",
+  "ckpt_every": 500,
+  "train_dir": "/opt/ml/input/data/train",
+  "model_dir": "/opt/ml/model",
+  "ckpt_dir": "/opt/ml/checkpoints"
+ }
+}

@@ -85,6 +85,10 @@ Balanced accuracy (mean per-class recall). Code competition: no internet in the 
 
 Context on 2026-12-17: v1 ranked 8931 of about 10,100. Top public score 0.842, tenth place 0.816.
 
+## Public write-up notebook
+
+[`v6-public-writeup.ipynb`](v6-public-writeup.ipynb) explains the whole path (v1 to v6b) with charts: version progression local versus public, per-fold and per-class results of the v6 classifier, confusion matrices, the v6 + v3 blend curve, the v7 check, and the prompt-group recovery sweep (threshold versus balanced accuracy and ARI for 18, 8 and 4 passages per prompt). It runs on Kaggle CPU in under a minute with internet off: it reads the competition data and the small private dataset `ajuarez93/ntl-v6-artifacts` ([`artifacts-ds/`](artifacts-ds/): OOF logits of v6, OOF probabilities of v3, fold reports of v6 and v7, the v4 fold-0 scores, sweep tables). The 8B model is not run there; its code appears in cells guarded by `RUN_MODEL = False`. The kernel is pushed from [`public-kernel/`](public-kernel/) (`ajuarez93/ntl-v6-writeup-charts`, private until published). [`local/build_writeup_artifacts.py`](local/build_writeup_artifacts.py) rebuilds the artifact folder from the local adapter folders and reports; `artifacts-ds/README.md` lists every file.
+
 ## Notes
 
 - Kaggle CPU sessions have 19.5 GB RAM. About 500k documents do not fit with large n-gram ranges, so v3 subsamples the pool and hashes.
