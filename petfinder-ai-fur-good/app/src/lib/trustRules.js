@@ -1,5 +1,8 @@
 // Faithful port of artifacts/trust_rules.py (hand-weighted rules, not a trained score).
 // Status order: verified < review < blocked.
+// Reasons and explanations come from the i18n dictionaries; `t` defaults to English so the Node check
+// script and any caller outside React get the same strings as before.
+import { tEn } from '../i18n/core.js'
 
 export const TEXT_THRESHOLD = 0.099721 // logistic regression, 90% recall on unseen templates (v3 CV)
 export const SPECIES_MIN_CONFIDENCE = 0.8
@@ -40,13 +43,13 @@ const rm = (x) => String(Math.round(x)) // Python '%.0f'
  *   clinic_verified: boolean,
  * }
  */
-export function trustStatus(scenario, signals) {
+export function trustStatus(scenario, signals, t = tEn) {
   const rules = {}
   const reasons = []
 
   const ham = (signals.photos || []).map((p) => p.hamming).filter((h) => h !== null && h !== undefined)
   rules.reused_photo = ham.length > 0 && Math.min(...ham) <= PHASH_MAX_HAMMING
-  if (rules.reused_photo) reasons.push(`Photo already published elsewhere (pHash distance ${Math.min(...ham)}).`)
+  if (rules.reused_photo) reasons.push(t('reasons.reused', { m: Math.min(...ham) }))
 
   const pCat = signals.species?.p_cat
   if (pCat === null || pCat === undefined || !scenario.species_declared) {
@@ -56,25 +59,25 @@ export function trustStatus(scenario, signals) {
     const conf = Math.max(pCat, 1 - pCat)
     rules.species_mismatch = pred !== scenario.species_declared && conf >= SPECIES_MIN_CONFIDENCE
     if (rules.species_mismatch) {
-      reasons.push(`Photos look like a ${pred} (${pct(conf)}%), the appeal says ${scenario.species_declared}.`)
+      reasons.push(t('reasons.species', { pred: t(`species.${pred}`), conf: pct(conf), declared: t(`species.${scenario.species_declared}`) }))
     }
   }
 
   const score = Number(signals.text_score || 0)
   rules.text_anomalous = score > TEXT_THRESHOLD
-  if (rules.text_anomalous) reasons.push(`Description resembles known scam patterns (score ${score.toFixed(2)}).`)
+  if (rules.text_anomalous) reasons.push(t('reasons.text', { score: score.toFixed(2) }))
 
   const high = (signals.cost || []).filter((c) => c.status === 'above_range')
   rules.cost_out_of_range = high.length > 0
   for (const c of high) {
-    reasons.push(`${c.name}: RM ${rm(c.amount_myr)} is above the published range RM ${rm(c.low)}-${rm(c.high)}.`)
+    reasons.push(t('reasons.cost', { name: c.name, amount: rm(c.amount_myr), low: rm(c.low), high: rm(c.high) }))
   }
 
   rules.clinic_unverified = !signals.clinic_verified
-  if (rules.clinic_unverified) reasons.push('Clinic is not verified: payout blocked until it is.')
+  if (rules.clinic_unverified) reasons.push(t('reasons.clinic'))
 
   rules.new_account = Number(scenario.account_age_days || 0) < NEW_ACCOUNT_DAYS
-  if (rules.new_account) reasons.push('New account: 1 active campaign, goal capped at RM 2,000.')
+  if (rules.new_account) reasons.push(t('reasons.newAccount'))
 
   let status
   if (rules.reused_photo || rules.species_mismatch) status = 'blocked'
@@ -90,67 +93,65 @@ export function trustStatus(scenario, signals) {
   }
 }
 
-/** One-line plain-English explanation per rule, for the trust panel. */
+/**
+ * Per rule: `label` (English, kept for callers outside React; the panel uses `rules.<rule>.label`), `effect`, and
+ * `explain(signals, scenario, t)`: a one-line explanation in the language of `t` (English by default).
+ */
 export const RULE_META = {
   reused_photo: {
     label: 'Reused photo',
     effect: 'blocked',
-    explain: (s) => {
+    explain: (s, _sc, t = tEn) => {
       const ham = (s.photos || []).map((p) => p.hamming).filter((h) => h !== null && h !== undefined)
-      if (!ham.length) return 'No photo could be checked against the published-photo index yet.'
+      if (!ham.length) return t('rules.reused_photo.none')
       const m = Math.min(...ham)
-      return m <= PHASH_MAX_HAMMING
-        ? `A photo matches one already published (perceptual-hash distance ${m}, limit ${PHASH_MAX_HAMMING}).`
-        : `No photo matches a published one (closest perceptual-hash distance ${m}, limit ${PHASH_MAX_HAMMING}).`
+      return t(m <= PHASH_MAX_HAMMING ? 'rules.reused_photo.match' : 'rules.reused_photo.noMatch', { m, limit: PHASH_MAX_HAMMING })
     },
   },
   species_mismatch: {
     label: 'Species check',
     effect: 'blocked',
-    explain: (s, sc) => {
+    explain: (s, sc, t = tEn) => {
       const p = s.species?.p_cat
-      if (!sc.species_declared) return 'Choose the species.'
-      if (!(s.photos || []).length) return 'No photos yet.'
-      if (p === null || p === undefined) return 'Species could not be read from the photos (model unavailable).'
+      if (!sc.species_declared) return t('rules.species_mismatch.choose')
+      if (!(s.photos || []).length) return t('rules.species_mismatch.noPhotos')
+      if (p === null || p === undefined) return t('rules.species_mismatch.unread')
       const pred = p >= 0.5 ? 'cat' : 'dog'
       const conf = Math.max(p, 1 - p)
-      return `Photos look like a ${pred} (${pct(conf)}% confidence); the appeal says ${sc.species_declared}. Blocks at ${pct(SPECIES_MIN_CONFIDENCE)}%+ disagreement.`
+      return t('rules.species_mismatch.explain', { pred: t(`species.${pred}`), conf: pct(conf), declared: t(`species.${sc.species_declared}`), min: pct(SPECIES_MIN_CONFIDENCE) })
     },
   },
   text_anomalous: {
     label: 'Description text',
     effect: 'review',
-    explain: (s) =>
+    explain: (s, _sc, t = tEn) =>
       s.text_chars === 0
-        ? `No description yet (an empty text scores the model prior, ${Number(s.text_score || 0).toFixed(3)}).`
-        : `Scam-pattern score ${Number(s.text_score || 0).toFixed(3)}; review above ${TEXT_THRESHOLD.toFixed(3)} (90% recall on unseen templates).`,
+        ? t('rules.text_anomalous.empty', { score: Number(s.text_score || 0).toFixed(3) })
+        : t('rules.text_anomalous.explain', { score: Number(s.text_score || 0).toFixed(3), threshold: TEXT_THRESHOLD.toFixed(3) }),
   },
   cost_out_of_range: {
     label: 'Cost plausibility',
     effect: 'review',
-    explain: (s) => {
+    explain: (s, _sc, t = tEn) => {
       const cost = s.cost || []
       const high = cost.filter((c) => c.status === 'above_range').length
       const noref = cost.filter((c) => c.status === 'no_reference').length
-      if (!cost.length) return 'No cost items yet.'
-      if (high) return `${high} item${high > 1 ? 's' : ''} above the published Malaysian range x ${COST_TOLERANCE}.`
-      return `All items within published Malaysian ranges${noref ? ` (${noref} without a reference, not penalised)` : ''}.`
+      if (!cost.length) return t('rules.cost_out_of_range.none')
+      if (high) return t('rules.cost_out_of_range.above', { n: high, tol: COST_TOLERANCE })
+      return t('rules.cost_out_of_range.within', { noref: noref ? t('rules.cost_out_of_range.noref', { n: noref }) : '' })
     },
   },
   clinic_unverified: {
     label: 'Clinic verified',
     effect: 'review',
-    explain: (s) =>
-      s.clinic_verified
-        ? 'Funds go to a verified clinic; the rescuer never receives money directly.'
-        : 'Clinic is not verified yet; the appeal can collect but funds stay in escrow.',
+    explain: (s, _sc, t = tEn) => t(s.clinic_verified ? 'rules.clinic_unverified.ok' : 'rules.clinic_unverified.hit'),
   },
   new_account: {
     label: 'Account age',
     effect: 'limits',
-    explain: (s, sc) =>
+    explain: (s, sc, t = tEn) =>
       Number(sc.account_age_days || 0) < NEW_ACCOUNT_DAYS
-        ? `Account is ${sc.account_age_days} days old (under ${NEW_ACCOUNT_DAYS}): 1 active appeal, goal capped at RM ${rm(NEW_ACCOUNT_LIMITS.max_goal_myr)}.`
-        : `Account is ${sc.account_age_days} days old; no limits apply.`,
+        ? t('rules.new_account.hit', { d: sc.account_age_days, min: NEW_ACCOUNT_DAYS, cap: rm(NEW_ACCOUNT_LIMITS.max_goal_myr) })
+        : t('rules.new_account.ok', { d: sc.account_age_days }),
   },
 }

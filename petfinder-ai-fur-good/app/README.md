@@ -42,6 +42,33 @@ Fonts: Fraunces (display), Inter Tight (UI), JetBrains Mono (ids, hashes, amount
 Works at 390 px and desktop: no horizontal scroll, tables stack below 768 px, 44-px controls, labels on every input, visible focus,
 alt text on images, `prefers-reduced-motion` respected. The "Demo build" banner is one line and can be dismissed for the session.
 
+## Languages (i18n)
+
+The UI is bilingual: **English** (default) and **Bahasa Malaysia** (`ms`). The layer is `src/i18n/` with no dependency:
+
+- `en.js` / `ms.js`: flat dictionaries, one key per string, grouped by page or component (`nav.*`, `home.*`, `appeal.*`,
+  `create.*`, `clinic.*`, `ledger.*`, `sponsor.*`, `admin.*`, `rules.*` / `reasons.*` / `trust.*` for the trust rules, `chip.*`,
+  `dialog.*`, `hash.*`, `progress.*`, `stepper.*` for the UI primitives). `{var}` is interpolated; `key.one` / `key.other` are
+  picked by `vars.n`. A key missing in `ms.js` falls back to English. Both files hold the same keys (482).
+- `core.js` (pure, no React): `translate`, `makeT`, `tEn`, language detection and Intl formatters (`moneyIn`, `numberIn`,
+  `dateShortIn`, `dateTimeIn`, `agoIn`). The locale is `en-MY` or `ms-MY`; money stays `RM 1,355` in both languages.
+- `index.js`: `I18nProvider` (mounted in `Layout.jsx`) and `useT()`, which returns `{ t, lang, setLang, money, number, ago,
+  dateShort, dateTime }` bound to the active language. Components call `t('key', vars)` and the formatters from the hook.
+- `components/LangSwitch.jsx`: the `EN · MS` radio group (44-px targets) in the nav and the footer.
+
+The language is saved in `localStorage` (`pawtrust.lang`); without a saved value it follows `navigator.language` when it starts
+with `ms`, else English. `<html lang>` follows the switch. The trust rule names, long explanations and the reasons listed on
+`/admin` are translated: `trustStatus(scenario, signals, t)` and `RULE_META[rule].explain(signals, scenario, t)` take an
+optional translator and default to English, so `scripts/check-text-scorer.mjs` and the Python parity are unchanged.
+
+What stays in English: the 12 demo appeals (names, descriptions, item names, clinic and sponsor names, all data), the CSV
+header and values, the `trust.rules[*].detail` strings the API stores (remote mode shows the server's own English detail),
+error messages thrown by the API or by `src/lib/auth.js`, and product names (FPX, DuitNow, Stripe, PetFinder.my).
+
+Malay register: formal Bahasa Malaysia. Fixed terms: rayuan (appeal), derma (donate), klinik yang disahkan (verified clinic),
+lejar awam (public ledger), dihadkan (held / escrow), disahkan (verified), bayaran keluar (payout), padanan penaja (sponsor
+match). Never "diperakui".
+
 ## Trust rules (port of `../artifacts/trust_rules.py`)
 
 `src/lib/trustRules.js` keeps the same thresholds and order: reused photo (pHash Hamming ≤ 9) → **blocked**; species

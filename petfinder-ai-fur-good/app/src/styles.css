@@ -71,8 +71,15 @@ small, .muted { color: var(--ink-2); }
 .nav-links a { color: var(--ink-2); text-decoration: none; padding: 10px 12px; border-radius: 8px; font-weight: 500; font-size: 0.9375rem; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; transition: background var(--ease), color var(--ease); }
 .nav-links a:hover { background: var(--paper-3); color: var(--ink); }
 .nav-links a.active { color: var(--green-ink); background: var(--green-soft); }
+.lang-switch { display: inline-flex; align-items: center; flex: none; font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: .04em; }
+.lang-switch .sep { color: var(--line-2); padding: 0 2px; }
+.lang-switch button { background: transparent; border: 0; color: var(--ink-3); min-width: 44px; min-height: 44px; padding: 0 8px; border-radius: 8px; cursor: pointer; font: inherit; transition: background var(--ease), color var(--ease); }
+.lang-switch button:hover { background: var(--paper-3); color: var(--ink); }
+.lang-switch button[aria-checked="true"] { color: var(--green-ink); font-weight: 600; }
+.lang-switch.sm button { min-height: 44px; }
 @media (max-width: 640px) {
   .nav { flex-wrap: wrap; }
+  .nav .lang-switch { order: 2; margin-left: auto; }
   .nav-links { width: 100%; order: 3; margin: 0 -8px; padding: 0 0 6px; }
   .nav-links a { padding: 10px 10px; font-size: 0.875rem; }
   .stats .stat { padding-right: 16px; margin-right: 16px; }

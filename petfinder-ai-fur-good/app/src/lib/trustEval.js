@@ -23,10 +23,11 @@ export function buildSignals(campaign, clinics) {
   }
 }
 
-export function evaluateCampaign(campaign, clinics) {
+/** `t` (optional) picks the language of `result.reasons`; English by default. */
+export function evaluateCampaign(campaign, clinics, t) {
   const signals = buildSignals(campaign, clinics)
   const scenario = { species_declared: campaign.species, account_age_days: campaign.accountAgeDays ?? 0 }
-  return { signals, scenario, result: trustStatus(scenario, signals), source: 'browser' }
+  return { signals, scenario, result: trustStatus(scenario, signals, t), source: 'browser' }
 }
 
 /**
@@ -65,6 +66,6 @@ export function fromServerTrust(campaign, clinics) {
 }
 
 /** What the pages display: the server's stored trust when the campaign carries one, else the browser evaluation. */
-export const trustFor = (campaign, clinics) => (campaign?.trust ? fromServerTrust(campaign, clinics) : evaluateCampaign(campaign, clinics))
+export const trustFor = (campaign, clinics, t) => (campaign?.trust ? fromServerTrust(campaign, clinics) : evaluateCampaign(campaign, clinics, t))
 
 export { reference, compact }

@@ -7,6 +7,7 @@ import { isSignedIn, signIn, signOut } from '../lib/auth.js'
 import { evaluateCampaign, meanPCat, reference } from '../lib/trustEval.js'
 import { analysePhoto, modelState } from '../lib/photoAnalysis.js'
 import { costCheck, COST_TOLERANCE, NEW_ACCOUNT_LIMITS, NEW_ACCOUNT_DAYS, PHASH_MAX_HAMMING } from '../lib/trustRules.js'
+import { useT } from '../i18n/index.js'
 import TrustPanel from '../components/TrustPanel.jsx'
 import AppealCard from '../components/AppealCard.jsx'
 import Notice from '../components/Notice.jsx'
@@ -16,10 +17,10 @@ import { Ring } from '../components/ui/Progress.jsx'
 import Field from '../components/ui/Field.jsx'
 import Stepper from '../components/ui/Stepper.jsx'
 import Money from '../components/ui/Money.jsx'
-import { money } from '../components/ui/formatMoney.js'
 
-const STEPS = ['Animal & photos', 'Costs & clinic', 'Review']
+const STEP_KEYS = ['create.step.photos', 'create.step.costs', 'create.step.review']
 const newItem = () => ({ key: Math.random().toString(36).slice(2), procedure: '', name: '', amount_myr: '' })
+const cap = (s) => s[0].toUpperCase() + s.slice(1)
 
 /** Server PhotoAnalysis (backend/API.md) folded into the browser photo record; server values win. */
 function mergeServerAnalysis(p, a) {
@@ -42,6 +43,7 @@ function mergeServerAnalysis(p, a) {
 }
 
 export default function CreateCampaign() {
+  const { t, money } = useT()
   const nav = useNavigate()
   const signedIn = !isRemote || isSignedIn()
   const [step, setStep] = useState(0)
@@ -62,6 +64,7 @@ export default function CreateCampaign() {
   const [over, setOver] = useState(false)
   const [touched, setTouched] = useState({})
   const fileRef = useRef(null)
+  const STEPS = STEP_KEYS.map((k) => t(k))
 
   useEffect(() => {
     if (!signedIn) return undefined
@@ -74,8 +77,9 @@ export default function CreateCampaign() {
         setPhotoIndex(idx)
         setMe(m)
       })
-      .catch((e) => { if (alive) setError(isAuthError(e) ? 'Your session has expired. Sign in again.' : e.message) })
+      .catch((e) => { if (alive) setError(isAuthError(e) ? t('create.sessionExpired') : e.message) })
     return () => { alive = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `t` only labels the error message
   }, [signedIn])
 
   const ranked = useMemo(() => photos.slice().sort((a, b) => (b.coach ?? -1) - (a.coach ?? -1)), [photos])
@@ -96,13 +100,13 @@ export default function CreateCampaign() {
   const procFor = (it) => procedures.find((p) => p.key === it.procedure)
   const draft = useMemo(() => ({
     id: 'draft', name: form.name, species: form.species, location: form.location, description: form.description,
-    accountAgeDays: me?.accountAgeDays ?? 0, clinicId, rescuerAlias: me?.alias || 'you', createdAt: null,
+    accountAgeDays: me?.accountAgeDays ?? 0, clinicId, rescuerAlias: me?.alias || t('common.you'), createdAt: null,
     photos: photos.map((p) => ({ file: p.file, coach: p.coach, p_cat: p.p_cat, hamming: p.hamming, matched: p.matched })),
-    items: items.filter((it) => it.name || it.amount_myr).map((it, k) => ({ id: `it-${k}`, name: it.name || procFor(it)?.label || 'Item', procedure: it.procedure || null, amount_myr: Number(it.amount_myr) || 0, raised_myr: 0 })),
+    items: items.filter((it) => it.name || it.amount_myr).map((it, k) => ({ id: `it-${k}`, name: it.name || procFor(it)?.label || t('create.item'), procedure: it.procedure || null, amount_myr: Number(it.amount_myr) || 0, raised_myr: 0 })),
     cover,
     // eslint-disable-next-line react-hooks/exhaustive-deps -- procFor only reads `procedures`, already listed
-  }), [form, me, clinicId, photos, items, procedures, cover])
-  const ev = useMemo(() => evaluateCampaign(draft, clinics), [draft, clinics])
+  }), [form, me, clinicId, photos, items, procedures, cover, t])
+  const ev = useMemo(() => evaluateCampaign(draft, clinics, t), [draft, clinics, t])
   const goal = draft.items.reduce((s, i) => s + i.amount_myr, 0)
   const newAccount = (me?.accountAgeDays ?? 0) < NEW_ACCOUNT_DAYS
   const overCap = newAccount && goal > NEW_ACCOUNT_LIMITS.max_goal_myr
@@ -114,7 +118,7 @@ export default function CreateCampaign() {
     api.uploadAndAnalyze(file)
       .then((a) => setPhotos((ps) => ps.map((p) => (p.file === localKey ? mergeServerAnalysis(p, a) : p))))
       .catch((e) => {
-        const msg = isAuthError(e) ? 'session expired, sign in again' : e.message
+        const msg = isAuthError(e) ? t('create.sessionExpiredShort') : e.message
         setPhotos((ps) => ps.map((p) => (p.file === localKey ? { ...p, uploading: false, uploadError: msg } : p)))
       })
   }
@@ -128,7 +132,7 @@ export default function CreateCampaign() {
         setPhotos((ps) => [...ps, isRemote ? { ...res, uploading: true, uploadError: null } : res])
         if (isRemote) uploadToServer(f, res.file)
       } catch (e) {
-        setError(`Could not read ${f.name}: ${e.message}`)
+        setError(t('create.readFail', { name: f.name, error: e.message }))
       } finally {
         setPending((n) => n - 1)
       }
@@ -168,7 +172,7 @@ export default function CreateCampaign() {
         : await api.createCampaign({ ...form, clinicId, cover: cover || photos[0].file, items: its, photos: photos.map(({ file, width, height, coach, p_cat, hash, hamming, matched }) => ({ file, width, height, coach, p_cat, hash, hamming, matched })) })
       nav(`/appeal/${c.id}`)
     } catch (e) {
-      setError(isAuthError(e) ? 'Your session has expired. Sign in again to publish.' : e.message)
+      setError(isAuthError(e) ? t('create.sessionExpiredPublish') : e.message)
       setSubmitting(false)
     }
   }
@@ -176,12 +180,12 @@ export default function CreateCampaign() {
   if (!signedIn) {
     return (
       <>
-        <span className="eyebrow">Start an appeal</span>
-        <h1>One animal, one clinic, itemised costs</h1>
+        <span className="eyebrow">{t('create.eyebrow')}</span>
+        <h1>{t('create.title')}</h1>
         <div className="card pad gate">
-          <p className="muted" style={{ marginTop: 0 }}>Publishing an appeal needs a rescuer account: the trust rules use your account age and your active appeals. Donors never sign in.</p>
-          <p className="sec faint">Sign-in uses Amazon Cognito: email and password on the hosted page, then you come back here with a session token.</p>
-          <Button icon={<LogIn size={16} aria-hidden="true" />} onClick={() => signIn('/new')}>Sign in</Button>
+          <p className="muted" style={{ marginTop: 0 }}>{t('create.gate1')}</p>
+          <p className="sec faint">{t('create.gate2')}</p>
+          <Button icon={<LogIn size={16} aria-hidden="true" />} onClick={() => signIn('/new')}>{t('common.signIn')}</Button>
         </div>
       </>
     )
@@ -189,7 +193,7 @@ export default function CreateCampaign() {
 
   const modelNotice = modelState.status === 'failed' ? (
     <Notice kind="warn" style={{ marginBottom: 12 }}>
-      <b>Photo model unavailable</b> ({modelState.error}). Photos are still checked for reuse by perceptual hash, but the photo coach and the species check are skipped.
+      <b>{t('create.modelUnavailable')}</b> ({modelState.error}). {t('create.modelBody')}
     </Notice>
   ) : null
 
@@ -197,12 +201,12 @@ export default function CreateCampaign() {
     <>
       <div className="page-head">
         <div>
-          <span className="eyebrow">Start an appeal</span>
-          <h1>One animal, one clinic, itemised costs</h1>
-          <p className="lede">Everything you enter is checked as you type. The panel shows which rule would block, review or limit your appeal, and why.</p>
+          <span className="eyebrow">{t('create.eyebrow')}</span>
+          <h1>{t('create.title')}</h1>
+          <p className="lede">{t('create.lede')}</p>
         </div>
         {isRemote && (
-          <div className="row sec muted">Signed in as <b>{me?.alias || '…'}</b><Button variant="ghost" size="sm" icon={<LogOut size={14} aria-hidden="true" />} onClick={() => signOut()}>Sign out</Button></div>
+          <div className="row sec muted">{t('create.signedAs')} <b>{me?.alias || '…'}</b><Button variant="ghost" size="sm" icon={<LogOut size={14} aria-hidden="true" />} onClick={() => signOut()}>{t('common.signOut')}</Button></div>
         )}
       </div>
 
@@ -213,22 +217,22 @@ export default function CreateCampaign() {
         <div className="card pad">
           {step === 0 && (
             <section aria-labelledby="s-photos">
-              <h2 id="s-photos" style={{ fontSize: '1.5rem' }}>Photos</h2>
-              <p className="muted sec">Up to 8 photos. Each is scored in your browser by the photo coach (trained on 9,912 PetFinder.my photos with real engagement) and the best is suggested as the cover. {isRemote ? 'Each photo is also uploaded and re-checked on the server; the server result replaces the preview.' : 'Nothing leaves this browser in the demo.'}</p>
+              <h2 id="s-photos" style={{ fontSize: '1.5rem' }}>{t('create.photos')}</h2>
+              <p className="muted sec">{t('create.photosHelp')} {isRemote ? t('create.photosRemote') : t('create.photosMock')}</p>
               <div className={`dropzone ${over ? 'over' : ''}`} onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); onFiles(e.dataTransfer.files) }}>
                 <ImagePlus size={28} aria-hidden="true" style={{ margin: '0 auto 8px' }} />
-                <div><label htmlFor="photo-input" className="btn btn-secondary btn-sm" style={{ cursor: 'pointer' }}>Choose photos</label> or drop them here</div>
+                <div><label htmlFor="photo-input" className="btn btn-secondary btn-sm" style={{ cursor: 'pointer' }}>{t('create.choose')}</label> {t('create.orDrop')}</div>
                 <input ref={fileRef} id="photo-input" type="file" accept="image/*" multiple onChange={(e) => { onFiles(e.target.files); e.target.value = '' }} />
                 <div className="faint" style={{ fontSize: '0.75rem', marginTop: 8 }}>
-                  <Cpu size={12} aria-hidden="true" style={{ verticalAlign: '-2px' }} /> On-device model: EfficientNet-B0, 8 MB, loads on first photo.
-                  {modelState.status === 'loading' && ' Loading…'}
-                  {modelState.status === 'ready' && ' Ready.'}
+                  <Cpu size={12} aria-hidden="true" style={{ verticalAlign: '-2px' }} /> {t('create.model')}
+                  {modelState.status === 'loading' && t('create.modelLoading')}
+                  {modelState.status === 'ready' && t('create.modelReady')}
                 </div>
               </div>
               {modelNotice && <div className="mt-16">{modelNotice}</div>}
-              {pending > 0 && <p className="row muted mt-16" style={{ gap: 6 }}><Loader2 size={16} className="spin" aria-hidden="true" /> Analysing {pending} photo{pending > 1 ? 's' : ''}…</p>}
+              {pending > 0 && <p className="row muted mt-16" style={{ gap: 6 }}><Loader2 size={16} className="spin" aria-hidden="true" /> {t('create.analysing', { n: pending })}</p>}
               {ranked.length > 0 && (
-                <div className="photo-grid" role="list" aria-label="Photos ranked by the photo coach">
+                <div className="photo-grid" role="list" aria-label={t('create.rankedLabel')}>
                   {ranked.map((p, i) => {
                     const dup = p.dupMatched || (p.hamming !== null && p.hamming <= PHASH_MAX_HAMMING)
                     const isCover = cover === p.file
@@ -236,21 +240,21 @@ export default function CreateCampaign() {
                     return (
                       <div key={p.file} role="listitem" className={`tile ${isCover ? 'cover-pick' : ''}`}>
                         <div className="img">
-                          <img src={p.file} alt={`${p.name}${isCover ? ', suggested cover' : ''}`} />
-                          <span className="rank" aria-label={`Rank ${i + 1}`}>{i + 1}</span>
-                          <button type="button" className="remove" aria-label={`Remove ${p.name}`} onClick={() => removePhoto(p.file)}><X size={14} aria-hidden="true" /></button>
-                          {p.uploading && <div className="skeleton" role="status">Checking on the server…</div>}
-                          {dup && <div className="dup" role="alert"><AlertTriangle size={14} aria-hidden="true" /> Matches a published photo</div>}
+                          <img src={p.file} alt={`${p.name}${isCover ? t('create.suggestedCover') : ''}`} />
+                          <span className="rank" aria-label={t('create.rank', { n: i + 1 })}>{i + 1}</span>
+                          <button type="button" className="remove" aria-label={t('create.remove', { name: p.name })} onClick={() => removePhoto(p.file)}><X size={14} aria-hidden="true" /></button>
+                          {p.uploading && <div className="skeleton" role="status">{t('create.checkingServer')}</div>}
+                          {dup && <div className="dup" role="alert"><AlertTriangle size={14} aria-hidden="true" /> {t('create.dup')}</div>}
                         </div>
                         <div className="tb">
                           <div className="score">
-                            {p.coach !== null ? <Ring value={p.coach} label="Coach score" /> : <span className="faint">Not scored</span>}
-                            {species ? <Badge tone="neutral" size="micro">{species} {Math.round(100 * Math.max(p.p_cat, 1 - p.p_cat))}%</Badge> : <Badge tone="outline" size="micro">species unread</Badge>}
+                            {p.coach !== null ? <Ring value={p.coach} label={t('create.coachScore')} /> : <span className="faint">{t('create.notScored')}</span>}
+                            {species ? <Badge tone="neutral" size="micro">{t(`species.${species}`)} {Math.round(100 * Math.max(p.p_cat, 1 - p.p_cat))}%</Badge> : <Badge tone="outline" size="micro">{t('create.speciesUnread')}</Badge>}
                           </div>
-                          {!dup && <span className="faint">No reuse{p.hamming !== null ? ` · distance ${p.hamming}` : ''}</span>}
-                          {p.uploadError && <span style={{ color: 'var(--red)' }}>Upload failed: {p.uploadError}</span>}
-                          {p.photoId && !p.uploadError && <span className="faint row" style={{ gap: 4 }}><CloudUpload size={12} aria-hidden="true" /> Checked on the server</span>}
-                          <Button variant="ghost" size="sm" icon={<Star size={13} aria-hidden="true" />} onClick={() => { setCover(p.file); setCoverManual(true) }} aria-pressed={isCover}>{isCover ? 'Cover' : 'Use as cover'}</Button>
+                          {!dup && <span className="faint">{t('create.noReuse')}{p.hamming !== null ? t('create.distance', { d: p.hamming }) : ''}</span>}
+                          {p.uploadError && <span style={{ color: 'var(--red)' }}>{t('create.uploadFailed', { error: p.uploadError })}</span>}
+                          {p.photoId && !p.uploadError && <span className="faint row" style={{ gap: 4 }}><CloudUpload size={12} aria-hidden="true" /> {t('create.checkedServer')}</span>}
+                          <Button variant="ghost" size="sm" icon={<Star size={13} aria-hidden="true" />} onClick={() => { setCover(p.file); setCoverManual(true) }} aria-pressed={isCover}>{isCover ? t('create.cover') : t('create.useCover')}</Button>
                         </div>
                       </div>
                     )
@@ -259,38 +263,38 @@ export default function CreateCampaign() {
               )}
 
               <hr className="divider" />
-              <h2 style={{ fontSize: '1.5rem' }}>The animal</h2>
+              <h2 style={{ fontSize: '1.5rem' }}>{t('create.animal')}</h2>
               <div className="grid" style={{ gap: 16 }}>
-                <Field id="f-name" label="Animal's name" error={fieldError('name', !form.name.trim(), 'Give the animal a name.')}>
-                  {(p) => <input {...p} type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} onBlur={() => setTouched({ ...touched, name: true })} placeholder="e.g. Oyen" autoComplete="off" />}
+                <Field id="f-name" label={t('create.name')} error={fieldError('name', !form.name.trim(), t('create.nameErr'))}>
+                  {(p) => <input {...p} type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} onBlur={() => setTouched({ ...touched, name: true })} placeholder={t('create.namePh')} autoComplete="off" />}
                 </Field>
                 <div className="field">
-                  <span className="label-text" id="f-species-l">Species</span>
+                  <span className="label-text" id="f-species-l">{t('create.species')}</span>
                   <div className="row" role="radiogroup" aria-labelledby="f-species-l">
                     {['cat', 'dog'].map((s) => (
-                      <label key={s} className="check" htmlFor={`sp-${s}`}><input id={`sp-${s}`} type="radio" name="species" value={s} checked={form.species === s} onChange={() => { setSpeciesManual(true); setForm({ ...form, species: s }) }} onBlur={() => setTouched({ ...touched, species: true })} aria-describedby="f-species-h" /> {s[0].toUpperCase() + s.slice(1)}</label>
+                      <label key={s} className="check" htmlFor={`sp-${s}`}><input id={`sp-${s}`} type="radio" name="species" value={s} checked={form.species === s} onChange={() => { setSpeciesManual(true); setForm({ ...form, species: s }) }} onBlur={() => setTouched({ ...touched, species: true })} aria-describedby="f-species-h" /> {cap(t(`species.${s}`))}</label>
                     ))}
                   </div>
-                  <span className="help" id="f-species-h">{speciesAuto ? 'Detected from the photos, change if wrong.' : 'The photos are checked against this. Declaring the wrong species blocks the appeal.'}</span>
-                  {fieldError('species', !form.species, 'Choose the species.') && <span className="error" role="alert">Choose the species.</span>}
+                  <span className="help" id="f-species-h">{speciesAuto ? t('create.speciesAuto') : t('create.speciesHelp')}</span>
+                  {fieldError('species', !form.species, t('create.speciesErr')) && <span className="error" role="alert">{t('create.speciesErr')}</span>}
                 </div>
-                <Field id="f-loc" label="Location" error={fieldError('location', !form.location.trim(), 'Town and state help donors nearby.')}>
-                  {(p) => <input {...p} type="text" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} onBlur={() => setTouched({ ...touched, location: true })} placeholder="Town, State" />}
+                <Field id="f-loc" label={t('create.location')} error={fieldError('location', !form.location.trim(), t('create.locationErr'))}>
+                  {(p) => <input {...p} type="text" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} onBlur={() => setTouched({ ...touched, location: true })} placeholder={t('create.locationPh')} />}
                 </Field>
                 <Field
                   id="f-desc"
-                  label="What happened, and what the clinic will do"
-                  help={descLen < 40 ? `At least 40 characters (${descLen}).` : `Scam-pattern score ${ev.signals.text_score.toFixed(3)} (review above 0.100). Bank accounts, e-wallet numbers and countdown pressure raise it.`}
-                  error={fieldError('description', descLen < 40, 'Write at least 40 characters.')}
+                  label={t('create.desc')}
+                  help={descLen < 40 ? t('create.descMin', { n: descLen }) : t('create.descScore', { score: ev.signals.text_score.toFixed(3) })}
+                  error={fieldError('description', descLen < 40, t('create.descErr'))}
                 >
-                  {(p) => <textarea {...p} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} onBlur={() => setTouched({ ...touched, description: true })} placeholder="Where you found the animal, its condition, the vet's plan. Keep payment details out: donors pay the clinic directly." />}
+                  {(p) => <textarea {...p} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} onBlur={() => setTouched({ ...touched, description: true })} placeholder={t('create.descPh')} />}
                 </Field>
-                <Field id="f-age" label="Demo control: your account age (days)" help={`${me?.accountAgeDays ?? 0} days. ${isRemote ? 'Read from your account on the server; this control only works when the API runs in demo mode.' : 'No login in this build; against the API it comes from the Cognito account.'} Under ${NEW_ACCOUNT_DAYS} days: 1 active appeal, goal capped at ${money(NEW_ACCOUNT_LIMITS.max_goal_myr)}.`}>
+                <Field id="f-age" label={t('create.age')} help={t('create.ageHelp', { d: me?.accountAgeDays ?? 0, mode: isRemote ? t('create.ageRemote') : t('create.ageMock'), min: NEW_ACCOUNT_DAYS, cap: money(NEW_ACCOUNT_LIMITS.max_goal_myr) })}>
                   {(p) => <input {...p} type="range" min={0} max={400} value={me?.accountAgeDays ?? 0} onChange={async (e) => {
                     try {
                       setMe(await api.setAccountAgeDays(e.target.value))
                     } catch (err) {
-                      setError(isAuthError(err) ? 'Your session has expired. Sign in again.' : `The server did not accept the demo account age (${err.message}).`)
+                      setError(isAuthError(err) ? t('create.sessionExpired') : t('create.ageErr', { error: err.message }))
                     }
                   }} />}
                 </Field>
@@ -300,33 +304,34 @@ export default function CreateCampaign() {
 
           {step === 1 && (
             <section aria-labelledby="s-costs">
-              <h2 id="s-costs" style={{ fontSize: '1.5rem' }}>Cost items</h2>
-              <p className="muted sec">Type the procedure as on the vet's quote; known procedures are checked against the published Malaysian range ({reference.sources ? Object.keys(reference.sources).length : 5} public sources, accessed {reference.accessed}). Items without a reference are allowed and never penalised.</p>
+              <h2 id="s-costs" style={{ fontSize: '1.5rem' }}>{t('create.costs')}</h2>
+              <p className="muted sec">{t('create.costsHelp', { n: reference.sources ? Object.keys(reference.sources).length : 5, date: reference.accessed })}</p>
               <datalist id="proc-list">
                 {procedures.filter((p) => p.species === 'any' || p.species === form.species).map((p) => <option key={p.key} value={p.label} />)}
               </datalist>
               <table className="items-table">
-                <thead><tr><th style={{ width: '60%' }}>Item</th><th>Amount</th><th><span className="sr-only">Remove</span></th></tr></thead>
+                <thead><tr><th style={{ width: '60%' }}>{t('create.item')}</th><th>{t('common.amount')}</th><th><span className="sr-only">{t('create.removeCol')}</span></th></tr></thead>
                 <tbody>
                   {items.map((it, idx) => {
                     const check = it.procedure ? costCheck([{ name: it.name, procedure: it.procedure, amount_myr: Number(it.amount_myr) || 0 }], form.species, reference)[0] : null
+                    const range = check ? { low: money(check.low), high: money(check.high) } : null
                     const hint = check && check.status !== 'no_reference'
-                      ? check.status === 'above_range' ? `Above the published range ${money(check.low)}–${money(check.high)} × ${COST_TOLERANCE}: sends the appeal to review` : check.status === 'below_range' ? `Unusually low for ${money(check.low)}–${money(check.high)}; allowed` : `Within the published range ${money(check.low)}–${money(check.high)}`
-                      : it.name ? 'No published reference for this item; not penalised' : ''
+                      ? check.status === 'above_range' ? t('create.hintAbove', { ...range, tol: COST_TOLERANCE }) : check.status === 'below_range' ? t('create.hintLow', range) : t('create.hintWithin', range)
+                      : it.name ? t('create.hintNoRef') : ''
                     const cls = check?.status === 'above_range' ? 'above' : check?.status === 'ok' ? 'ok' : ''
                     return [
                       <tr key={it.key} className="item-row">
                         <td>
-                          <Field id={`name-${it.key}`} label={`Item ${idx + 1}`} hideLabel>
-                            {(p) => <input {...p} type="text" list="proc-list" value={it.name} onChange={(e) => typeItem(it.key, e.target.value)} placeholder="Procedure or item, e.g. Spay (female cat)" autoComplete="off" />}
+                          <Field id={`name-${it.key}`} label={t('create.itemN', { n: idx + 1 })} hideLabel>
+                            {(p) => <input {...p} type="text" list="proc-list" value={it.name} onChange={(e) => typeItem(it.key, e.target.value)} placeholder={t('create.itemPh')} autoComplete="off" />}
                           </Field>
                         </td>
                         <td style={{ minWidth: 150 }}>
-                          <Field id={`amt-${it.key}`} label={`Amount of item ${idx + 1}`} hideLabel prefix="RM">
+                          <Field id={`amt-${it.key}`} label={t('create.amountN', { n: idx + 1 })} hideLabel prefix="RM">
                             {(p) => <input {...p} type="number" inputMode="decimal" min={0} step={1} value={it.amount_myr} onChange={(e) => setItem(it.key, { amount_myr: e.target.value })} placeholder="0" />}
                           </Field>
                         </td>
-                        <td><Button variant="ghost" size="sm" className="btn-icon" onClick={() => setItems((xs) => (xs.length > 1 ? xs.filter((x) => x.key !== it.key) : xs))} aria-label={`Remove item ${idx + 1}`} disabled={items.length === 1} icon={<Trash2 size={16} aria-hidden="true" />} /></td>
+                        <td><Button variant="ghost" size="sm" className="btn-icon" onClick={() => setItems((xs) => (xs.length > 1 ? xs.filter((x) => x.key !== it.key) : xs))} aria-label={t('create.removeN', { n: idx + 1 })} disabled={items.length === 1} icon={<Trash2 size={16} aria-hidden="true" />} /></td>
                       </tr>,
                       hint ? <tr key={`${it.key}-h`} className={`hint-row ${cls}`}><td colSpan={3}>{hint}</td></tr> : null,
                     ]
@@ -334,54 +339,54 @@ export default function CreateCampaign() {
                 </tbody>
               </table>
               <div className="row between mt-16">
-                <Button variant="secondary" size="sm" icon={<Plus size={16} aria-hidden="true" />} onClick={() => setItems((xs) => [...xs, newItem()])}>Add item</Button>
-                <span>Goal <b><Money value={goal} /></b></span>
+                <Button variant="secondary" size="sm" icon={<Plus size={16} aria-hidden="true" />} onClick={() => setItems((xs) => [...xs, newItem()])}>{t('create.addItem')}</Button>
+                <span>{t('common.goal')} <b><Money value={goal} /></b></span>
               </div>
-              {overCap && <Notice kind="warn" style={{ marginTop: 12 }}>New-account limit: the goal must stay at or under {money(NEW_ACCOUNT_LIMITS.max_goal_myr)} until your account is {NEW_ACCOUNT_DAYS} days old.</Notice>}
+              {overCap && <Notice kind="warn" style={{ marginTop: 12 }}>{t('create.overCap', { cap: money(NEW_ACCOUNT_LIMITS.max_goal_myr), min: NEW_ACCOUNT_DAYS })}</Notice>}
 
               <hr className="divider" />
-              <h2 style={{ fontSize: '1.5rem' }}>Clinic</h2>
-              <p className="muted sec">Donations are paid to the clinic against your items, never to you. An unverified clinic can still be chosen: funds wait in escrow and the appeal is marked for review. All clinics here are fictional.</p>
-              <Field id="f-clinic" label="Clinic" help={clinic ? `${clinic.city}, ${clinic.state} · reg. ${clinic.registration}` : 'Pick the clinic that will treat the animal.'}>
+              <h2 style={{ fontSize: '1.5rem' }}>{t('create.clinic')}</h2>
+              <p className="muted sec">{t('create.clinicHelp')}</p>
+              <Field id="f-clinic" label={t('create.clinic')} help={clinic ? t('create.clinicMeta', { city: clinic.city, state: clinic.state, reg: clinic.registration }) : t('create.pickClinic')}>
                 {(p) => (
                   <select {...p} value={clinicId} onChange={(e) => setClinicId(e.target.value)}>
-                    <option value="">Choose a clinic</option>
-                    {clinics.map((k) => <option key={k.id} value={k.id}>{k.name}{k.verified ? '' : ' (not verified)'}</option>)}
+                    <option value="">{t('create.chooseClinic')}</option>
+                    {clinics.map((k) => <option key={k.id} value={k.id}>{k.name}{k.verified ? '' : t('create.notVerifiedOpt')}</option>)}
                   </select>
                 )}
               </Field>
               {clinic && <div className="row mt-8"><ClinicChip verified={clinic.verified} /></div>}
-              {overCampaigns && <Notice kind="warn" style={{ marginTop: 12 }}>New-account limit: you already have an active appeal. Wait until it closes or your account is {NEW_ACCOUNT_DAYS} days old.</Notice>}
+              {overCampaigns && <Notice kind="warn" style={{ marginTop: 12 }}>{t('create.overCampaigns', { min: NEW_ACCOUNT_DAYS })}</Notice>}
             </section>
           )}
 
           {step === 2 && (
             <section aria-labelledby="s-review">
-              <h2 id="s-review" style={{ fontSize: '1.5rem' }}>Review</h2>
-              <p className="muted sec">This is the card donors will see on the home page; the panel beside it is the trust panel of the appeal page.</p>
+              <h2 id="s-review" style={{ fontSize: '1.5rem' }}>{t('create.review')}</h2>
+              <p className="muted sec">{t('create.reviewHelp')}</p>
               <div className="preview-card">
                 <AppealCard campaign={{ ...draft, id: 'preview' }} status={ev.result.status} clinic={clinic} preview coverUrl={cover || photos[0]?.file} />
               </div>
               <hr className="divider" />
               <div className="receipt-lines">
                 {draft.items.map((i) => <div key={i.id} className="summary-line"><span>{i.name}</span><Money value={i.amount_myr} /></div>)}
-                <div className="summary-line total"><span>Goal</span><Money value={goal} /></div>
+                <div className="summary-line total"><span>{t('common.goal')}</span><Money value={goal} /></div>
               </div>
               <div className="row mt-16">
                 {isRemote
-                  ? <span className="tag"><CloudUpload size={12} aria-hidden="true" /> Publishing sends the appeal to the PawTrust API; the server recomputes every signal</span>
-                  : <SimulatedChip size="micro">Publishing stores the appeal in this browser only</SimulatedChip>}
+                  ? <span className="tag"><CloudUpload size={12} aria-hidden="true" /> {t('create.publishRemote')}</span>
+                  : <SimulatedChip size="micro">{t('create.publishMock')}</SimulatedChip>}
               </div>
             </section>
           )}
 
           <hr className="divider" />
           <div className="row between">
-            <Button variant="secondary" icon={<ArrowLeft size={16} aria-hidden="true" />} onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>Back</Button>
+            <Button variant="secondary" icon={<ArrowLeft size={16} aria-hidden="true" />} onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>{t('create.back')}</Button>
             {step < STEPS.length - 1 ? (
-              <Button onClick={() => { setTouched({ name: true, species: true, location: true, description: true }); if (valid[step]) setStep((s) => s + 1) }} disabled={!valid[step] && step !== 0}>Next <ArrowRight size={16} aria-hidden="true" /></Button>
+              <Button onClick={() => { setTouched({ name: true, species: true, location: true, description: true }); if (valid[step]) setStep((s) => s + 1) }} disabled={!valid[step] && step !== 0}>{t('create.next')} <ArrowRight size={16} aria-hidden="true" /></Button>
             ) : (
-              <Button onClick={submit} disabled={!allValid} loading={submitting}>{ev.result.status === 'blocked' ? 'Publish (will be blocked)' : ev.result.status === 'review' ? 'Publish for review' : 'Publish appeal'}</Button>
+              <Button onClick={submit} disabled={!allValid} loading={submitting}>{ev.result.status === 'blocked' ? t('create.publishBlocked') : ev.result.status === 'review' ? t('create.publishReview') : t('create.publish')}</Button>
             )}
           </div>
         </div>
