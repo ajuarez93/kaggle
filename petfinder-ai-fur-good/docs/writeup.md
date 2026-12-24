@@ -1,6 +1,6 @@
 # PawTrust: a trust layer for rescue fundraising appeals
 
-*PetFinder.my · AI Fur Good — category: Budget Deployment.* Live demo: https://d2d248a194qqsw.cloudfront.net · Notebook: [KAGGLE_NOTEBOOK_URL] · Video: [YOUTUBE_URL]
+*PetFinder.my · AI Fur Good — category: Budget Deployment.* Live demo: https://d2d248a194qqsw.cloudfront.net · Notebook: https://www.kaggle.com/code/ajuarez93/pawtrust-v5-final · Video: [YOUTUBE_URL]
 
 ## 1. Problem
 
@@ -90,6 +90,6 @@ Next: a pilot with one shelter and its clinics; onboarding of real clinic regist
 
 ## 10. Reproducibility and credits
 
-Four public notebooks (v1–v4) built the components; the v5 notebook reruns all six end to end on one T4 and writes `final_results.json`. Exported heads, thresholds, scenarios and evaluation numbers are in `artifacts/`; the front, backend and notebooks are in the repository. Data: PetFinder.my Adoption Prediction and PetFinder.my Pawpularity Contest, through the competition. Code under the MIT licence.
+Notebooks v1–v4 built the components; v5 reruns all six and writes `final_results.json`. Heads, thresholds and metrics are in `artifacts/`; the price reference and the 60 scenarios are public Kaggle datasets; the duplicate index is `dupindex` on PyPI and the browser pHash is `phash-web` on npm. Data: PetFinder.my Adoption Prediction and Pawpularity, through the competition. MIT licence.
 
-<!-- word count: 1499 (body text; headings, tables, captions and the figure are not counted) -->
+<!-- word count: 1498 (body text; headings, tables, captions and the figure are not counted) -->

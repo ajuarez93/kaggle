@@ -164,6 +164,23 @@ S1 embeddings, photo coach, species · S2 urgency, duplicates, ONNX · S3 text m
 · S4 backend, payments, deploy · S5–S6 clinic panel, sponsor, draft video, tests · S7 final notebook (v5), funds
 simulation, writeup draft · S8 final video and submission; **submission on 2027-02-12**, final resubmission before 02-28.
 
+## Public artefacts (as of 2026-12-24)
+
+- Notebooks on Kaggle (public, internet off): [v1 embeddings, coach, species](https://www.kaggle.com/code/ajuarez93/pawtrust-v1-embeddings-photo-coach-species) ·
+  [v2 urgency, duplicates](https://www.kaggle.com/code/ajuarez93/pawtrust-v2-urgency-duplicates) ·
+  [v3 text anomaly, scenarios](https://www.kaggle.com/code/ajuarez93/pawtrust-v3-text-anomaly-scenarios) ·
+  [v4 multi-crop duplicates + pHash](https://www.kaggle.com/code/ajuarez93/pawtrust-v4-duplicates-multicrop-phash) ·
+  [v5 final, whole pipeline](https://www.kaggle.com/code/ajuarez93/pawtrust-v5-final).
+- Datasets on Kaggle (CC BY 4.0): [Malaysian vet procedure price reference 2026](https://www.kaggle.com/datasets/ajuarez93/malaysian-vet-procedure-prices-2026)
+  (30 procedures, low/high MYR ranges, 5 public sources) and
+  [Rescue appeal trust scenarios, 60 synthetic](https://www.kaggle.com/datasets/ajuarez93/rescue-appeal-trust-scenarios-synthetic)
+  (labelled cases with their trust signals and expected status). Sources in `datasets/`.
+- Packages extracted from this work: [`dupindex`](https://pypi.org/project/dupindex/) on PyPI (int8 multi-crop index,
+  pHash fusion, calibration to a false-positive budget; the v4 evaluation protocol as code) and
+  [`phash-web`](https://www.npmjs.com/package/phash-web) on npm (64-bit pHash in the browser, bit-exact with the Python
+  side; [demo](https://ajuarez93.github.io/phash-web/)).
+- Live demo: https://d2d248a194qqsw.cloudfront.net (Stripe test mode, simulated clinic registry).
+
 ## Files
 
 - `v1-embeddings-coach-species.ipynb` — Kaggle GPU notebook: image embeddings for both datasets, photo coach, species

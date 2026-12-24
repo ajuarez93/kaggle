@@ -113,7 +113,7 @@ Harrell's C-index computed separately for `STUDYTYPE=1` (trial) and `STUDYTYPE=2
 
 - Decision rule, fixed in the notebook before the run: beat the base on both views, at least 10/15 paired full wins and 9/15 slice wins, mean paired full gain above 2 SE; among those, highest full + slice. Chosen: base + `pfn_clf` at 0.5, weights cox 0.05 / xgb 0.45 / pfn_clf 0.5, OOF 0.6360, slice 0.6370 (v3 in this run 0.6313 / 0.6331; v3 as reported 0.6318 / 0.6342). The final prediction is ranked within each `STUDYTYPE`.
 - What failed: the AFT member is almost the same ranking as XGBoost Cox (rho 0.969) and adds nothing; the medical-history survival encoding makes both members worse (XGBoost 0.6300 to 0.6270; swap blend -0.0028 / -0.0050), so the code groups carry no transferable signal beyond the existing `MHSOC` columns. What helps: the TabPFN members and, less, ExtraTrees on pseudo-values (rho 0.87-0.89 with XGBoost). All gains are below the 0.01 threshold on the pooled views, but the TabPFN blends win 13-15 of 15 paired folds, which is the "consistent paired wins" condition. The choice among 24 candidates on the same OOF adds some optimism (about 0.001-0.002).
-- Kernel: `ajuarez93/novartis-pfs-v5-different-biases-tabpfn-aft-te` (private, internet off, GPU). Not submitted; to be reviewed.
+- Kernel: [`ajuarez93/novartis-pfs-v5-different-biases-tabpfn-aft-te`](https://www.kaggle.com/code/ajuarez93/novartis-pfs-v5-different-biases-tabpfn-aft-te) (public, internet off, GPU). Submitted on 2026-12-19: public LB 0.69 (v3 stays at 0.70). The expected gain (+0.005 C-index) is below the two-decimal resolution of the board.
 
 ### v6: compact clinical panel and three different rankers ([notebook](v6-compact-three-rankers.ipynb))
 - Motivation: v5 added TabPFN to the 123-column v3 panel and gained a little. v6 asks a different question: are the 123 columns themselves the problem? Public notebooks that score about 0.71 share two traits that v1 to v5 did not use: a small clinical feature list, and rankers of different types (progression-by-horizon classifiers, trees on martingale residuals, pairwise ranking). All code is new; only these ideas were taken.
@@ -136,7 +136,20 @@ Harrell's C-index computed separately for `STUDYTYPE=1` (trial) and `STUDYTYPE=2
 - Final model: registry head = equal rank average of XGBoost Cox, horizon classifiers and martingale trees on `K0`; the martingale trees use a wider 81-column panel (the 123 columns minus the sparse adverse-event and history blocks, plus the 16 recency columns, `max_features` 0.2). Trial head = 0.75 registry head + 0.25 the v3 recipe, a hedge because public reports say compact-only models transferred worse to the trial than their registry score suggested. The hedge is a judgement, not a measured gain; it costs 0.003 on the registry (0.6433 / 0.6439). All members are ranked inside each `STUDYTYPE` before blending.
 - What cannot be measured: the trial stratum. Train has registry patients only, so "separate models per study" cannot be trained, only separate blend heads. The panel was designed and checked on the same 1,146 patients, so some of the gain is selection.
 - Compared with v5 (0.6360 / 0.6370 with early-stopped base): v6 is +0.010 on OOF, with the caveat that v5's base had the early-stopping optimism and v6 does not.
-- Kernel: `ajuarez93/novartis-pfs-v6-compact-three-rankers`, version 2 (private, internet off, CPU only, run time about 250 s, `submission.csv` written). The tables above are from the local run; the Kaggle run (other library versions) differs by 0.0005 or less: registry head 0.6462 / 0.6467, trial head 0.6434 / 0.6446, new-seed gain +0.0255 (15 of 15 folds). Not submitted; to be reviewed.
+- Kernel: [`ajuarez93/novartis-pfs-v6-compact-three-rankers`](https://www.kaggle.com/code/ajuarez93/novartis-pfs-v6-compact-three-rankers), version 2 (public, internet off, CPU only, run time about 250 s, `submission.csv` written). The tables above are from the local run; the Kaggle run (other library versions) differs by 0.0005 or less: registry head 0.6462 / 0.6467, trial head 0.6434 / 0.6446, new-seed gain +0.0255 (15 of 15 folds). Not submitted; to be reviewed.
+
+## Public notebooks on Kaggle
+
+The notebooks in this folder are the same files pushed to Kaggle. v2 to v6 are public kernels (internet off, as the
+competition requires); v1 stays in this repository only.
+
+| Version | Kernel |
+|---|---|
+| v2 | https://www.kaggle.com/code/ajuarez93/novartis-pfs-v2-penalised-cox-trends-seeded-xg |
+| v3 (selected) | https://www.kaggle.com/code/ajuarez93/novartis-pfs-v3-compact-clinical-cox-study-ranks |
+| v4 | https://www.kaggle.com/code/ajuarez93/novartis-pfs-v4-three-model-study-ranks |
+| v5 | https://www.kaggle.com/code/ajuarez93/novartis-pfs-v5-different-biases-tabpfn-aft-te |
+| v6 | https://www.kaggle.com/code/ajuarez93/novartis-pfs-v6-compact-three-rankers |
 
 ## Results
 
@@ -146,8 +159,8 @@ Harrell's C-index computed separately for `STUDYTYPE=1` (trial) and `STUDYTYPE=2
 | v2 | Own penalised Cox (0.5929) + trend features + 3-seed XGBoost depth 2 (0.6292); blend Cox 0.2 | 0.6322 | 0.68 | 2026-12-18 |
 | v3 (selected) | Compact clinical features (variant B, 123), own Cox L2=5 + 3-seed XGBoost depth 2; blend Cox 0.1; ranks within each `STUDYTYPE`. Trial-like slice 0.6342 | 0.6318 | 0.70 | 2026-12-18 |
 | v4 | Variant C (86 features, no adverse-event burden) added; CatBoost Cox as third model; 5 CV repeats; 3-model blend 0.2 / 0.7 / 0.1 on variant B l2=5. Trial-like slice 0.6332 | 0.6319 | not submitted | 2026-12-18 |
-| v5 | TabPFN v2 offline (classifier on progression by day 365/730) as a member with a different bias, 0.05 Cox / 0.45 XGBoost / 0.5 TabPFN; 11/15 paired fold wins on both views. AFT and medical-history survival encoding tried and failed. Trial-like slice 0.6370 | 0.6360 | not submitted | 2026-12-19 |
-| v6 | Compact 29-column panel; XGBoost Cox + horizon classifiers + martingale extra trees, ranks inside each `STUDYTYPE`; trial head hedged 25% with v3. Fixed-round protocol (v3 re-run: 0.6273). Trial-like slice 0.6462 | 0.6460 | not submitted | 2026-12-21 |
+| v5 | TabPFN v2 offline (classifier on progression by day 365/730) as a member with a different bias, 0.05 Cox / 0.45 XGBoost / 0.5 TabPFN; 11/15 paired fold wins on both views. AFT and medical-history survival encoding tried and failed. Trial-like slice 0.6370 | 0.6360 | 0.69 | 2026-12-19 |
+| v6 | Compact 29-column panel; XGBoost Cox + horizon classifiers + martingale extra trees, ranks inside each `STUDYTYPE`; trial head hedged 25% with v3. Fixed-round protocol (v3 re-run: 0.6273). Trial-like slice 0.6462 | 0.6460 | 0.69 | 2026-12-21 |
 
 The leaderboard shows two decimals. Context on 2026-12-18: top public score 0.71, most teams between 0.69 and 0.71, v1 at position about 290. v3 (0.70) is the selected submission; v4 was not submitted.
 
