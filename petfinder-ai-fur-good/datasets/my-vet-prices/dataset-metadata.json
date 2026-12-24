@@ -1,0 +1,36 @@
+{
+  "title": "Malaysian veterinary procedure price reference (2026)",
+  "id": "ajuarez93/malaysian-vet-procedure-prices-2026",
+  "subtitle": "30 common vet procedures with low/high MYR ranges from 5 public Malaysian sources",
+  "description": "Indicative price ranges (MYR) for 30 common veterinary procedures in Malaysia, compiled from 5 public sources accessed on 2026-12-18. One row per procedure with species, unit and the source ids behind each range. Built for a cost-plausibility rule in a rescue-appeal trust layer; see README.md for method and limits.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "keywords": [
+    "animals",
+    "health",
+    "finance",
+    "malaysia",
+    "tabular"
+  ],
+  "resources": [
+    {
+      "path": "vet_price_reference.csv",
+      "description": "One row per procedure: key, label, species, low_myr, high_myr, unit, sources, note"
+    },
+    {
+      "path": "sources.csv",
+      "description": "The 5 public sources: id, name, url, accessed"
+    },
+    {
+      "path": "vet_price_reference.json",
+      "description": "Original JSON (procedures, sources, no_reference list, rule)"
+    },
+    {
+      "path": "example.ipynb",
+      "description": "Load the CSV and chart the ranges"
+    }
+  ]
+}

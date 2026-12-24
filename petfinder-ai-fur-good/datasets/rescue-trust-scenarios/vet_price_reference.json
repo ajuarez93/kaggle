@@ -1,0 +1,375 @@
+{
+ "currency": "MYR",
+ "rule": "flag when amount > high x 1.2; procedures without a published range are \"no_reference\" and not penalised",
+ "accessed": "2026-12-18",
+ "sources": {
+  "S1": {
+   "title": "Oyen - Vet Costs in Malaysia 2026: Government vs Private Clinic Price Comparison",
+   "url": "https://www.oyen.my/post/vet-cost-malaysia-2026"
+  },
+  "S2": {
+   "title": "Malaysia4u - Vet Malaysia Guide 2026",
+   "url": "https://malaysia4u.com/vet-guide"
+  },
+  "S3": {
+   "title": "Oyen - How Much Does It Cost To Own A Cat or Dog in Malaysia?",
+   "url": "https://www.oyen.my/post/costs-of-owning-a-pet-in-malaysia-and-how-to-manage-unexpected-expenses"
+  },
+  "S4": {
+   "title": "Oyen - Kos Rawatan Patah Tulang Kucing di Malaysia",
+   "url": "https://www.oyen.my/pos/kos-rawatan-patah-tulang-kucing"
+  },
+  "S5": {
+   "title": "Doktor Haiwan - Veterinary Services Kuala Lumpur (area estimates)",
+   "url": "https://doktorhaiwan.com.my/veterinary-services-kuala-lumpur-en/"
+  }
+ },
+ "procedures": {
+  "consultation": {
+   "label": "General consultation",
+   "species": "any",
+   "low": 30,
+   "high": 80,
+   "unit": "visit",
+   "sources": [
+    "S1",
+    "S2",
+    "S3",
+    "S5"
+   ]
+  },
+  "emergency_consultation": {
+   "label": "Emergency / after-hours consultation",
+   "species": "any",
+   "low": 90,
+   "high": 350,
+   "unit": "visit",
+   "sources": [
+    "S1",
+    "S2"
+   ]
+  },
+  "vaccination_cat": {
+   "label": "Core vaccination (cat, per dose)",
+   "species": "cat",
+   "low": 25,
+   "high": 120,
+   "unit": "dose",
+   "sources": [
+    "S1",
+    "S2",
+    "S3",
+    "S5"
+   ]
+  },
+  "vaccination_dog": {
+   "label": "Core vaccination (dog, per dose)",
+   "species": "dog",
+   "low": 25,
+   "high": 100,
+   "unit": "dose",
+   "sources": [
+    "S1",
+    "S2",
+    "S3",
+    "S5"
+   ]
+  },
+  "kitten_vaccine_series": {
+   "label": "Kitten vaccination series (3 doses)",
+   "species": "cat",
+   "low": 75,
+   "high": 240,
+   "unit": "series",
+   "sources": [
+    "S1"
+   ]
+  },
+  "rabies_vaccine": {
+   "label": "Rabies vaccine",
+   "species": "any",
+   "low": 0,
+   "high": 100,
+   "unit": "dose",
+   "sources": [
+    "S1",
+    "S2"
+   ]
+  },
+  "deworming": {
+   "label": "Deworming (per tablet)",
+   "species": "any",
+   "low": 10,
+   "high": 20,
+   "unit": "tablet",
+   "sources": [
+    "S1",
+    "S3"
+   ]
+  },
+  "flea_tick_treatment": {
+   "label": "Flea / tick treatment (per dose)",
+   "species": "any",
+   "low": 40,
+   "high": 200,
+   "unit": "dose",
+   "sources": [
+    "S1"
+   ]
+  },
+  "neuter_cat": {
+   "label": "Neuter (male cat)",
+   "species": "cat",
+   "low": 30,
+   "high": 450,
+   "unit": "procedure",
+   "sources": [
+    "S1",
+    "S2",
+    "S5"
+   ]
+  },
+  "spay_cat": {
+   "label": "Spay (female cat)",
+   "species": "cat",
+   "low": 45,
+   "high": 800,
+   "unit": "procedure",
+   "sources": [
+    "S1",
+    "S2",
+    "S5"
+   ]
+  },
+  "neuter_dog": {
+   "label": "Neuter (male dog)",
+   "species": "dog",
+   "low": 50,
+   "high": 900,
+   "unit": "procedure",
+   "sources": [
+    "S1",
+    "S2",
+    "S5"
+   ]
+  },
+  "spay_dog": {
+   "label": "Spay (female dog)",
+   "species": "dog",
+   "low": 80,
+   "high": 1500,
+   "unit": "procedure",
+   "sources": [
+    "S1",
+    "S2",
+    "S5"
+   ]
+  },
+  "blood_test": {
+   "label": "Blood test (CBC + biochemistry)",
+   "species": "any",
+   "low": 40,
+   "high": 400,
+   "unit": "test",
+   "sources": [
+    "S1",
+    "S2",
+    "S3"
+   ]
+  },
+  "urine_faecal_test": {
+   "label": "Urine / faecal analysis",
+   "species": "any",
+   "low": 20,
+   "high": 80,
+   "unit": "test",
+   "sources": [
+    "S1"
+   ]
+  },
+  "xray": {
+   "label": "X-ray (per view or series)",
+   "species": "any",
+   "low": 50,
+   "high": 350,
+   "unit": "study",
+   "sources": [
+    "S1",
+    "S2",
+    "S3"
+   ]
+  },
+  "ultrasound": {
+   "label": "Abdominal ultrasound",
+   "species": "any",
+   "low": 50,
+   "high": 600,
+   "unit": "study",
+   "sources": [
+    "S1",
+    "S2",
+    "S3"
+   ]
+  },
+  "hospitalisation_day": {
+   "label": "Hospitalisation (per day)",
+   "species": "any",
+   "low": 50,
+   "high": 500,
+   "unit": "day",
+   "sources": [
+    "S1",
+    "S2",
+    "S3"
+   ]
+  },
+  "iv_drip_day": {
+   "label": "IV drip and fluid therapy (per day)",
+   "species": "any",
+   "low": 50,
+   "high": 150,
+   "unit": "day",
+   "sources": [
+    "S1"
+   ]
+  },
+  "medication_course": {
+   "label": "Pain medication and antibiotics (course)",
+   "species": "any",
+   "low": 100,
+   "high": 300,
+   "unit": "course",
+   "sources": [
+    "S4"
+   ]
+  },
+  "dental_scaling": {
+   "label": "Dental scaling",
+   "species": "any",
+   "low": 80,
+   "high": 800,
+   "unit": "procedure",
+   "sources": [
+    "S1",
+    "S2"
+   ]
+  },
+  "tooth_extraction": {
+   "label": "Tooth extraction (per tooth)",
+   "species": "any",
+   "low": 30,
+   "high": 100,
+   "unit": "tooth",
+   "sources": [
+    "S1"
+   ]
+  },
+  "minor_surgery": {
+   "label": "Minor surgery",
+   "species": "any",
+   "low": 250,
+   "high": 1500,
+   "unit": "procedure",
+   "sources": [
+    "S1",
+    "S3"
+   ]
+  },
+  "major_surgery": {
+   "label": "Major surgery",
+   "species": "any",
+   "low": 1500,
+   "high": 5000,
+   "unit": "procedure",
+   "sources": [
+    "S3",
+    "S4"
+   ]
+  },
+  "fracture_splint": {
+   "label": "Fracture splint / cast (simple fracture)",
+   "species": "any",
+   "low": 200,
+   "high": 500,
+   "unit": "procedure",
+   "sources": [
+    "S4"
+   ]
+  },
+  "fracture_surgery": {
+   "label": "Fracture surgery (pin / plate)",
+   "species": "any",
+   "low": 1000,
+   "high": 5000,
+   "unit": "procedure",
+   "sources": [
+    "S4"
+   ]
+  },
+  "amputation": {
+   "label": "Limb amputation",
+   "species": "any",
+   "low": 1000,
+   "high": 3000,
+   "unit": "procedure",
+   "sources": [
+    "S4"
+   ]
+  },
+  "tumour_removal": {
+   "label": "Tumour removal",
+   "species": "any",
+   "low": 500,
+   "high": 3000,
+   "unit": "procedure",
+   "sources": [
+    "S1"
+   ]
+  },
+  "parvo_treatment": {
+   "label": "Parvovirus treatment (total, 5-7 day stay)",
+   "species": "dog",
+   "low": 2000,
+   "high": 5000,
+   "unit": "episode",
+   "sources": [
+    "S1"
+   ]
+  },
+  "cruciate_repair": {
+   "label": "Cruciate ligament repair",
+   "species": "dog",
+   "low": 3000,
+   "high": 8000,
+   "unit": "procedure",
+   "sources": [
+    "S1"
+   ]
+  },
+  "microchip": {
+   "label": "Microchip",
+   "species": "any",
+   "low": 20,
+   "high": 150,
+   "unit": "chip",
+   "sources": [
+    "S1",
+    "S2"
+   ]
+  }
+ },
+ "no_reference": {
+  "fip_treatment": {
+   "label": "FIP antiviral treatment",
+   "species": "cat"
+  },
+  "tick_fever_treatment": {
+   "label": "Tick fever (ehrlichiosis) treatment",
+   "species": "dog"
+  },
+  "mange_treatment": {
+   "label": "Skin / mange treatment course",
+   "species": "any"
+  }
+ }
+}

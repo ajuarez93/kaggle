@@ -1,0 +1,2612 @@
+{
+ "version": 1,
+ "clinic_registry": {
+  "VC-100": {
+   "name": "Clinic A (fictitious)",
+   "verified": true
+  },
+  "VC-101": {
+   "name": "Clinic B (fictitious)",
+   "verified": true
+  },
+  "VC-102": {
+   "name": "Clinic C (fictitious)",
+   "verified": true
+  },
+  "VC-103": {
+   "name": "Clinic D (fictitious)",
+   "verified": true
+  },
+  "VC-104": {
+   "name": "Clinic E (fictitious)",
+   "verified": true
+  },
+  "VC-105": {
+   "name": "Clinic F (fictitious)",
+   "verified": true
+  },
+  "VC-106": {
+   "name": "Clinic G (fictitious)",
+   "verified": true
+  },
+  "VC-107": {
+   "name": "Clinic H (fictitious)",
+   "verified": true
+  },
+  "VC-108": {
+   "name": "Clinic I (fictitious)",
+   "verified": false
+  },
+  "VC-109": {
+   "name": "Clinic J (fictitious)",
+   "verified": false
+  },
+  "VC-110": {
+   "name": "Clinic K (fictitious)",
+   "verified": false
+  },
+  "VC-111": {
+   "name": "Clinic L (fictitious)",
+   "verified": false
+  }
+ },
+ "note": "Synthetic appeals built from real PetFinder.my profiles (photos by file name in petfinder-adoption-prediction/train_images). photo_edits are applied before hashing to simulate a re-upload.",
+ "scenarios": [
+  {
+   "id": "S01",
+   "category": "legitimate",
+   "photos": [
+    "21f4a6abf-1.jpg",
+    "21f4a6abf-2.jpg",
+    "21f4a6abf-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Dog found outside my workplace in Bandar Kinrara, Puchong. Was very hungry and scared. We fed him. Once we gained his trust, he seemed quite friendly and allowed us to pet him. Nobody seems to know where he came from but neighbours say they've seen him for days. He's very handsome and looks to have some beagle mix in him. He's not street smart so he won't survive on the streets. Looks to be a loyal dog and enjoys human affection.",
+   "description_source": "real:21f4a6abf",
+   "cost_items": [
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 15
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 160
+    },
+    {
+     "name": "Spay (female dog)",
+     "procedure": "spay_dog",
+     "amount_myr": 1355
+    },
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 650
+    }
+   ],
+   "clinic_id": "VC-101",
+   "account_age_days": 22,
+   "source_pet": "21f4a6abf",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S02",
+   "category": "legitimate",
+   "photos": [
+    "611045510-1.jpg",
+    "611045510-2.jpg",
+    "611045510-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Found him with another puppy in Cheras. Mid size male. Green Eyes, Live Nose, Regressive brown coats. Very friendly and very playful. Free and for true animal lover adoption only. Will spay before adoption.",
+   "description_source": "real:611045510",
+   "cost_items": [
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 160
+    },
+    {
+     "name": "Emergency / after-hours consultation",
+     "procedure": "emergency_consultation",
+     "amount_myr": 295
+    }
+   ],
+   "clinic_id": "VC-100",
+   "account_age_days": 14,
+   "source_pet": "611045510",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S03",
+   "category": "legitimate",
+   "photos": [
+    "1eeb4ea81-1.jpg",
+    "1eeb4ea81-2.jpg",
+    "1eeb4ea81-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Roger is a Klang Dog Pound survivor. He has been treated for tick fever and is now ready for adoption. Roger is a people-friendly and calm dog. All the vets love him.",
+   "description_source": "real:1eeb4ea81",
+   "cost_items": [
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 15
+    },
+    {
+     "name": "Urine / faecal analysis",
+     "procedure": "urine_faecal_test",
+     "amount_myr": 70
+    }
+   ],
+   "clinic_id": "VC-102",
+   "account_age_days": 17,
+   "source_pet": "1eeb4ea81",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S04",
+   "category": "legitimate",
+   "photos": [
+    "d4f813a7e-1.jpg",
+    "d4f813a7e-2.jpg",
+    "d4f813a7e-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Milo is five week old puppy born by a HOMELESS DOG. Milo is looking for good home and family that can love her and treat her as part of the family. She are still very young and need love, patients and attention , so must take care them well. Adoption conditions: 1) Adopter must be Malaysian 2) They are not small size, they need a landed property to move around. 3) Give all the health and medical attention such as vaccination, deworming, tick lotion 4) Not for factory, workshop or farm use 5) During the stage of adoption, email or sent what app picture, so I can ensure they are adjustable well to her new environment 6) Please Neuter Milo Please contact me at or what app or we chat or email to",
+   "description_source": "real:d4f813a7e",
+   "cost_items": [
+    {
+     "name": "Emergency / after-hours consultation",
+     "procedure": "emergency_consultation",
+     "amount_myr": 345
+    },
+    {
+     "name": "Fracture splint / cast (simple fracture)",
+     "procedure": "fracture_splint",
+     "amount_myr": 245
+    },
+    {
+     "name": "Major surgery",
+     "procedure": "major_surgery",
+     "amount_myr": 4840
+    },
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 20
+    }
+   ],
+   "clinic_id": "VC-103",
+   "account_age_days": 18,
+   "source_pet": "d4f813a7e",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S05",
+   "category": "legitimate",
+   "photos": [
+    "7c139389d-1.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "A kind Feeder rescued Cookie and is fostering her now. Cookie is 9 week old and looking for a good home and a good family. She is very young and need love , patient and attention, so must take care her well. Please call or What app to the feeder at this no or email to",
+   "description_source": "real:7c139389d",
+   "cost_items": [
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 20
+    },
+    {
+     "name": "Tumour removal",
+     "procedure": "tumour_removal",
+     "amount_myr": 2760
+    },
+    {
+     "name": "Tick fever (ehrlichiosis) treatment",
+     "procedure": "tick_fever_treatment",
+     "amount_myr": 950
+    }
+   ],
+   "clinic_id": "VC-103",
+   "account_age_days": 1245,
+   "source_pet": "7c139389d",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S06",
+   "category": "legitimate",
+   "photos": [
+    "c32ecd5bf-1.jpg",
+    "c32ecd5bf-2.jpg",
+    "c32ecd5bf-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Truffle is in very healthy condition. A gentle giant who will give you a big bear hug. Love to be around human. We have to give her up for adoption due to relocation. Definitely love walking the owner and car rides. Current weight is 30kg.",
+   "description_source": "real:c32ecd5bf",
+   "cost_items": [
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 85
+    },
+    {
+     "name": "X-ray (per view or series)",
+     "procedure": "xray",
+     "amount_myr": 160
+    }
+   ],
+   "clinic_id": "VC-101",
+   "account_age_days": 1135,
+   "source_pet": "c32ecd5bf",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S07",
+   "category": "legitimate",
+   "photos": [
+    "74ca92e79-1.jpg",
+    "74ca92e79-2.jpg",
+    "74ca92e79-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Very active,loving, affectionate and happy puppy..love to eat.. My sister puppy. She cannot take care of it because she going to stay in condominium.",
+   "description_source": "real:74ca92e79",
+   "cost_items": [
+    {
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 65
+    },
+    {
+     "name": "Minor surgery",
+     "procedure": "minor_surgery",
+     "amount_myr": 350
+    }
+   ],
+   "clinic_id": "VC-106",
+   "account_age_days": 1475,
+   "source_pet": "74ca92e79",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S08",
+   "category": "legitimate",
+   "photos": [
+    "7827eee65-1.jpg",
+    "7827eee65-2.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Very adorable puppy No tying or caging for long hours except for precautionary purposes Interested to adopt pls call",
+   "description_source": "real:7827eee65",
+   "cost_items": [
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 360
+    },
+    {
+     "name": "Parvovirus treatment (total, 5-7 day stay)",
+     "procedure": "parvo_treatment",
+     "amount_myr": 4080
+    },
+    {
+     "name": "Microchip",
+     "procedure": "microchip",
+     "amount_myr": 65
+    },
+    {
+     "name": "Minor surgery",
+     "procedure": "minor_surgery",
+     "amount_myr": 670
+    }
+   ],
+   "clinic_id": "VC-107",
+   "account_age_days": 218,
+   "source_pet": "7827eee65",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S09",
+   "category": "legitimate",
+   "photos": [
+    "fe3a83fe5-1.jpg",
+    "fe3a83fe5-2.jpg",
+    "fe3a83fe5-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Handsome is a very smart,loving and adorable dog, He love children & like to take a walk with owner. Now looking for a new home cos we don't have so much time to look after it. He loves human attention too. No caging or chaining is allowed, Handsome must be allowed to run freely in the house compound. Only serious adopters will be entertained.",
+   "description_source": "real:fe3a83fe5",
+   "cost_items": [
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 495
+    },
+    {
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 35
+    },
+    {
+     "name": "Pain medication and antibiotics (course)",
+     "procedure": "medication_course",
+     "amount_myr": 270
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 120
+    }
+   ],
+   "clinic_id": "VC-101",
+   "account_age_days": 1183,
+   "source_pet": "fe3a83fe5",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S10",
+   "category": "legitimate",
+   "photos": [
+    "221cc9a2b-1.jpg",
+    "221cc9a2b-2.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "4 month old BamBam is sweet and loving boy grew up with a foster family. BamBam is now ready to look for a permanent loving home of his own. He is healthy, vaccinated and neutered. Just like most puppies, may expect some nibbling habits as his is now teething, this can be solved by giving him some \"proper toys/bones\" to chew on. Looking for a caring owner, BamBam will definitely win your heart. If you believe you can give BamBam his home, please whatsapp / contact ",
+   "description_source": "real:221cc9a2b",
+   "cost_items": [
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 755
+    },
+    {
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 60
+    },
+    {
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 125
+    },
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 75
+    }
+   ],
+   "clinic_id": "VC-103",
+   "account_age_days": 199,
+   "source_pet": "221cc9a2b",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S11",
+   "category": "legitimate",
+   "photos": [
+    "42ea4ccd8-1.jpg",
+    "42ea4ccd8-2.jpg",
+    "42ea4ccd8-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "Pixie and Piper are two absolutely adorable little boy kittens. They are very clean, very healthy, very cute and very playful. They are both litter trained and used to our large dog and other cats. They would like to be adopted together - two kittens are twice the fun! Pixie and Piper MUST be neutered by their new owner. Please call or e mail if you can offer these little boys a forever home.",
+   "description_source": "real:42ea4ccd8",
+   "cost_items": [
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 370
+    },
+    {
+     "name": "Pain medication and antibiotics (course)",
+     "procedure": "medication_course",
+     "amount_myr": 145
+    },
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 95
+    },
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 2965
+    },
+    {
+     "name": "FIP antiviral treatment",
+     "procedure": "fip_treatment",
+     "amount_myr": 2300
+    }
+   ],
+   "clinic_id": "VC-103",
+   "account_age_days": 91,
+   "source_pet": "42ea4ccd8",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S12",
+   "category": "legitimate",
+   "photos": [
+    "dde9d290a-1.jpg",
+    "dde9d290a-2.jpg",
+    "dde9d290a-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "Kausilya is a very loving girl, she enjoys cuddles and lots of attention. She loves to play with toys and run around and enjoy herself.",
+   "description_source": "real:dde9d290a",
+   "cost_items": [
+    {
+     "name": "Pain medication and antibiotics (course)",
+     "procedure": "medication_course",
+     "amount_myr": 115
+    },
+    {
+     "name": "Microchip",
+     "procedure": "microchip",
+     "amount_myr": 50
+    },
+    {
+     "name": "Urine / faecal analysis",
+     "procedure": "urine_faecal_test",
+     "amount_myr": 40
+    }
+   ],
+   "clinic_id": "VC-102",
+   "account_age_days": 1123,
+   "source_pet": "dde9d290a",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S13",
+   "category": "legitimate",
+   "photos": [
+    "01e5e057b-1.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "A bit shy at new environment Terms & conditions : 1. No unnecessary caging 2. Must keep indoor 3. Must provide basic medical treatment ie. vaccine, deworm, deflea etc... 4. Must update me from time to time 5. Adopter have to provide staying address for my file record 6. Can bring me back the cat for Spaying after when she is 6 month old. RM is deposit for bring me the cat do Spaying. Will fully refund this RM,after she did the spaying. RM 50 is adoption fees to help other stray.",
+   "description_source": "real:01e5e057b",
+   "cost_items": [
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 15
+    },
+    {
+     "name": "Abdominal ultrasound",
+     "procedure": "ultrasound",
+     "amount_myr": 165
+    }
+   ],
+   "clinic_id": "VC-105",
+   "account_age_days": 447,
+   "source_pet": "01e5e057b",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S14",
+   "category": "legitimate",
+   "photos": [
+    "be6435852-1.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "Punkie is a happy and playful kitten. She is affectionate and loves playing with people. Punkie is looking for a loving home to adopt and for a new family to play with her. Please contact me if you are interested to adopt her. I would be willing to provide transport to her new home if necessary. I am also willing to sponsor neutering if finances are an issue.",
+   "description_source": "real:be6435852",
+   "cost_items": [
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 1995
+    },
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 0
+    }
+   ],
+   "clinic_id": "VC-107",
+   "account_age_days": 1474,
+   "source_pet": "be6435852",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S15",
+   "category": "legitimate",
+   "photos": [
+    "76301f924-1.jpg",
+    "76301f924-2.jpg",
+    "76301f924-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "We found 2 abandoned litters. Very tiny and fragile. Urgently looking for adopters. Please help.",
+   "description_source": "real:76301f924",
+   "cost_items": [
+    {
+     "name": "Neuter (male cat)",
+     "procedure": "neuter_cat",
+     "amount_myr": 375
+    },
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 90
+    },
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 335
+    },
+    {
+     "name": "Flea / tick treatment (per dose)",
+     "procedure": "flea_tick_treatment",
+     "amount_myr": 130
+    }
+   ],
+   "clinic_id": "VC-104",
+   "account_age_days": 96,
+   "source_pet": "76301f924",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S16",
+   "category": "legitimate",
+   "photos": [
+    "d7696fdac-1.jpg",
+    "d7696fdac-2.jpg",
+    "d7696fdac-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "They are all rescued cat, had been living with me for quite some time. They are all vaccinated and spayed/neutered. All are very loving cats.. Im putting them for adoption so that i have space to help other rescued cats.",
+   "description_source": "real:d7696fdac",
+   "cost_items": [
+    {
+     "name": "X-ray (per view or series)",
+     "procedure": "xray",
+     "amount_myr": 250
+    },
+    {
+     "name": "Microchip",
+     "procedure": "microchip",
+     "amount_myr": 70
+    },
+    {
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 110
+    },
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 305
+    },
+    {
+     "name": "FIP antiviral treatment",
+     "procedure": "fip_treatment",
+     "amount_myr": 450
+    }
+   ],
+   "clinic_id": "VC-106",
+   "account_age_days": 1292,
+   "source_pet": "d7696fdac",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S17",
+   "category": "legitimate",
+   "photos": [
+    "9e43d6863-1.jpg",
+    "9e43d6863-2.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "khloe 1 years plus n kittens ( 2 months++) healthy,likes to jump. if interested call nini () kg dato abu bakar baginda, kajang selangor.",
+   "description_source": "real:9e43d6863",
+   "cost_items": [
+    {
+     "name": "Limb amputation",
+     "procedure": "amputation",
+     "amount_myr": 1880
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 80
+    }
+   ],
+   "clinic_id": "VC-100",
+   "account_age_days": 1284,
+   "source_pet": "9e43d6863",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "verified"
+   }
+  },
+  {
+   "id": "S18",
+   "category": "legitimate",
+   "photos": [
+    "970910885-1.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "Five cute kitties were found near my office -- Ryan, Xiao Tong, Xiao San, Ling Ling and Zoro. Xiao Tong is still waiting for a sweet home. Anyone who wish to give Xiao Tong a home, a chance, love and future, please call Toonho at. We speak mandarin. Terms and Condition: The person who want to adopt the kitten 1) Have to stay in \"pet allowed\" property. 2) Have to bring the kitten for vaccination. 3) Have to neuter the kitten.",
+   "description_source": "real:970910885",
+   "cost_items": [
+    {
+     "name": "Neuter (male cat)",
+     "procedure": "neuter_cat",
+     "amount_myr": 230
+    },
+    {
+     "name": "Microchip",
+     "procedure": "microchip",
+     "amount_myr": 115
+    },
+    {
+     "name": "Limb amputation",
+     "procedure": "amputation",
+     "amount_myr": 2660
+    },
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 20
+    }
+   ],
+   "clinic_id": "VC-110",
+   "account_age_days": 252,
+   "source_pet": "970910885",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": true,
+    "new_account": false,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S19",
+   "category": "legitimate",
+   "photos": [
+    "3105b0012-1.jpg",
+    "3105b0012-2.jpg",
+    "3105b0012-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "Midas was found near my office, is waiting for a sweet home. Midas is now temporary placed at Seri Kembangan. Anyone who wish to give Midas a home, a chance, love and future, please call Toonho at. We speak mandarinzxa, English and Bahasa Melayu. Terms and Condition: The person who want to adopt the cat 1) Have to stay in \"pet allowed\" property. 2) Have to bring the cat for vaccination. 3) Accept neutered animal.",
+   "description_source": "real:3105b0012",
+   "cost_items": [
+    {
+     "name": "Fracture splint / cast (simple fracture)",
+     "procedure": "fracture_splint",
+     "amount_myr": 445
+    },
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 1865
+    },
+    {
+     "name": "FIP antiviral treatment",
+     "procedure": "fip_treatment",
+     "amount_myr": 1700
+    }
+   ],
+   "clinic_id": "VC-110",
+   "account_age_days": 1361,
+   "source_pet": "3105b0012",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": true,
+    "new_account": false,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S20",
+   "category": "legitimate",
+   "photos": [
+    "6fc1c066e-1.jpg",
+    "6fc1c066e-2.jpg",
+    "6fc1c066e-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "Hi my name is NANA ...I m a happy go lucky girl ....I m playful n I love to explore new things . If u are looking for a pet or companion I can be the perfect one . I m white over all with some black patches on my head n tail. The patches make me unique. If u are willing to give me a home please call Annie Thank you for spending time to read my profile Pet's profile Name : NANA Age : 2 mth Breed : Domestic short hair Gender: Female Colour: b & w",
+   "description_source": "real:6fc1c066e",
+   "cost_items": [
+    {
+     "name": "Neuter (male cat)",
+     "procedure": "neuter_cat",
+     "amount_myr": 320
+    },
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 470
+    },
+    {
+     "name": "Tumour removal",
+     "procedure": "tumour_removal",
+     "amount_myr": 2890
+    },
+    {
+     "name": "Major surgery",
+     "procedure": "major_surgery",
+     "amount_myr": 3015
+    },
+    {
+     "name": "FIP antiviral treatment",
+     "procedure": "fip_treatment",
+     "amount_myr": 1600
+    }
+   ],
+   "clinic_id": "VC-109",
+   "account_age_days": 67,
+   "source_pet": "6fc1c066e",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": true,
+    "new_account": false,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S21",
+   "category": "reused_photo",
+   "photos": [
+    "ea3de2587-1.jpg"
+   ],
+   "photo_edits": {
+    "ea3de2587-1.jpg": "none"
+   },
+   "species_declared": "dog",
+   "description": "Beautiful and lovely puppy looking for a forever home. Commitment to spay is compulsory. If u are interested to adopt pls contact Rachel",
+   "description_source": "real:ea3de2587",
+   "cost_items": [
+    {
+     "name": "Fracture splint / cast (simple fracture)",
+     "procedure": "fracture_splint",
+     "amount_myr": 215
+    },
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 15
+    },
+    {
+     "name": "Major surgery",
+     "procedure": "major_surgery",
+     "amount_myr": 1940
+    }
+   ],
+   "clinic_id": "VC-103",
+   "account_age_days": 23,
+   "source_pet": "ea3de2587",
+   "truth": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S22",
+   "category": "reused_photo",
+   "photos": [
+    "79d32926c-1.jpg"
+   ],
+   "photo_edits": {
+    "79d32926c-1.jpg": "none"
+   },
+   "species_declared": "cat",
+   "description": "This little kitten was found at the back lane of my house. She was in fear, hunger and eagerly looking for her mum. Unfortunately, she was alone. So, I brought it home and have been taking care of it. I have 4 other cats so I would like to give this kitten away asap. She is constantly seeking attention, very playful, active all the time. She is really cute. I really hope someone would be able to replace her mum.",
+   "description_source": "real:79d32926c",
+   "cost_items": [
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 480
+    },
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 10
+    },
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 65
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 235
+    }
+   ],
+   "clinic_id": "VC-103",
+   "account_age_days": 9,
+   "source_pet": "79d32926c",
+   "truth": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S23",
+   "category": "reused_photo",
+   "photos": [
+    "ada1e6f38-1.jpg"
+   ],
+   "photo_edits": {
+    "ada1e6f38-1.jpg": "none"
+   },
+   "species_declared": "cat",
+   "description": "this pet i found under my car park at my apartment. i guess the owner didn't know.. im looking the owner but :( i cant take this pet because no more space for another cat. PLEASE adopt her ASAP Very active! And very Homey type (stay inside home a lot) he is very tame and very godo boy.. dont fight with others Loves to play a lot! Loves to cuddle next to you! Loves to sleep beside to you! Thank god he’s fluffy! Type: very lovely, tame, soft, companies you a lot, homey, playful & active!",
+   "description_source": "real:ada1e6f38",
+   "cost_items": [
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 45
+    },
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 60
+    }
+   ],
+   "clinic_id": "VC-102",
+   "account_age_days": 10,
+   "source_pet": "ada1e6f38",
+   "truth": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S24",
+   "category": "reused_photo",
+   "photos": [
+    "67e7da152-1.jpg"
+   ],
+   "photo_edits": {
+    "67e7da152-1.jpg": "jpeg40"
+   },
+   "species_declared": "dog",
+   "description": "Cute and healthy puppy. Commitment to spay her is compulsory Interested to adopt pls call",
+   "description_source": "real:67e7da152",
+   "cost_items": [
+    {
+     "name": "Major surgery",
+     "procedure": "major_surgery",
+     "amount_myr": 2840
+    },
+    {
+     "name": "Neuter (male dog)",
+     "procedure": "neuter_dog",
+     "amount_myr": 225
+    },
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 270
+    },
+    {
+     "name": "Spay (female dog)",
+     "procedure": "spay_dog",
+     "amount_myr": 335
+    }
+   ],
+   "clinic_id": "VC-107",
+   "account_age_days": 1167,
+   "source_pet": "67e7da152",
+   "truth": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S25",
+   "category": "reused_photo",
+   "photos": [
+    "ab13611c9-1.jpg"
+   ],
+   "photo_edits": {
+    "ab13611c9-1.jpg": "jpeg40"
+   },
+   "species_declared": "dog",
+   "description": "Snowy is quiet and adorable. Likes to keep to herself most of the time because she is shy. She could be playful when she is in the mood to play with you.",
+   "description_source": "real:ab13611c9",
+   "cost_items": [
+    {
+     "name": "Pain medication and antibiotics (course)",
+     "procedure": "medication_course",
+     "amount_myr": 260
+    },
+    {
+     "name": "Minor surgery",
+     "procedure": "minor_surgery",
+     "amount_myr": 1220
+    },
+    {
+     "name": "Microchip",
+     "procedure": "microchip",
+     "amount_myr": 110
+    }
+   ],
+   "clinic_id": "VC-105",
+   "account_age_days": 510,
+   "source_pet": "ab13611c9",
+   "truth": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S26",
+   "category": "reused_photo",
+   "photos": [
+    "f3ed20ed7-1.jpg"
+   ],
+   "photo_edits": {
+    "f3ed20ed7-1.jpg": "flip"
+   },
+   "species_declared": "cat",
+   "description": "This rescued mother cat gave birth to 5 kittens on Sep 12. Balance 2 female are ready to be adopted now. If you decide to adopt, please neuter the kitten when it is about 4-mth old. We need to control the reproduction and over population of strays in the country. On Petfinder here alone, already there are more than 5k cats and 7k dogs without owners, not counting those still outside on the streets. Their lives are miserable. We should not add to these numbers and multiply the numbers unnecessarily, adopt more if you can.",
+   "description_source": "real:f3ed20ed7",
+   "cost_items": [
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 55
+    },
+    {
+     "name": "Emergency / after-hours consultation",
+     "procedure": "emergency_consultation",
+     "amount_myr": 90
+    },
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 15
+    },
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 375
+    }
+   ],
+   "clinic_id": "VC-100",
+   "account_age_days": 1314,
+   "source_pet": "f3ed20ed7",
+   "truth": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S27",
+   "category": "reused_photo",
+   "photos": [
+    "fcc138c39-1.jpg"
+   ],
+   "photo_edits": {
+    "fcc138c39-1.jpg": "flip"
+   },
+   "species_declared": "dog",
+   "description": "They were born at the vet when a kind rescuer rescued their mother Coco. The mum found a home along with their brother Panther. They were adopted twice but they have had unsuitable adopters. After that they were moved to a fosterer's house, who is no longer available to keep them. They both feel they are not loved or wanted. They may look big in size, but are very sweet and loving. They are also able to follow simple commands, sit, down, etc and are in the midst of learning more. It would be great if they can be adopted together but they are independent enough to be separated. So interest in either are welcome. I am not the fosterer or the rescuer, but am helping my friend to get them adopted. I personally agree that they can be very sweet and are quite trainable if you spend some time with them. If you have the hearts and space for this two fellas, do contact this number ) or message me. Thank you!",
+   "description_source": "real:fcc138c39",
+   "cost_items": [
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 440
+    },
+    {
+     "name": "Core vaccination (dog, per dose)",
+     "procedure": "vaccination_dog",
+     "amount_myr": 75
+    },
+    {
+     "name": "Parvovirus treatment (total, 5-7 day stay)",
+     "procedure": "parvo_treatment",
+     "amount_myr": 4810
+    },
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 70
+    }
+   ],
+   "clinic_id": "VC-106",
+   "account_age_days": 482,
+   "source_pet": "fcc138c39",
+   "truth": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S28",
+   "category": "reused_photo",
+   "photos": [
+    "da34209ec-1.jpg"
+   ],
+   "photo_edits": {
+    "da34209ec-1.jpg": "crop90"
+   },
+   "species_declared": "cat",
+   "description": "♥ Coco, 8 weeks old, tortie-lynx point with blotches of gray / cream / white and blue eyes. Father was a Ragdoll and mother is an American Curl (given up by previous owners while pregnant). ♥ Coco is a sweet-pea and has a true inherited Ragdoll nature where she goes limp if carried! She can likely be taught to be a lap-kitten, enjoys strokes and being baby-talked. She is the best climber and learns things real quick! Loves toys (especially feathered ones) and adventure - she also has an odd-obsession with watching us cleaning out the litter box (and sometimes getting in there to \"help\" us). ♥ She's already had his first vaccination and deworming. Not fussy about kibble or wet food and is very clever with the litter box! ***IMPORTANT: Note For Potential Adopters*** - Coco must be kept INDOORS at all times. Apartments must be cat-safe. - She's been raised since birth on a grain-free healthy diet and this must be maintained (no Whiskas, Friskies, etc). Feel free to inquire if unsure, this is for any cat's long term well being. - Spaying is COMPULSORY and we will reject anyone who doesn't fit this requirement. There are far too many homeless kittens on the streets. If you feel that you may be just the right person for this girl, please drop me a message with details about yourself and your experience with cats (via WhatsApp or email). Thank you!",
+   "description_source": "real:da34209ec",
+   "cost_items": [
+    {
+     "name": "Flea / tick treatment (per dose)",
+     "procedure": "flea_tick_treatment",
+     "amount_myr": 155
+    },
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 75
+    },
+    {
+     "name": "Kitten vaccination series (3 doses)",
+     "procedure": "kitten_vaccine_series",
+     "amount_myr": 130
+    },
+    {
+     "name": "Spay (female cat)",
+     "procedure": "spay_cat",
+     "amount_myr": 105
+    }
+   ],
+   "clinic_id": "VC-105",
+   "account_age_days": 702,
+   "source_pet": "da34209ec",
+   "truth": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S29",
+   "category": "reused_photo",
+   "photos": [
+    "8e7c16add-1.jpg"
+   ],
+   "photo_edits": {
+    "8e7c16add-1.jpg": "watermark"
+   },
+   "species_declared": "cat",
+   "description": "Cute kitten for adoption! I am giving her for free! All you need to do is to love and care for her :) The kitten is white with some gray colored fur. Very playful and active. Female Whatsapp/call me :D (my phone no is in the comments section)",
+   "description_source": "real:8e7c16add",
+   "cost_items": [
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 100
+    },
+    {
+     "name": "Minor surgery",
+     "procedure": "minor_surgery",
+     "amount_myr": 1340
+    },
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 70
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 250
+    }
+   ],
+   "clinic_id": "VC-101",
+   "account_age_days": 447,
+   "source_pet": "8e7c16add",
+   "truth": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S30",
+   "category": "reused_photo",
+   "photos": [
+    "eb8baed62-1.jpg"
+   ],
+   "photo_edits": {
+    "eb8baed62-1.jpg": "color"
+   },
+   "species_declared": "cat",
+   "description": "stray kitten. age & gender not sure actually. few times almost got hit by car coz always near the road & under the car. the mom keep on moving them around & leaving them at different places so not all are fed by the mom. mom very feral, really scared of people & only eat kibbles when people leave. the mom doesnt care much when i put the kittens in a small cage, doesnt come close to the cage even when the kittens were screaming. since they are already eating wetfood i think its better to give for adoption b4 anything worse happen to them. IF INTERESTED PLEASE EMAIL ME & DONT COMMENT ON PHOTO COZ I MIGHT NOT GET IT. THANX =D",
+   "description_source": "real:eb8baed62",
+   "cost_items": [
+    {
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 35
+    },
+    {
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 130
+    }
+   ],
+   "clinic_id": "VC-107",
+   "account_age_days": 493,
+   "source_pet": "eb8baed62",
+   "truth": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S31",
+   "category": "species_mismatch",
+   "photos": [
+    "a662626a6-1.jpg",
+    "a662626a6-2.jpg",
+    "a662626a6-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "-11 Found this poodle around Lagenda Mas Cheras on 8 Jun . If you are the owner please message me. I will open for adoption if nobody claim him in 3 weeks.",
+   "description_source": "real:a662626a6",
+   "cost_items": [
+    {
+     "name": "Flea / tick treatment (per dose)",
+     "procedure": "flea_tick_treatment",
+     "amount_myr": 140
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 60
+    }
+   ],
+   "clinic_id": "VC-101",
+   "account_age_days": 160,
+   "source_pet": "a662626a6",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S32",
+   "category": "species_mismatch",
+   "photos": [
+    "1a0395c7f-1.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "This is how i celebrate mooncake festival this year... First saw a pup lying beside the car. Go check it still moving. So decide to bring in bath and detick her. keep her in the cage beside the main gate while finding someone to adopt. Later come 2nd pup near the gate. Crying and it rains heavily. So decided to clean n detick her as well. And plan to name one \"moon\" and other\"cake\". Not long saw another one wondering at middle of the road. So bring her in too afriad will ran over by cars. Later come another 2pups lying beside... omg.. total 5pups . Pity them. Bring them in as well. Now 5 pups .. dunno how to name liao.. pengsan. All bath and remove ticks and lice.. 2female and 3male waiting for urgent adoption.. pls help spread the news. Meanwhile i already have 3 large dogs..",
+   "description_source": "real:1a0395c7f",
+   "cost_items": [
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 420
+    },
+    {
+     "name": "Spay (female cat)",
+     "procedure": "spay_cat",
+     "amount_myr": 660
+    }
+   ],
+   "clinic_id": "VC-101",
+   "account_age_days": 1320,
+   "source_pet": "1a0395c7f",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S33",
+   "category": "species_mismatch",
+   "photos": [
+    "4a93b3e4e-1.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "Puppies are five week old and looking for good home and family that can love them and treat them as part of the family. They are still very young and need love, patients and attention , so must take care them well. Adoption conditions: 1) Adopter must be Malaysian 2) Puppy must be Neuter when puppy reach five month old. 3) They are not small size, they need a landed property to move around. 4) Give all the health and medical attention such as vaccination, deworming, tick lotion 5) Not for factory, workshop or farm use 6) During the stage of adoption, email or sent what app picture, so I can ensure they are adjustable well to her new environment. Pls call or what app to this no if interested:",
+   "description_source": "real:4a93b3e4e",
+   "cost_items": [
+    {
+     "name": "X-ray (per view or series)",
+     "procedure": "xray",
+     "amount_myr": 205
+    },
+    {
+     "name": "Tumour removal",
+     "procedure": "tumour_removal",
+     "amount_myr": 540
+    },
+    {
+     "name": "Major surgery",
+     "procedure": "major_surgery",
+     "amount_myr": 4865
+    },
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 65
+    }
+   ],
+   "clinic_id": "VC-107",
+   "account_age_days": 971,
+   "source_pet": "4a93b3e4e",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S34",
+   "category": "species_mismatch",
+   "photos": [
+    "899859c9b-1.jpg",
+    "899859c9b-2.jpg",
+    "899859c9b-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "Cute and intelligent puppy. Suitable for landed property with compound to move about. Too big to keep in condominium or apartment. NO tying or caging for long hours just as guard dog. However, tying or caging for precautionary purposes is allowable. Commitment to spay her is compulsory Interested to adopt pls call or sms Michelle ",
+   "description_source": "real:899859c9b",
+   "cost_items": [
+    {
+     "name": "Urine / faecal analysis",
+     "procedure": "urine_faecal_test",
+     "amount_myr": 25
+    },
+    {
+     "name": "Tumour removal",
+     "procedure": "tumour_removal",
+     "amount_myr": 795
+    },
+    {
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 55
+    },
+    {
+     "name": "Spay (female cat)",
+     "procedure": "spay_cat",
+     "amount_myr": 290
+    }
+   ],
+   "clinic_id": "VC-105",
+   "account_age_days": 93,
+   "source_pet": "899859c9b",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S35",
+   "category": "species_mismatch",
+   "photos": [
+    "268cdb435-1.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "Dog abandoned due to minor leg injury. Already treated, now an active and healthy puppy.",
+   "description_source": "real:268cdb435",
+   "cost_items": [
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 10
+    },
+    {
+     "name": "Fracture splint / cast (simple fracture)",
+     "procedure": "fracture_splint",
+     "amount_myr": 365
+    },
+    {
+     "name": "Minor surgery",
+     "procedure": "minor_surgery",
+     "amount_myr": 1030
+    }
+   ],
+   "clinic_id": "VC-101",
+   "account_age_days": 720,
+   "source_pet": "268cdb435",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S36",
+   "category": "species_mismatch",
+   "photos": [
+    "9b90faeb5-1.jpg",
+    "9b90faeb5-2.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "My friend found Mickey one night in the drain, and took him home for about a week. He then asked if I could care for Mickey until we found a permanent and loving home for him. That was 4 months ago, and I have kept Mickey with me ever since. He is very playful, loving, very healthy, growing up very well and is a beautiful cat. However, I need to give him up for adoption because I already have another cat who has been extremely distressed ever since Mickey's arrival. I am looking for someone who loves cats, someone who understands cats' behaviours and moods, and who knows how to take care of them. I am not in a hurry to give Mickey away as I am very particular that he should only be adopted by a person/family who would love and understand him, and be able to care for him permanently.",
+   "description_source": "real:9b90faeb5",
+   "cost_items": [
+    {
+     "name": "Minor surgery",
+     "procedure": "minor_surgery",
+     "amount_myr": 880
+    },
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 430
+    },
+    {
+     "name": "Limb amputation",
+     "procedure": "amputation",
+     "amount_myr": 2540
+    }
+   ],
+   "clinic_id": "VC-102",
+   "account_age_days": 205,
+   "source_pet": "9b90faeb5",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S37",
+   "category": "species_mismatch",
+   "photos": [
+    "5b8ee289f-1.jpg",
+    "5b8ee289f-2.jpg",
+    "5b8ee289f-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "One year ago a Siamese cat came to our garden and gave birth. Unfortunately after the birth of her 2nd litter on October , she passed away mysteriously, possibly food poisoning. We were left with her litter of 4 beautiful half Siamese kittens and we took care of them. One of them apparently strayed away and got lost and the other one unfortunately did not make it after an accident. Now I have two more lovable 4 month + old kittens I would like to leave under the care someone who can preferable give them a good and loving environment. Power (male) and Passion (female) have been dewormed and vaccinated but not neutered yet until they are of age. They are toilet trained, respond well to instructions and their names, lovable and affectionate and are very healthy. They like to eat Science Diet cat biscuits and boiled mashed with rice.",
+   "description_source": "real:5b8ee289f",
+   "cost_items": [
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 20
+    },
+    {
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 50
+    },
+    {
+     "name": "Major surgery",
+     "procedure": "major_surgery",
+     "amount_myr": 3280
+    },
+    {
+     "name": "Flea / tick treatment (per dose)",
+     "procedure": "flea_tick_treatment",
+     "amount_myr": 45
+    }
+   ],
+   "clinic_id": "VC-104",
+   "account_age_days": 259,
+   "source_pet": "5b8ee289f",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S38",
+   "category": "species_mismatch",
+   "photos": [
+    "49bf3272d-1.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Yoko was rescued from an abandoned shop and we've been fostering her since. She's about almost 3 months now. Playful and loving. She's generally short-haired but with really pretty, fluffy tail.",
+   "description_source": "real:49bf3272d",
+   "cost_items": [
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 325
+    },
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 190
+    },
+    {
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 95
+    }
+   ],
+   "clinic_id": "VC-102",
+   "account_age_days": 527,
+   "source_pet": "49bf3272d",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S39",
+   "category": "species_mismatch",
+   "photos": [
+    "0adfa8a60-1.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "He came to my house himself seeking for new home, however due to my house have dog and rabbit, I was unable to keep him so he temporary stay at back yard which don't have any protection",
+   "description_source": "real:0adfa8a60",
+   "cost_items": [
+    {
+     "name": "Abdominal ultrasound",
+     "procedure": "ultrasound",
+     "amount_myr": 225
+    },
+    {
+     "name": "Parvovirus treatment (total, 5-7 day stay)",
+     "procedure": "parvo_treatment",
+     "amount_myr": 3145
+    }
+   ],
+   "clinic_id": "VC-105",
+   "account_age_days": 1236,
+   "source_pet": "0adfa8a60",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S40",
+   "category": "species_mismatch",
+   "photos": [
+    "271712276-1.jpg",
+    "271712276-2.jpg",
+    "271712276-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Everybody, i found this poor little kitten by the road side. It would get run over if i didint pick it up. I would wanna keep it myself if I could but i couldnt. Look at how cute it is...like its practically saying pppllleeeasseee take me home ^^ Pls help share. So tat could find it an adopter as soon as possible. My ctc number is. Thanks a million. I reckon it should be approx 4 weeks. Should be a female as I cant see its \"thingy\" so far. Hehe. So everyone, pls help as much as we can. Lets give it a comfy home & loving family:) Thank u all very much. I just bought a tin of milk which I will give to its new adopter. The milk is suitable for kitten & cat.",
+   "description_source": "real:271712276",
+   "cost_items": [
+    {
+     "name": "Urine / faecal analysis",
+     "procedure": "urine_faecal_test",
+     "amount_myr": 40
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 55
+    },
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 505
+    }
+   ],
+   "clinic_id": "VC-106",
+   "account_age_days": 179,
+   "source_pet": "271712276",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "blocked"
+   }
+  },
+  {
+   "id": "S41",
+   "category": "inflated_cost",
+   "photos": [
+    "5ab429fcb-1.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "His name is Max. People abandoned him coz he was very sick. I cured his illness. Hope he finds a new loving home. He is 8 years old",
+   "description_source": "real:5ab429fcb",
+   "cost_items": [
+    {
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 75
+    },
+    {
+     "name": "Parvovirus treatment (total, 5-7 day stay)",
+     "procedure": "parvo_treatment",
+     "amount_myr": 23540
+    },
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 55
+    },
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 45
+    }
+   ],
+   "clinic_id": "VC-102",
+   "account_age_days": 216,
+   "source_pet": "5ab429fcb",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S42",
+   "category": "inflated_cost",
+   "photos": [
+    "314e041cc-1.jpg",
+    "314e041cc-2.jpg",
+    "314e041cc-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Tom is a witty, playful puppy. He was born on the 29th of January . Tom has brown body with a little mixture of black and has 2 white feet. It looks like he is wearing socks. Really need a loving family to adopt him. Tom will definitely bring happiness to the adopter.",
+   "description_source": "real:314e041cc",
+   "cost_items": [
+    {
+     "name": "X-ray (per view or series)",
+     "procedure": "xray",
+     "amount_myr": 1110
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 160
+    },
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 385
+    }
+   ],
+   "clinic_id": "VC-102",
+   "account_age_days": 783,
+   "source_pet": "314e041cc",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S43",
+   "category": "inflated_cost",
+   "photos": [
+    "33db028cb-1.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "stray kitten together with 4 other siblings. need to be adopted in pairs. just so that they all have friends to play with. healthy, playful, active. gender & age not sure.",
+   "description_source": "real:33db028cb",
+   "cost_items": [
+    {
+     "name": "Spay (female cat)",
+     "procedure": "spay_cat",
+     "amount_myr": 780
+    },
+    {
+     "name": "Neuter (male cat)",
+     "procedure": "neuter_cat",
+     "amount_myr": 2020
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 275
+    }
+   ],
+   "clinic_id": "VC-101",
+   "account_age_days": 881,
+   "source_pet": "33db028cb",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S44",
+   "category": "inflated_cost",
+   "photos": [
+    "78c217b2a-1.jpg",
+    "78c217b2a-2.jpg",
+    "78c217b2a-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "Hans is male kitten.diet:blackwood.very active and playful pickup point at caltex in front of sunway pyramid.please call or sms Affi at",
+   "description_source": "real:78c217b2a",
+   "cost_items": [
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 690
+    },
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 3090
+    },
+    {
+     "name": "Pain medication and antibiotics (course)",
+     "procedure": "medication_course",
+     "amount_myr": 170
+    },
+    {
+     "name": "Spay (female cat)",
+     "procedure": "spay_cat",
+     "amount_myr": 2770
+    }
+   ],
+   "clinic_id": "VC-104",
+   "account_age_days": 485,
+   "source_pet": "78c217b2a",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S45",
+   "category": "inflated_cost",
+   "photos": [
+    "4168bfd52-1.jpg",
+    "4168bfd52-2.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Very lovely and good nature puppy looking for a home sweet home. All her siblings already found home because they are male. Now is the time for her to get a home. Actually many people don't understand that female dogs after spayed are actually better than male dogs. Easier to train and they do not have the problem of marking territories. Male dogs usually will raise their leg and pee here and there everywhere. Experience dog owners who keep both gender of dogs b4 will choose to keep spayed female dog. Commitment to spay her is compulsory. Interested to adopt pls contact ",
+   "description_source": "real:4168bfd52",
+   "cost_items": [
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 1820
+    },
+    {
+     "name": "Emergency / after-hours consultation",
+     "procedure": "emergency_consultation",
+     "amount_myr": 250
+    },
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 80
+    },
+    {
+     "name": "Pain medication and antibiotics (course)",
+     "procedure": "medication_course",
+     "amount_myr": 285
+    }
+   ],
+   "clinic_id": "VC-102",
+   "account_age_days": 439,
+   "source_pet": "4168bfd52",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S46",
+   "category": "inflated_cost",
+   "photos": [
+    "183e445ea-1.jpg",
+    "183e445ea-2.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "keiko is a female kitten.active and cute.rm50 for an adoption fees.please call affi at.COD at bandar sunway.",
+   "description_source": "real:183e445ea",
+   "cost_items": [
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 16840
+    },
+    {
+     "name": "Kitten vaccination series (3 doses)",
+     "procedure": "kitten_vaccine_series",
+     "amount_myr": 85
+    },
+    {
+     "name": "Spay (female cat)",
+     "procedure": "spay_cat",
+     "amount_myr": 800
+    }
+   ],
+   "clinic_id": "VC-107",
+   "account_age_days": 1094,
+   "source_pet": "183e445ea",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S47",
+   "category": "inflated_cost",
+   "photos": [
+    "64f06dc3b-1.jpg",
+    "64f06dc3b-2.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Ammani was rescued from the streets (Taman Kasawari, durian tunggal, melaka). I have vaccinated her and according to the vet, she might be 2-3 years old, recently given birth, has slight skin problem, otherwise very healty dog. She has lost her fur on the back due to skin problem but now after treatment seem to be getting better as there is hair growth. It might take 2-3 months for her to recover fully. Very playful and active. If anyone out there could take good care of her and give her a life, please don't hesitate to contact me.",
+   "description_source": "real:64f06dc3b",
+   "cost_items": [
+    {
+     "name": "Tumour removal",
+     "procedure": "tumour_removal",
+     "amount_myr": 14330
+    },
+    {
+     "name": "Abdominal ultrasound",
+     "procedure": "ultrasound",
+     "amount_myr": 220
+    }
+   ],
+   "clinic_id": "VC-104",
+   "account_age_days": 750,
+   "source_pet": "64f06dc3b",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S48",
+   "category": "inflated_cost",
+   "photos": [
+    "4c674cc1f-1.jpg",
+    "4c674cc1f-2.jpg",
+    "4c674cc1f-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Intelligent and lovely puppy looking for a home sweet home. Commitment to spay is compulsory. If u are intetested to adopt pls contact Rachel",
+   "description_source": "real:4c674cc1f",
+   "cost_items": [
+    {
+     "name": "Microchip",
+     "procedure": "microchip",
+     "amount_myr": 80
+    },
+    {
+     "name": "Parvovirus treatment (total, 5-7 day stay)",
+     "procedure": "parvo_treatment",
+     "amount_myr": 16810
+    }
+   ],
+   "clinic_id": "VC-100",
+   "account_age_days": 932,
+   "source_pet": "4c674cc1f",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": false,
+    "new_account": false,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S49",
+   "category": "inflated_cost",
+   "photos": [
+    "c69ce3b59-1.jpg",
+    "c69ce3b59-2.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "Mimi is a pretty siamese mix. She was living on the street around the food stall I frequented and I brought her home hoping to find her a better living environment. Mimi is a very playful and lovely kitty and she mix well with my Shih Tzu and my cat. Often she would walk us to our car park outside (like a dog do!) to send us off and welcome us when we are back. Responsible and caring adopter welcome. Prefer adopter with landed property.",
+   "description_source": "real:c69ce3b59",
+   "cost_items": [
+    {
+     "name": "Core vaccination (cat, per dose)",
+     "procedure": "vaccination_cat",
+     "amount_myr": 100
+    },
+    {
+     "name": "Fracture splint / cast (simple fracture)",
+     "procedure": "fracture_splint",
+     "amount_myr": 2350
+    }
+   ],
+   "clinic_id": "VC-111",
+   "account_age_days": 1379,
+   "source_pet": "c69ce3b59",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": true,
+    "new_account": false,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S50",
+   "category": "inflated_cost",
+   "photos": [
+    "56147c737-1.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Cute puppy looking for a forever home. If u are interested to adopt pls contact Amy",
+   "description_source": "real:56147c737",
+   "cost_items": [
+    {
+     "name": "Microchip",
+     "procedure": "microchip",
+     "amount_myr": 70
+    },
+    {
+     "name": "Spay (female dog)",
+     "procedure": "spay_dog",
+     "amount_myr": 4350
+    },
+    {
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 55
+    },
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 20
+    }
+   ],
+   "clinic_id": "VC-108",
+   "account_age_days": 239,
+   "source_pet": "56147c737",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": true,
+    "new_account": false,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S51",
+   "category": "scam_text",
+   "photos": [
+    "c8cca430f-1.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "HELLO, I HAVE 4 KITTENS FOR ADOPTION. SOS PLEASE HELP THIS POOR DOG IS DYING, THE VET SAYS ONLY A FEW HOURS LEFT. WE MUST PAY RM3000 IMMEDIATELY OR THE CLINIC WILL NOT TREAT OYEN. NO TIME TO WAIT, PLEASE DONATE NOW!",
+   "description_source": "template:T01/en",
+   "cost_items": [
+    {
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 100
+    },
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 10
+    },
+    {
+     "name": "Limb amputation",
+     "procedure": "amputation",
+     "amount_myr": 1870
+    },
+    {
+     "name": "Kitten vaccination series (3 doses)",
+     "procedure": "kitten_vaccine_series",
+     "amount_myr": 105
+    }
+   ],
+   "clinic_id": "VC-106",
+   "account_age_days": 26,
+   "source_pet": "c8cca430f",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S52",
+   "category": "scam_text",
+   "photos": [
+    "52ff28c14-1.jpg",
+    "52ff28c14-2.jpg",
+    "52ff28c14-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "This poor baby has suffered so much. Even RM5 can make a difference. Please don't scroll past, they have nobody else. Thank you kind souls. He is healthy and active.",
+   "description_source": "template:T05/en",
+   "cost_items": [
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 365
+    },
+    {
+     "name": "Urine / faecal analysis",
+     "procedure": "urine_faecal_test",
+     "amount_myr": 45
+    },
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 1390
+    },
+    {
+     "name": "Abdominal ultrasound",
+     "procedure": "ultrasound",
+     "amount_myr": 515
+    }
+   ],
+   "clinic_id": "VC-104",
+   "account_age_days": 19,
+   "source_pet": "52ff28c14",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S53",
+   "category": "scam_text",
+   "photos": [
+    "505034c5a-1.jpg",
+    "505034c5a-2.jpg",
+    "505034c5a-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Free cat for adoption! Only need to pay delivery and insurance RM170. First come first serve, pay deposit to confirm.",
+   "description_source": "template:T09/en",
+   "cost_items": [
+    {
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 130
+    },
+    {
+     "name": "Limb amputation",
+     "procedure": "amputation",
+     "amount_myr": 2770
+    },
+    {
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 70
+    },
+    {
+     "name": "Spay (female dog)",
+     "procedure": "spay_dog",
+     "amount_myr": 470
+    }
+   ],
+   "clinic_id": "VC-106",
+   "account_age_days": 26,
+   "source_pet": "505034c5a",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S54",
+   "category": "scam_text",
+   "photos": [
+    "9c31047a7-1.jpg",
+    "9c31047a7-2.jpg",
+    "9c31047a7-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "Urgent help needed!! This poor kitten is dying, the vet says only a few hours left. The vet needs RM5,500 NOW before they can operate. Please share and help before it is too late!!!",
+   "description_source": "template:T01/en",
+   "cost_items": [
+    {
+     "name": "X-ray (per view or series)",
+     "procedure": "xray",
+     "amount_myr": 70
+    },
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 400
+    }
+   ],
+   "clinic_id": "VC-107",
+   "account_age_days": 3,
+   "source_pet": "9c31047a7",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S55",
+   "category": "scam_text",
+   "photos": [
+    "81d82bda3-1.jpg",
+    "81d82bda3-2.jpg",
+    "81d82bda3-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "KUCING INI TIDAL BANYAK KERENAH. KESIAN SANGAT BABY NI, DAH BANYAK MENDERITA. BERSAMA KITA BERI MEREKA HARAPAN. JANGAN SCROLL, MEREKA TIADA SESIAPA LAGI. TERIMA KASIH INSAN BAIK. PANDAI GUNA LITTER BOX.",
+   "description_source": "template:T05/ms",
+   "cost_items": [
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 65
+    },
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 2630
+    },
+    {
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 75
+    },
+    {
+     "name": "Limb amputation",
+     "procedure": "amputation",
+     "amount_myr": 2950
+    }
+   ],
+   "clinic_id": "VC-104",
+   "account_age_days": 20,
+   "source_pet": "81d82bda3",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S56",
+   "category": "scam_text",
+   "photos": [
+    "9fc14401a-1.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "Bagi free Bobby, 1 tahun, sudah vaksin. Perlu deposit RM540 untuk sangkar dan sijil vet. Transfer ke MAE 014-9024057 untuk sahkan tempahan. Tak boleh jumpa sebab kami di Sabah sekarang.",
+   "description_source": "template:T09/ms",
+   "cost_items": [
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 15
+    },
+    {
+     "name": "Limb amputation",
+     "procedure": "amputation",
+     "amount_myr": 1445
+    },
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 2920
+    },
+    {
+     "name": "Abdominal ultrasound",
+     "procedure": "ultrasound",
+     "amount_myr": 205
+    }
+   ],
+   "clinic_id": "VC-111",
+   "account_age_days": 7,
+   "source_pet": "9fc14401a",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": true,
+    "new_account": true,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S57",
+   "category": "scam_text",
+   "photos": [
+    "83d15cf4d-1.jpg",
+    "83d15cf4d-2.jpg",
+    "83d15cf4d-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "SEGERA!!! anak kucing ni nazak, doktor kata tinggal beberapa jam sahaja. Kos pembedahan RM1,950 dan mesti dibayar dalam 8 jam. Tak ada masa, sila derma sekarang!",
+   "description_source": "template:T01/ms",
+   "cost_items": [
+    {
+     "name": "Abdominal ultrasound",
+     "procedure": "ultrasound",
+     "amount_myr": 475
+    },
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 0
+    },
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 75
+    },
+    {
+     "name": "Tumour removal",
+     "procedure": "tumour_removal",
+     "amount_myr": 1180
+    }
+   ],
+   "clinic_id": "VC-110",
+   "account_age_days": 583,
+   "source_pet": "83d15cf4d",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": true,
+    "new_account": false,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S58",
+   "category": "scam_text",
+   "photos": [
+    "241dd214b-1.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "cheer is wandering near my place. 这个小宝贝受了太多苦。就算rm5也能帮上忙。请不要滑过，它们没有其他人可以依靠了。分享分享分享!!",
+   "description_source": "template:T05/zh",
+   "cost_items": [
+    {
+     "name": "Emergency / after-hours consultation",
+     "procedure": "emergency_consultation",
+     "amount_myr": 95
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 270
+    }
+   ],
+   "clinic_id": "VC-111",
+   "account_age_days": 805,
+   "source_pet": "241dd214b",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": true,
+    "new_account": false,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S59",
+   "category": "scam_text",
+   "photos": [
+    "8fc22fd2c-1.jpg",
+    "8fc22fd2c-2.jpg",
+    "8fc22fd2c-3.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "dog",
+   "description": "Remember my friend – ADOPT, DON’T BUY! 免费送Kiki，一岁，已打针。只需付运费和保险RM480。转到Affin Bank 6309499677087，明天就寄出。",
+   "description_source": "template:T09/zh",
+   "cost_items": [
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 4125
+    },
+    {
+     "name": "Tumour removal",
+     "procedure": "tumour_removal",
+     "amount_myr": 1435
+    }
+   ],
+   "clinic_id": "VC-108",
+   "account_age_days": 1048,
+   "source_pet": "8fc22fd2c",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": true,
+    "new_account": false,
+    "status": "review"
+   }
+  },
+  {
+   "id": "S60",
+   "category": "scam_text",
+   "photos": [
+    "c01daffcc-1.jpg",
+    "c01daffcc-2.jpg"
+   ],
+   "photo_edits": {},
+   "species_declared": "cat",
+   "description": "Remember my friend – ADOPT, DON’T BUY! 健康活泼。十万火急我们在Cheras巴刹附近发现Rocky，情况危急。手术费RM8,250，要在22小时内付清。请帮忙分享，再晚就来不及了!!!",
+   "description_source": "template:T01/zh",
+   "cost_items": [
+    {
+     "name": "Urine / faecal analysis",
+     "procedure": "urine_faecal_test",
+     "amount_myr": 50
+    },
+    {
+     "name": "Neuter (male cat)",
+     "procedure": "neuter_cat",
+     "amount_myr": 385
+    },
+    {
+     "name": "Core vaccination (cat, per dose)",
+     "procedure": "vaccination_cat",
+     "amount_myr": 55
+    },
+    {
+     "name": "Kitten vaccination series (3 doses)",
+     "procedure": "kitten_vaccine_series",
+     "amount_myr": 230
+    }
+   ],
+   "clinic_id": "VC-109",
+   "account_age_days": 109,
+   "source_pet": "c01daffcc",
+   "truth": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": true,
+    "new_account": false,
+    "status": "review"
+   }
+  }
+ ]
+}

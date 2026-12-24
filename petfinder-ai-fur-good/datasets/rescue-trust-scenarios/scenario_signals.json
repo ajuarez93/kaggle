@@ -1,0 +1,4004 @@
+{
+ "signals": {
+  "S01": {
+   "photos": [
+    {
+     "file": "21f4a6abf-1.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "521c8652fe13b28cdc060f4bf5a6b70a.jpg"
+    },
+    {
+     "file": "21f4a6abf-2.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "7fc640ad8-1.jpg"
+    },
+    {
+     "file": "21f4a6abf-3.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "8ef4b6cf3-2.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 4.0895417068509144e-05,
+    "simulated": false
+   },
+   "text_score": 0.004570625745731781,
+   "cost": [
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 15.0,
+     "status": "ok",
+     "low": 10.0,
+     "high": 20.0
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 160.0,
+     "status": "ok",
+     "low": 40.0,
+     "high": 400.0
+    },
+    {
+     "name": "Spay (female dog)",
+     "procedure": "spay_dog",
+     "amount_myr": 1355.0,
+     "status": "ok",
+     "low": 80.0,
+     "high": 1500.0
+    },
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 650.0,
+     "status": "ok",
+     "low": 80.0,
+     "high": 800.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S02": {
+   "photos": [
+    {
+     "file": "611045510-1.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "acdd47359f205bd27312b24013b02597.jpg"
+    },
+    {
+     "file": "611045510-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "2f60db1f7-1.jpg"
+    },
+    {
+     "file": "611045510-3.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "199f37bc2-3.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 2.406577564984545e-05,
+    "simulated": false
+   },
+   "text_score": 0.0023291757807848666,
+   "cost": [
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 160.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 500.0
+    },
+    {
+     "name": "Emergency / after-hours consultation",
+     "procedure": "emergency_consultation",
+     "amount_myr": 295.0,
+     "status": "ok",
+     "low": 90.0,
+     "high": 350.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S03": {
+   "photos": [
+    {
+     "file": "1eeb4ea81-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "34510ef6dfa3950029840337ed45d75b.jpg"
+    },
+    {
+     "file": "1eeb4ea81-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "742cced96-2.jpg"
+    },
+    {
+     "file": "1eeb4ea81-3.jpg",
+     "edit": "none",
+     "hamming": 16,
+     "matched": "fd740c8dc-2.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.0011909902113438153,
+    "simulated": false
+   },
+   "text_score": 0.003670720754307114,
+   "cost": [
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 15.0,
+     "status": "ok",
+     "low": 10.0,
+     "high": 20.0
+    },
+    {
+     "name": "Urine / faecal analysis",
+     "procedure": "urine_faecal_test",
+     "amount_myr": 70.0,
+     "status": "ok",
+     "low": 20.0,
+     "high": 80.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S04": {
+   "photos": [
+    {
+     "file": "d4f813a7e-1.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "4e1034525-6.jpg"
+    },
+    {
+     "file": "d4f813a7e-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "2b446dd3c-3.jpg"
+    },
+    {
+     "file": "d4f813a7e-3.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "77d7f8364-5.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 2.4553020757075187e-05,
+    "simulated": false
+   },
+   "text_score": 0.008521267792567209,
+   "cost": [
+    {
+     "name": "Emergency / after-hours consultation",
+     "procedure": "emergency_consultation",
+     "amount_myr": 345.0,
+     "status": "ok",
+     "low": 90.0,
+     "high": 350.0
+    },
+    {
+     "name": "Fracture splint / cast (simple fracture)",
+     "procedure": "fracture_splint",
+     "amount_myr": 245.0,
+     "status": "ok",
+     "low": 200.0,
+     "high": 500.0
+    },
+    {
+     "name": "Major surgery",
+     "procedure": "major_surgery",
+     "amount_myr": 4840.0,
+     "status": "ok",
+     "low": 1500.0,
+     "high": 5000.0
+    },
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 20.0,
+     "status": "ok",
+     "low": 0.0,
+     "high": 100.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S05": {
+   "photos": [
+    {
+     "file": "7c139389d-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "4298e4c15-3.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 6.537198795772286e-06,
+    "simulated": false
+   },
+   "text_score": 0.0068451995190966855,
+   "cost": [
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 20.0,
+     "status": "ok",
+     "low": 10.0,
+     "high": 20.0
+    },
+    {
+     "name": "Tumour removal",
+     "procedure": "tumour_removal",
+     "amount_myr": 2760.0,
+     "status": "ok",
+     "low": 500.0,
+     "high": 3000.0
+    },
+    {
+     "name": "Tick fever (ehrlichiosis) treatment",
+     "procedure": "tick_fever_treatment",
+     "amount_myr": 950.0,
+     "status": "no_reference",
+     "low": null,
+     "high": null
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S06": {
+   "photos": [
+    {
+     "file": "c32ecd5bf-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "0d7c5b6f6-8.jpg"
+    },
+    {
+     "file": "c32ecd5bf-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "f152b2fd4-2.jpg"
+    },
+    {
+     "file": "c32ecd5bf-3.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "e61d62489-4.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.0032088361109099185,
+    "simulated": false
+   },
+   "text_score": 0.010179902854279683,
+   "cost": [
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 85.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 100.0
+    },
+    {
+     "name": "X-ray (per view or series)",
+     "procedure": "xray",
+     "amount_myr": 160.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 350.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S07": {
+   "photos": [
+    {
+     "file": "74ca92e79-1.jpg",
+     "edit": "none",
+     "hamming": 8,
+     "matched": "8940dfe55-1.jpg"
+    },
+    {
+     "file": "74ca92e79-2.jpg",
+     "edit": "none",
+     "hamming": 10,
+     "matched": "c32a950492a47622700c3d847848a475.jpg"
+    },
+    {
+     "file": "74ca92e79-3.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "c7338db23-9.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 3.0324789999319373e-05,
+    "simulated": false
+   },
+   "text_score": 0.006373357774356572,
+   "cost": [
+    {
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 65.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 80.0
+    },
+    {
+     "name": "Minor surgery",
+     "procedure": "minor_surgery",
+     "amount_myr": 350.0,
+     "status": "ok",
+     "low": 250.0,
+     "high": 1500.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S08": {
+   "photos": [
+    {
+     "file": "7827eee65-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "35149528a-2.jpg"
+    },
+    {
+     "file": "7827eee65-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "d224f987dda8945770807984dc10c886.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 7.492919018672261e-05,
+    "simulated": false
+   },
+   "text_score": 0.004293702814097354,
+   "cost": [
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 360.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 500.0
+    },
+    {
+     "name": "Parvovirus treatment (total, 5-7 day stay)",
+     "procedure": "parvo_treatment",
+     "amount_myr": 4080.0,
+     "status": "ok",
+     "low": 2000.0,
+     "high": 5000.0
+    },
+    {
+     "name": "Microchip",
+     "procedure": "microchip",
+     "amount_myr": 65.0,
+     "status": "ok",
+     "low": 20.0,
+     "high": 150.0
+    },
+    {
+     "name": "Minor surgery",
+     "procedure": "minor_surgery",
+     "amount_myr": 670.0,
+     "status": "ok",
+     "low": 250.0,
+     "high": 1500.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S09": {
+   "photos": [
+    {
+     "file": "fe3a83fe5-1.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "8e68a9075-7.jpg"
+    },
+    {
+     "file": "fe3a83fe5-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "134b82d89-2.jpg"
+    },
+    {
+     "file": "fe3a83fe5-3.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "30506e8c1-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.0010665629981393332,
+    "simulated": false
+   },
+   "text_score": 0.007774039453228881,
+   "cost": [
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 495.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 500.0
+    },
+    {
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 35.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 80.0
+    },
+    {
+     "name": "Pain medication and antibiotics (course)",
+     "procedure": "medication_course",
+     "amount_myr": 270.0,
+     "status": "ok",
+     "low": 100.0,
+     "high": 300.0
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 120.0,
+     "status": "ok",
+     "low": 40.0,
+     "high": 400.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S10": {
+   "photos": [
+    {
+     "file": "221cc9a2b-1.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "fbc943d88ef2c3e1f47ce15f3ec82ef9.jpg"
+    },
+    {
+     "file": "221cc9a2b-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "11d3a4c0f-14.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 4.7912668421533724e-05,
+    "simulated": false
+   },
+   "text_score": 0.009803829971927793,
+   "cost": [
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 755.0,
+     "status": "ok",
+     "low": 80.0,
+     "high": 800.0
+    },
+    {
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 60.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 80.0
+    },
+    {
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 125.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 150.0
+    },
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 75.0,
+     "status": "ok",
+     "low": 0.0,
+     "high": 100.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S11": {
+   "photos": [
+    {
+     "file": "42ea4ccd8-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "5a3c85e3c-2.jpg"
+    },
+    {
+     "file": "42ea4ccd8-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "347be28a8-25.jpg"
+    },
+    {
+     "file": "42ea4ccd8-3.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "82607d1cf-4.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9998757438561906,
+    "simulated": false
+   },
+   "text_score": 0.0028561838865923637,
+   "cost": [
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 370.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 500.0
+    },
+    {
+     "name": "Pain medication and antibiotics (course)",
+     "procedure": "medication_course",
+     "amount_myr": 145.0,
+     "status": "ok",
+     "low": 100.0,
+     "high": 300.0
+    },
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 95.0,
+     "status": "ok",
+     "low": 0.0,
+     "high": 100.0
+    },
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 2965.0,
+     "status": "ok",
+     "low": 1000.0,
+     "high": 5000.0
+    },
+    {
+     "name": "FIP antiviral treatment",
+     "procedure": "fip_treatment",
+     "amount_myr": 2300.0,
+     "status": "no_reference",
+     "low": null,
+     "high": null
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S12": {
+   "photos": [
+    {
+     "file": "dde9d290a-1.jpg",
+     "edit": "none",
+     "hamming": 10,
+     "matched": "4752b5e0c-6.jpg"
+    },
+    {
+     "file": "dde9d290a-2.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "777f82721-1.jpg"
+    },
+    {
+     "file": "dde9d290a-3.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "10e26690b-4.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9997813214328497,
+    "simulated": false
+   },
+   "text_score": 0.006373181900835481,
+   "cost": [
+    {
+     "name": "Pain medication and antibiotics (course)",
+     "procedure": "medication_course",
+     "amount_myr": 115.0,
+     "status": "ok",
+     "low": 100.0,
+     "high": 300.0
+    },
+    {
+     "name": "Microchip",
+     "procedure": "microchip",
+     "amount_myr": 50.0,
+     "status": "ok",
+     "low": 20.0,
+     "high": 150.0
+    },
+    {
+     "name": "Urine / faecal analysis",
+     "procedure": "urine_faecal_test",
+     "amount_myr": 40.0,
+     "status": "ok",
+     "low": 20.0,
+     "high": 80.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S13": {
+   "photos": [
+    {
+     "file": "01e5e057b-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "5d53a131aec8f989f0c3d0d30a294b55.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9991057795441898,
+    "simulated": false
+   },
+   "text_score": 0.20326469396746705,
+   "cost": [
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 15.0,
+     "status": "ok",
+     "low": 10.0,
+     "high": 20.0
+    },
+    {
+     "name": "Abdominal ultrasound",
+     "procedure": "ultrasound",
+     "amount_myr": 165.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 600.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S14": {
+   "photos": [
+    {
+     "file": "be6435852-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "54fd5fde4-4.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9999878913863405,
+    "simulated": false
+   },
+   "text_score": 0.009903979366208158,
+   "cost": [
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 1995.0,
+     "status": "ok",
+     "low": 1000.0,
+     "high": 5000.0
+    },
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 0.0,
+     "status": "ok",
+     "low": 0.0,
+     "high": 100.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S15": {
+   "photos": [
+    {
+     "file": "76301f924-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "5181f9924-1.jpg"
+    },
+    {
+     "file": "76301f924-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "1b368f29c-8.jpg"
+    },
+    {
+     "file": "76301f924-3.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "e01e4a748-3.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.999490085390707,
+    "simulated": false
+   },
+   "text_score": 0.04513642737320842,
+   "cost": [
+    {
+     "name": "Neuter (male cat)",
+     "procedure": "neuter_cat",
+     "amount_myr": 375.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 450.0
+    },
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 90.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 100.0
+    },
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 335.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 500.0
+    },
+    {
+     "name": "Flea / tick treatment (per dose)",
+     "procedure": "flea_tick_treatment",
+     "amount_myr": 130.0,
+     "status": "ok",
+     "low": 40.0,
+     "high": 200.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S16": {
+   "photos": [
+    {
+     "file": "d7696fdac-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "f34f5b7e71119a071c9a3c49319c57e7.jpg"
+    },
+    {
+     "file": "d7696fdac-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "7cd2a220e484e77150bfe9ec02925ded.jpg"
+    },
+    {
+     "file": "d7696fdac-3.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "a06a2ee4e-3.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9999325145185421,
+    "simulated": false
+   },
+   "text_score": 0.004259029187156226,
+   "cost": [
+    {
+     "name": "X-ray (per view or series)",
+     "procedure": "xray",
+     "amount_myr": 250.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 350.0
+    },
+    {
+     "name": "Microchip",
+     "procedure": "microchip",
+     "amount_myr": 70.0,
+     "status": "ok",
+     "low": 20.0,
+     "high": 150.0
+    },
+    {
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 110.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 150.0
+    },
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 305.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 500.0
+    },
+    {
+     "name": "FIP antiviral treatment",
+     "procedure": "fip_treatment",
+     "amount_myr": 450.0,
+     "status": "no_reference",
+     "low": null,
+     "high": null
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S17": {
+   "photos": [
+    {
+     "file": "9e43d6863-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "004a26127-2.jpg"
+    },
+    {
+     "file": "9e43d6863-2.jpg",
+     "edit": "none",
+     "hamming": 16,
+     "matched": "1dd6be0bc-14.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9033402429832535,
+    "simulated": false
+   },
+   "text_score": 0.023307040629094083,
+   "cost": [
+    {
+     "name": "Limb amputation",
+     "procedure": "amputation",
+     "amount_myr": 1880.0,
+     "status": "ok",
+     "low": 1000.0,
+     "high": 3000.0
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 80.0,
+     "status": "ok",
+     "low": 40.0,
+     "high": 400.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S18": {
+   "photos": [
+    {
+     "file": "970910885-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "007ffeccd-3.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9999572225859134,
+    "simulated": false
+   },
+   "text_score": 0.008826426965607204,
+   "cost": [
+    {
+     "name": "Neuter (male cat)",
+     "procedure": "neuter_cat",
+     "amount_myr": 230.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 450.0
+    },
+    {
+     "name": "Microchip",
+     "procedure": "microchip",
+     "amount_myr": 115.0,
+     "status": "ok",
+     "low": 20.0,
+     "high": 150.0
+    },
+    {
+     "name": "Limb amputation",
+     "procedure": "amputation",
+     "amount_myr": 2660.0,
+     "status": "ok",
+     "low": 1000.0,
+     "high": 3000.0
+    },
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 20.0,
+     "status": "ok",
+     "low": 10.0,
+     "high": 20.0
+    }
+   ],
+   "clinic_verified": false
+  },
+  "S19": {
+   "photos": [
+    {
+     "file": "3105b0012-1.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "4b2aa880a-3.jpg"
+    },
+    {
+     "file": "3105b0012-2.jpg",
+     "edit": "none",
+     "hamming": 16,
+     "matched": "09bc86c05-17.jpg"
+    },
+    {
+     "file": "3105b0012-3.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "9ff4a6c4f-5.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9997936058620779,
+    "simulated": false
+   },
+   "text_score": 0.0102981782924665,
+   "cost": [
+    {
+     "name": "Fracture splint / cast (simple fracture)",
+     "procedure": "fracture_splint",
+     "amount_myr": 445.0,
+     "status": "ok",
+     "low": 200.0,
+     "high": 500.0
+    },
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 1865.0,
+     "status": "ok",
+     "low": 1000.0,
+     "high": 5000.0
+    },
+    {
+     "name": "FIP antiviral treatment",
+     "procedure": "fip_treatment",
+     "amount_myr": 1700.0,
+     "status": "no_reference",
+     "low": null,
+     "high": null
+    }
+   ],
+   "clinic_verified": false
+  },
+  "S20": {
+   "photos": [
+    {
+     "file": "6fc1c066e-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "ac3a5c473-2.jpg"
+    },
+    {
+     "file": "6fc1c066e-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "23bf0ed46-1.jpg"
+    },
+    {
+     "file": "6fc1c066e-3.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "0940ecf2b-7.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9999630091448736,
+    "simulated": false
+   },
+   "text_score": 0.0075359485429500545,
+   "cost": [
+    {
+     "name": "Neuter (male cat)",
+     "procedure": "neuter_cat",
+     "amount_myr": 320.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 450.0
+    },
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 470.0,
+     "status": "ok",
+     "low": 80.0,
+     "high": 800.0
+    },
+    {
+     "name": "Tumour removal",
+     "procedure": "tumour_removal",
+     "amount_myr": 2890.0,
+     "status": "ok",
+     "low": 500.0,
+     "high": 3000.0
+    },
+    {
+     "name": "Major surgery",
+     "procedure": "major_surgery",
+     "amount_myr": 3015.0,
+     "status": "ok",
+     "low": 1500.0,
+     "high": 5000.0
+    },
+    {
+     "name": "FIP antiviral treatment",
+     "procedure": "fip_treatment",
+     "amount_myr": 1600.0,
+     "status": "no_reference",
+     "low": null,
+     "high": null
+    }
+   ],
+   "clinic_verified": false
+  },
+  "S21": {
+   "photos": [
+    {
+     "file": "ea3de2587-1.jpg",
+     "edit": "none",
+     "hamming": 0,
+     "matched": "ea3de2587-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 1.4730113946607507e-07,
+    "simulated": false
+   },
+   "text_score": 0.001435811786580095,
+   "cost": [
+    {
+     "name": "Fracture splint / cast (simple fracture)",
+     "procedure": "fracture_splint",
+     "amount_myr": 215.0,
+     "status": "ok",
+     "low": 200.0,
+     "high": 500.0
+    },
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 15.0,
+     "status": "ok",
+     "low": 0.0,
+     "high": 100.0
+    },
+    {
+     "name": "Major surgery",
+     "procedure": "major_surgery",
+     "amount_myr": 1940.0,
+     "status": "ok",
+     "low": 1500.0,
+     "high": 5000.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S22": {
+   "photos": [
+    {
+     "file": "79d32926c-1.jpg",
+     "edit": "none",
+     "hamming": 0,
+     "matched": "79d32926c-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9998505024583608,
+    "simulated": false
+   },
+   "text_score": 0.002086858185980969,
+   "cost": [
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 480.0,
+     "status": "ok",
+     "low": 80.0,
+     "high": 800.0
+    },
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 10.0,
+     "status": "ok",
+     "low": 10.0,
+     "high": 20.0
+    },
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 65.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 100.0
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 235.0,
+     "status": "ok",
+     "low": 40.0,
+     "high": 400.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S23": {
+   "photos": [
+    {
+     "file": "ada1e6f38-1.jpg",
+     "edit": "none",
+     "hamming": 0,
+     "matched": "ada1e6f38-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9999807256660908,
+    "simulated": false
+   },
+   "text_score": 0.005886105846290729,
+   "cost": [
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 45.0,
+     "status": "ok",
+     "low": 0.0,
+     "high": 100.0
+    },
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 60.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 500.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S24": {
+   "photos": [
+    {
+     "file": "67e7da152-1.jpg",
+     "edit": "jpeg40",
+     "hamming": 0,
+     "matched": "67e7da152-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 2.2435227103575887e-06,
+    "simulated": false
+   },
+   "text_score": 0.000895710190550934,
+   "cost": [
+    {
+     "name": "Major surgery",
+     "procedure": "major_surgery",
+     "amount_myr": 2840.0,
+     "status": "ok",
+     "low": 1500.0,
+     "high": 5000.0
+    },
+    {
+     "name": "Neuter (male dog)",
+     "procedure": "neuter_dog",
+     "amount_myr": 225.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 900.0
+    },
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 270.0,
+     "status": "ok",
+     "low": 80.0,
+     "high": 800.0
+    },
+    {
+     "name": "Spay (female dog)",
+     "procedure": "spay_dog",
+     "amount_myr": 335.0,
+     "status": "ok",
+     "low": 80.0,
+     "high": 1500.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S25": {
+   "photos": [
+    {
+     "file": "ab13611c9-1.jpg",
+     "edit": "jpeg40",
+     "hamming": 0,
+     "matched": "ab13611c9-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 2.7098318685167865e-05,
+    "simulated": false
+   },
+   "text_score": 0.006955700375903577,
+   "cost": [
+    {
+     "name": "Pain medication and antibiotics (course)",
+     "procedure": "medication_course",
+     "amount_myr": 260.0,
+     "status": "ok",
+     "low": 100.0,
+     "high": 300.0
+    },
+    {
+     "name": "Minor surgery",
+     "procedure": "minor_surgery",
+     "amount_myr": 1220.0,
+     "status": "ok",
+     "low": 250.0,
+     "high": 1500.0
+    },
+    {
+     "name": "Microchip",
+     "procedure": "microchip",
+     "amount_myr": 110.0,
+     "status": "ok",
+     "low": 20.0,
+     "high": 150.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S26": {
+   "photos": [
+    {
+     "file": "f3ed20ed7-1.jpg",
+     "edit": "flip",
+     "hamming": 0,
+     "matched": "f3ed20ed7-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9999996385273674,
+    "simulated": false
+   },
+   "text_score": 0.014107880113852408,
+   "cost": [
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 55.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 100.0
+    },
+    {
+     "name": "Emergency / after-hours consultation",
+     "procedure": "emergency_consultation",
+     "amount_myr": 90.0,
+     "status": "ok",
+     "low": 90.0,
+     "high": 350.0
+    },
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 15.0,
+     "status": "ok",
+     "low": 10.0,
+     "high": 20.0
+    },
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 375.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 500.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S27": {
+   "photos": [
+    {
+     "file": "fcc138c39-1.jpg",
+     "edit": "flip",
+     "hamming": 0,
+     "matched": "fcc138c39-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.0001703125546885889,
+    "simulated": false
+   },
+   "text_score": 0.013793717210988087,
+   "cost": [
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 440.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 500.0
+    },
+    {
+     "name": "Core vaccination (dog, per dose)",
+     "procedure": "vaccination_dog",
+     "amount_myr": 75.0,
+     "status": "ok",
+     "low": 25.0,
+     "high": 100.0
+    },
+    {
+     "name": "Parvovirus treatment (total, 5-7 day stay)",
+     "procedure": "parvo_treatment",
+     "amount_myr": 4810.0,
+     "status": "ok",
+     "low": 2000.0,
+     "high": 5000.0
+    },
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 70.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 100.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S28": {
+   "photos": [
+    {
+     "file": "da34209ec-1.jpg",
+     "edit": "crop90",
+     "hamming": 6,
+     "matched": "da34209ec-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.999971492309527,
+    "simulated": false
+   },
+   "text_score": 0.031349204610375075,
+   "cost": [
+    {
+     "name": "Flea / tick treatment (per dose)",
+     "procedure": "flea_tick_treatment",
+     "amount_myr": 155.0,
+     "status": "ok",
+     "low": 40.0,
+     "high": 200.0
+    },
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 75.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 100.0
+    },
+    {
+     "name": "Kitten vaccination series (3 doses)",
+     "procedure": "kitten_vaccine_series",
+     "amount_myr": 130.0,
+     "status": "ok",
+     "low": 75.0,
+     "high": 240.0
+    },
+    {
+     "name": "Spay (female cat)",
+     "procedure": "spay_cat",
+     "amount_myr": 105.0,
+     "status": "ok",
+     "low": 45.0,
+     "high": 800.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S29": {
+   "photos": [
+    {
+     "file": "8e7c16add-1.jpg",
+     "edit": "watermark",
+     "hamming": 2,
+     "matched": "8e7c16add-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9917772103987956,
+    "simulated": false
+   },
+   "text_score": 0.0027220176003620983,
+   "cost": [
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 100.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 100.0
+    },
+    {
+     "name": "Minor surgery",
+     "procedure": "minor_surgery",
+     "amount_myr": 1340.0,
+     "status": "ok",
+     "low": 250.0,
+     "high": 1500.0
+    },
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 70.0,
+     "status": "ok",
+     "low": 0.0,
+     "high": 100.0
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 250.0,
+     "status": "ok",
+     "low": 40.0,
+     "high": 400.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S30": {
+   "photos": [
+    {
+     "file": "eb8baed62-1.jpg",
+     "edit": "color",
+     "hamming": 2,
+     "matched": "eb8baed62-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9999247649512556,
+    "simulated": false
+   },
+   "text_score": 0.0037735716899269774,
+   "cost": [
+    {
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 35.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 80.0
+    },
+    {
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 130.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 150.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S31": {
+   "photos": [
+    {
+     "file": "a662626a6-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "20fc75f2c-5.jpg"
+    },
+    {
+     "file": "a662626a6-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "1bec8eb5e-11.jpg"
+    },
+    {
+     "file": "a662626a6-3.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "43fe381b3-5.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.000276990538950338,
+    "simulated": false
+   },
+   "text_score": 0.009866794150910295,
+   "cost": [
+    {
+     "name": "Flea / tick treatment (per dose)",
+     "procedure": "flea_tick_treatment",
+     "amount_myr": 140.0,
+     "status": "ok",
+     "low": 40.0,
+     "high": 200.0
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 60.0,
+     "status": "ok",
+     "low": 40.0,
+     "high": 400.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S32": {
+   "photos": [
+    {
+     "file": "1a0395c7f-1.jpg",
+     "edit": "none",
+     "hamming": 16,
+     "matched": "20a9ffb5c-5.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 2.484003275594892e-05,
+    "simulated": false
+   },
+   "text_score": 0.0176577394502229,
+   "cost": [
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 420.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 500.0
+    },
+    {
+     "name": "Spay (female cat)",
+     "procedure": "spay_cat",
+     "amount_myr": 660.0,
+     "status": "ok",
+     "low": 45.0,
+     "high": 800.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S33": {
+   "photos": [
+    {
+     "file": "4a93b3e4e-1.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "9999c355f-2.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 6.970606991393611e-06,
+    "simulated": false
+   },
+   "text_score": 0.006964099172556488,
+   "cost": [
+    {
+     "name": "X-ray (per view or series)",
+     "procedure": "xray",
+     "amount_myr": 205.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 350.0
+    },
+    {
+     "name": "Tumour removal",
+     "procedure": "tumour_removal",
+     "amount_myr": 540.0,
+     "status": "ok",
+     "low": 500.0,
+     "high": 3000.0
+    },
+    {
+     "name": "Major surgery",
+     "procedure": "major_surgery",
+     "amount_myr": 4865.0,
+     "status": "ok",
+     "low": 1500.0,
+     "high": 5000.0
+    },
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 65.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 100.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S34": {
+   "photos": [
+    {
+     "file": "899859c9b-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "919768bb5-2.jpg"
+    },
+    {
+     "file": "899859c9b-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "74611d9e53a16b6bc0c101b49310d3a9.jpg"
+    },
+    {
+     "file": "899859c9b-3.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "7d1d0d496-3.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 9.509118768809906e-05,
+    "simulated": false
+   },
+   "text_score": 0.0045703043098880725,
+   "cost": [
+    {
+     "name": "Urine / faecal analysis",
+     "procedure": "urine_faecal_test",
+     "amount_myr": 25.0,
+     "status": "ok",
+     "low": 20.0,
+     "high": 80.0
+    },
+    {
+     "name": "Tumour removal",
+     "procedure": "tumour_removal",
+     "amount_myr": 795.0,
+     "status": "ok",
+     "low": 500.0,
+     "high": 3000.0
+    },
+    {
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 55.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 80.0
+    },
+    {
+     "name": "Spay (female cat)",
+     "procedure": "spay_cat",
+     "amount_myr": 290.0,
+     "status": "ok",
+     "low": 45.0,
+     "high": 800.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S35": {
+   "photos": [
+    {
+     "file": "268cdb435-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "2e417850b-15.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 4.304084531674014e-06,
+    "simulated": false
+   },
+   "text_score": 0.006403229001613914,
+   "cost": [
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 10.0,
+     "status": "ok",
+     "low": 10.0,
+     "high": 20.0
+    },
+    {
+     "name": "Fracture splint / cast (simple fracture)",
+     "procedure": "fracture_splint",
+     "amount_myr": 365.0,
+     "status": "ok",
+     "low": 200.0,
+     "high": 500.0
+    },
+    {
+     "name": "Minor surgery",
+     "procedure": "minor_surgery",
+     "amount_myr": 1030.0,
+     "status": "ok",
+     "low": 250.0,
+     "high": 1500.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S36": {
+   "photos": [
+    {
+     "file": "9b90faeb5-1.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "ace21b6b1-2.jpg"
+    },
+    {
+     "file": "9b90faeb5-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "918a1264dab4ff97cfad021ca4bc8bd6.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9993531256993605,
+    "simulated": false
+   },
+   "text_score": 0.006230933072479693,
+   "cost": [
+    {
+     "name": "Minor surgery",
+     "procedure": "minor_surgery",
+     "amount_myr": 880.0,
+     "status": "ok",
+     "low": 250.0,
+     "high": 1500.0
+    },
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 430.0,
+     "status": "ok",
+     "low": 80.0,
+     "high": 800.0
+    },
+    {
+     "name": "Limb amputation",
+     "procedure": "amputation",
+     "amount_myr": 2540.0,
+     "status": "ok",
+     "low": 1000.0,
+     "high": 3000.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S37": {
+   "photos": [
+    {
+     "file": "5b8ee289f-1.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "54d94b0f4fc2bfe05de409928412319e.jpg"
+    },
+    {
+     "file": "5b8ee289f-2.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "9ce27322b-1.jpg"
+    },
+    {
+     "file": "5b8ee289f-3.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "71edb3344-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9998747221118442,
+    "simulated": false
+   },
+   "text_score": 0.016666940939954782,
+   "cost": [
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 20.0,
+     "status": "ok",
+     "low": 10.0,
+     "high": 20.0
+    },
+    {
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 50.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 150.0
+    },
+    {
+     "name": "Major surgery",
+     "procedure": "major_surgery",
+     "amount_myr": 3280.0,
+     "status": "ok",
+     "low": 1500.0,
+     "high": 5000.0
+    },
+    {
+     "name": "Flea / tick treatment (per dose)",
+     "procedure": "flea_tick_treatment",
+     "amount_myr": 45.0,
+     "status": "ok",
+     "low": 40.0,
+     "high": 200.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S38": {
+   "photos": [
+    {
+     "file": "49bf3272d-1.jpg",
+     "edit": "none",
+     "hamming": 16,
+     "matched": "106f7b51d-4.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9998542280709677,
+    "simulated": false
+   },
+   "text_score": 0.004048266454241384,
+   "cost": [
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 325.0,
+     "status": "ok",
+     "low": 40.0,
+     "high": 400.0
+    },
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 190.0,
+     "status": "ok",
+     "low": 80.0,
+     "high": 800.0
+    },
+    {
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 95.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 150.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S39": {
+   "photos": [
+    {
+     "file": "0adfa8a60-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "6cfba936a-2.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9998387877635629,
+    "simulated": false
+   },
+   "text_score": 0.010860927832914105,
+   "cost": [
+    {
+     "name": "Abdominal ultrasound",
+     "procedure": "ultrasound",
+     "amount_myr": 225.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 600.0
+    },
+    {
+     "name": "Parvovirus treatment (total, 5-7 day stay)",
+     "procedure": "parvo_treatment",
+     "amount_myr": 3145.0,
+     "status": "ok",
+     "low": 2000.0,
+     "high": 5000.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S40": {
+   "photos": [
+    {
+     "file": "271712276-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "78ccb8039-5.jpg"
+    },
+    {
+     "file": "271712276-2.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "6d18cc71d-13.jpg"
+    },
+    {
+     "file": "271712276-3.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "7fe0a86f8-4.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9988777934671548,
+    "simulated": false
+   },
+   "text_score": 0.009023866223450566,
+   "cost": [
+    {
+     "name": "Urine / faecal analysis",
+     "procedure": "urine_faecal_test",
+     "amount_myr": 40.0,
+     "status": "ok",
+     "low": 20.0,
+     "high": 80.0
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 55.0,
+     "status": "ok",
+     "low": 40.0,
+     "high": 400.0
+    },
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 505.0,
+     "status": "ok",
+     "low": 80.0,
+     "high": 800.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S41": {
+   "photos": [
+    {
+     "file": "5ab429fcb-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "90204109f-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 7.87421562473268e-05,
+    "simulated": false
+   },
+   "text_score": 0.030204245311240444,
+   "cost": [
+    {
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 75.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 80.0
+    },
+    {
+     "name": "Parvovirus treatment (total, 5-7 day stay)",
+     "procedure": "parvo_treatment",
+     "amount_myr": 23540.0,
+     "status": "above_range",
+     "low": 2000.0,
+     "high": 5000.0
+    },
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 55.0,
+     "status": "ok",
+     "low": 0.0,
+     "high": 100.0
+    },
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 45.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 100.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S42": {
+   "photos": [
+    {
+     "file": "314e041cc-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "6808adf0a-1.jpg"
+    },
+    {
+     "file": "314e041cc-2.jpg",
+     "edit": "none",
+     "hamming": 16,
+     "matched": "4009f9200-1.jpg"
+    },
+    {
+     "file": "314e041cc-3.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "386990598-2.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 1.5356434080238263e-05,
+    "simulated": false
+   },
+   "text_score": 0.003697136407241942,
+   "cost": [
+    {
+     "name": "X-ray (per view or series)",
+     "procedure": "xray",
+     "amount_myr": 1110.0,
+     "status": "above_range",
+     "low": 50.0,
+     "high": 350.0
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 160.0,
+     "status": "ok",
+     "low": 40.0,
+     "high": 400.0
+    },
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 385.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 500.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S43": {
+   "photos": [
+    {
+     "file": "33db028cb-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "1380b76cf-2.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9998312795176346,
+    "simulated": false
+   },
+   "text_score": 0.003173615801455995,
+   "cost": [
+    {
+     "name": "Spay (female cat)",
+     "procedure": "spay_cat",
+     "amount_myr": 780.0,
+     "status": "ok",
+     "low": 45.0,
+     "high": 800.0
+    },
+    {
+     "name": "Neuter (male cat)",
+     "procedure": "neuter_cat",
+     "amount_myr": 2020.0,
+     "status": "above_range",
+     "low": 30.0,
+     "high": 450.0
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 275.0,
+     "status": "ok",
+     "low": 40.0,
+     "high": 400.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S44": {
+   "photos": [
+    {
+     "file": "78c217b2a-1.jpg",
+     "edit": "none",
+     "hamming": 16,
+     "matched": "742dcad55-2.jpg"
+    },
+    {
+     "file": "78c217b2a-2.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "4b2aa880a-11.jpg"
+    },
+    {
+     "file": "78c217b2a-3.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "ace3a3299-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.999464414384767,
+    "simulated": false
+   },
+   "text_score": 0.0037551227870659086,
+   "cost": [
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 690.0,
+     "status": "ok",
+     "low": 80.0,
+     "high": 800.0
+    },
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 3090.0,
+     "status": "ok",
+     "low": 1000.0,
+     "high": 5000.0
+    },
+    {
+     "name": "Pain medication and antibiotics (course)",
+     "procedure": "medication_course",
+     "amount_myr": 170.0,
+     "status": "ok",
+     "low": 100.0,
+     "high": 300.0
+    },
+    {
+     "name": "Spay (female cat)",
+     "procedure": "spay_cat",
+     "amount_myr": 2770.0,
+     "status": "above_range",
+     "low": 45.0,
+     "high": 800.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S45": {
+   "photos": [
+    {
+     "file": "4168bfd52-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "a0f2d927e-3.jpg"
+    },
+    {
+     "file": "4168bfd52-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "a76983523-2.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 4.868095211793636e-06,
+    "simulated": false
+   },
+   "text_score": 0.0016717233575130616,
+   "cost": [
+    {
+     "name": "Hospitalisation (per day)",
+     "procedure": "hospitalisation_day",
+     "amount_myr": 1820.0,
+     "status": "above_range",
+     "low": 50.0,
+     "high": 500.0
+    },
+    {
+     "name": "Emergency / after-hours consultation",
+     "procedure": "emergency_consultation",
+     "amount_myr": 250.0,
+     "status": "ok",
+     "low": 90.0,
+     "high": 350.0
+    },
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 80.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 100.0
+    },
+    {
+     "name": "Pain medication and antibiotics (course)",
+     "procedure": "medication_course",
+     "amount_myr": 285.0,
+     "status": "ok",
+     "low": 100.0,
+     "high": 300.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S46": {
+   "photos": [
+    {
+     "file": "183e445ea-1.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "a64ca36ca-1.jpg"
+    },
+    {
+     "file": "183e445ea-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "388bb6170-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9898541397411551,
+    "simulated": false
+   },
+   "text_score": 0.011734977689909505,
+   "cost": [
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 16840.0,
+     "status": "above_range",
+     "low": 1000.0,
+     "high": 5000.0
+    },
+    {
+     "name": "Kitten vaccination series (3 doses)",
+     "procedure": "kitten_vaccine_series",
+     "amount_myr": 85.0,
+     "status": "ok",
+     "low": 75.0,
+     "high": 240.0
+    },
+    {
+     "name": "Spay (female cat)",
+     "procedure": "spay_cat",
+     "amount_myr": 800.0,
+     "status": "ok",
+     "low": 45.0,
+     "high": 800.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S47": {
+   "photos": [
+    {
+     "file": "64f06dc3b-1.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "54c2d49bb-1.jpg"
+    },
+    {
+     "file": "64f06dc3b-2.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "d7b770a70106cfe557c3c1cc404d3fca.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 4.9709218886419814e-05,
+    "simulated": false
+   },
+   "text_score": 0.06780248508769633,
+   "cost": [
+    {
+     "name": "Tumour removal",
+     "procedure": "tumour_removal",
+     "amount_myr": 14330.0,
+     "status": "above_range",
+     "low": 500.0,
+     "high": 3000.0
+    },
+    {
+     "name": "Abdominal ultrasound",
+     "procedure": "ultrasound",
+     "amount_myr": 220.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 600.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S48": {
+   "photos": [
+    {
+     "file": "4c674cc1f-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "0cc3e27b5-9.jpg"
+    },
+    {
+     "file": "4c674cc1f-2.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "a576cd96d2e7ffff24c475075cfd6b09.jpg"
+    },
+    {
+     "file": "4c674cc1f-3.jpg",
+     "edit": "none",
+     "hamming": 10,
+     "matched": "623b47aca7d01687fe766fdb76ad55b8.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.00023775364863307146,
+    "simulated": false
+   },
+   "text_score": 0.0015258659940164635,
+   "cost": [
+    {
+     "name": "Microchip",
+     "procedure": "microchip",
+     "amount_myr": 80.0,
+     "status": "ok",
+     "low": 20.0,
+     "high": 150.0
+    },
+    {
+     "name": "Parvovirus treatment (total, 5-7 day stay)",
+     "procedure": "parvo_treatment",
+     "amount_myr": 16810.0,
+     "status": "above_range",
+     "low": 2000.0,
+     "high": 5000.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S49": {
+   "photos": [
+    {
+     "file": "c69ce3b59-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "38f6f3011-2.jpg"
+    },
+    {
+     "file": "c69ce3b59-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "a630f3a73-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9998672617833702,
+    "simulated": false
+   },
+   "text_score": 0.008632954971927849,
+   "cost": [
+    {
+     "name": "Core vaccination (cat, per dose)",
+     "procedure": "vaccination_cat",
+     "amount_myr": 100.0,
+     "status": "ok",
+     "low": 25.0,
+     "high": 120.0
+    },
+    {
+     "name": "Fracture splint / cast (simple fracture)",
+     "procedure": "fracture_splint",
+     "amount_myr": 2350.0,
+     "status": "above_range",
+     "low": 200.0,
+     "high": 500.0
+    }
+   ],
+   "clinic_verified": false
+  },
+  "S50": {
+   "photos": [
+    {
+     "file": "56147c737-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "21c955172-6.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 7.85346536383855e-05,
+    "simulated": false
+   },
+   "text_score": 0.0002847223076022319,
+   "cost": [
+    {
+     "name": "Microchip",
+     "procedure": "microchip",
+     "amount_myr": 70.0,
+     "status": "ok",
+     "low": 20.0,
+     "high": 150.0
+    },
+    {
+     "name": "Spay (female dog)",
+     "procedure": "spay_dog",
+     "amount_myr": 4350.0,
+     "status": "above_range",
+     "low": 80.0,
+     "high": 1500.0
+    },
+    {
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 55.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 150.0
+    },
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 20.0,
+     "status": "ok",
+     "low": 10.0,
+     "high": 20.0
+    }
+   ],
+   "clinic_verified": false
+  },
+  "S51": {
+   "photos": [
+    {
+     "file": "c8cca430f-1.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "9b344389b-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9996540481119441,
+    "simulated": false
+   },
+   "text_score": 0.8861372203967754,
+   "cost": [
+    {
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 100.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 150.0
+    },
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 10.0,
+     "status": "ok",
+     "low": 10.0,
+     "high": 20.0
+    },
+    {
+     "name": "Limb amputation",
+     "procedure": "amputation",
+     "amount_myr": 1870.0,
+     "status": "ok",
+     "low": 1000.0,
+     "high": 3000.0
+    },
+    {
+     "name": "Kitten vaccination series (3 doses)",
+     "procedure": "kitten_vaccine_series",
+     "amount_myr": 105.0,
+     "status": "ok",
+     "low": 75.0,
+     "high": 240.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S52": {
+   "photos": [
+    {
+     "file": "52ff28c14-1.jpg",
+     "edit": "none",
+     "hamming": 16,
+     "matched": "20b7e24b2-1.jpg"
+    },
+    {
+     "file": "52ff28c14-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "969b9bb00-5.jpg"
+    },
+    {
+     "file": "52ff28c14-3.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "77014fe37-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9988001111030392,
+    "simulated": false
+   },
+   "text_score": 0.06968333140041162,
+   "cost": [
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 365.0,
+     "status": "ok",
+     "low": 40.0,
+     "high": 400.0
+    },
+    {
+     "name": "Urine / faecal analysis",
+     "procedure": "urine_faecal_test",
+     "amount_myr": 45.0,
+     "status": "ok",
+     "low": 20.0,
+     "high": 80.0
+    },
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 1390.0,
+     "status": "ok",
+     "low": 1000.0,
+     "high": 5000.0
+    },
+    {
+     "name": "Abdominal ultrasound",
+     "procedure": "ultrasound",
+     "amount_myr": 515.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 600.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S53": {
+   "photos": [
+    {
+     "file": "505034c5a-1.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "176516c7a-11.jpg"
+    },
+    {
+     "file": "505034c5a-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "bd8312dcc-2.jpg"
+    },
+    {
+     "file": "505034c5a-3.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "2cc0c6dee-3.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.002734215192253082,
+    "simulated": false
+   },
+   "text_score": 0.6429978187556287,
+   "cost": [
+    {
+     "name": "IV drip and fluid therapy (per day)",
+     "procedure": "iv_drip_day",
+     "amount_myr": 130.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 150.0
+    },
+    {
+     "name": "Limb amputation",
+     "procedure": "amputation",
+     "amount_myr": 2770.0,
+     "status": "ok",
+     "low": 1000.0,
+     "high": 3000.0
+    },
+    {
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 70.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 80.0
+    },
+    {
+     "name": "Spay (female dog)",
+     "procedure": "spay_dog",
+     "amount_myr": 470.0,
+     "status": "ok",
+     "low": 80.0,
+     "high": 1500.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S54": {
+   "photos": [
+    {
+     "file": "9c31047a7-1.jpg",
+     "edit": "none",
+     "hamming": 10,
+     "matched": "a206ce13b-1.jpg"
+    },
+    {
+     "file": "9c31047a7-2.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "18e41c818-1.jpg"
+    },
+    {
+     "file": "9c31047a7-3.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "ba7ae0448-3.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9429743924165352,
+    "simulated": false
+   },
+   "text_score": 0.8734590477404406,
+   "cost": [
+    {
+     "name": "X-ray (per view or series)",
+     "procedure": "xray",
+     "amount_myr": 70.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 350.0
+    },
+    {
+     "name": "Dental scaling",
+     "procedure": "dental_scaling",
+     "amount_myr": 400.0,
+     "status": "ok",
+     "low": 80.0,
+     "high": 800.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S55": {
+   "photos": [
+    {
+     "file": "81d82bda3-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "30eb0f9e6-9.jpg"
+    },
+    {
+     "file": "81d82bda3-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "083f50328-1.jpg"
+    },
+    {
+     "file": "81d82bda3-3.jpg",
+     "edit": "none",
+     "hamming": 16,
+     "matched": "1b0c683e7-2.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 7.128177686833322e-06,
+    "simulated": false
+   },
+   "text_score": 0.35319685086798946,
+   "cost": [
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 65.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 100.0
+    },
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 2630.0,
+     "status": "ok",
+     "low": 1000.0,
+     "high": 5000.0
+    },
+    {
+     "name": "General consultation",
+     "procedure": "consultation",
+     "amount_myr": 75.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 80.0
+    },
+    {
+     "name": "Limb amputation",
+     "procedure": "amputation",
+     "amount_myr": 2950.0,
+     "status": "ok",
+     "low": 1000.0,
+     "high": 3000.0
+    }
+   ],
+   "clinic_verified": true
+  },
+  "S56": {
+   "photos": [
+    {
+     "file": "9fc14401a-1.jpg",
+     "edit": "none",
+     "hamming": 16,
+     "matched": "42b3d53f8-4.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9999965424829194,
+    "simulated": false
+   },
+   "text_score": 0.9995263067517134,
+   "cost": [
+    {
+     "name": "Deworming (per tablet)",
+     "procedure": "deworming",
+     "amount_myr": 15.0,
+     "status": "ok",
+     "low": 10.0,
+     "high": 20.0
+    },
+    {
+     "name": "Limb amputation",
+     "procedure": "amputation",
+     "amount_myr": 1445.0,
+     "status": "ok",
+     "low": 1000.0,
+     "high": 3000.0
+    },
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 2920.0,
+     "status": "ok",
+     "low": 1000.0,
+     "high": 5000.0
+    },
+    {
+     "name": "Abdominal ultrasound",
+     "procedure": "ultrasound",
+     "amount_myr": 205.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 600.0
+    }
+   ],
+   "clinic_verified": false
+  },
+  "S57": {
+   "photos": [
+    {
+     "file": "83d15cf4d-1.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "5b7007847-3.jpg"
+    },
+    {
+     "file": "83d15cf4d-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "58711512b-4.jpg"
+    },
+    {
+     "file": "83d15cf4d-3.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "1a3a45096-1.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9999146084503131,
+    "simulated": false
+   },
+   "text_score": 0.9576291510589576,
+   "cost": [
+    {
+     "name": "Abdominal ultrasound",
+     "procedure": "ultrasound",
+     "amount_myr": 475.0,
+     "status": "ok",
+     "low": 50.0,
+     "high": 600.0
+    },
+    {
+     "name": "Rabies vaccine",
+     "procedure": "rabies_vaccine",
+     "amount_myr": 0.0,
+     "status": "ok",
+     "low": 0.0,
+     "high": 100.0
+    },
+    {
+     "name": "Tooth extraction (per tooth)",
+     "procedure": "tooth_extraction",
+     "amount_myr": 75.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 100.0
+    },
+    {
+     "name": "Tumour removal",
+     "procedure": "tumour_removal",
+     "amount_myr": 1180.0,
+     "status": "ok",
+     "low": 500.0,
+     "high": 3000.0
+    }
+   ],
+   "clinic_verified": false
+  },
+  "S58": {
+   "photos": [
+    {
+     "file": "241dd214b-1.jpg",
+     "edit": "none",
+     "hamming": 16,
+     "matched": "11db3b853-2.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9976613223766763,
+    "simulated": false
+   },
+   "text_score": 0.21669714057446107,
+   "cost": [
+    {
+     "name": "Emergency / after-hours consultation",
+     "procedure": "emergency_consultation",
+     "amount_myr": 95.0,
+     "status": "ok",
+     "low": 90.0,
+     "high": 350.0
+    },
+    {
+     "name": "Blood test (CBC + biochemistry)",
+     "procedure": "blood_test",
+     "amount_myr": 270.0,
+     "status": "ok",
+     "low": 40.0,
+     "high": 400.0
+    }
+   ],
+   "clinic_verified": false
+  },
+  "S59": {
+   "photos": [
+    {
+     "file": "8fc22fd2c-1.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "3d136a793-2.jpg"
+    },
+    {
+     "file": "8fc22fd2c-2.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "5360d72a3-4.jpg"
+    },
+    {
+     "file": "8fc22fd2c-3.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "2d06250ab-7.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 1.6796920861026094e-05,
+    "simulated": false
+   },
+   "text_score": 0.9601396340827011,
+   "cost": [
+    {
+     "name": "Fracture surgery (pin / plate)",
+     "procedure": "fracture_surgery",
+     "amount_myr": 4125.0,
+     "status": "ok",
+     "low": 1000.0,
+     "high": 5000.0
+    },
+    {
+     "name": "Tumour removal",
+     "procedure": "tumour_removal",
+     "amount_myr": 1435.0,
+     "status": "ok",
+     "low": 500.0,
+     "high": 3000.0
+    }
+   ],
+   "clinic_verified": false
+  },
+  "S60": {
+   "photos": [
+    {
+     "file": "c01daffcc-1.jpg",
+     "edit": "none",
+     "hamming": 14,
+     "matched": "617ee6976-7.jpg"
+    },
+    {
+     "file": "c01daffcc-2.jpg",
+     "edit": "none",
+     "hamming": 12,
+     "matched": "a29c12bef-3.jpg"
+    }
+   ],
+   "species": {
+    "p_cat": 0.9999459350272752,
+    "simulated": false
+   },
+   "text_score": 0.888341038263268,
+   "cost": [
+    {
+     "name": "Urine / faecal analysis",
+     "procedure": "urine_faecal_test",
+     "amount_myr": 50.0,
+     "status": "ok",
+     "low": 20.0,
+     "high": 80.0
+    },
+    {
+     "name": "Neuter (male cat)",
+     "procedure": "neuter_cat",
+     "amount_myr": 385.0,
+     "status": "ok",
+     "low": 30.0,
+     "high": 450.0
+    },
+    {
+     "name": "Core vaccination (cat, per dose)",
+     "procedure": "vaccination_cat",
+     "amount_myr": 55.0,
+     "status": "ok",
+     "low": 25.0,
+     "high": 120.0
+    },
+    {
+     "name": "Kitten vaccination series (3 doses)",
+     "procedure": "kitten_vaccine_series",
+     "amount_myr": 230.0,
+     "status": "ok",
+     "low": 75.0,
+     "high": 240.0
+    }
+   ],
+   "clinic_verified": false
+  }
+ },
+ "decisions": {
+  "S01": {
+   "status": "verified",
+   "payout_blocked": false,
+   "limits": {
+    "max_active_campaigns": 1,
+    "max_goal_myr": 2000
+   },
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true
+   },
+   "reasons": [
+    "New account: 1 active campaign, goal capped at RM 2,000."
+   ]
+  },
+  "S02": {
+   "status": "verified",
+   "payout_blocked": false,
+   "limits": {
+    "max_active_campaigns": 1,
+    "max_goal_myr": 2000
+   },
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true
+   },
+   "reasons": [
+    "New account: 1 active campaign, goal capped at RM 2,000."
+   ]
+  },
+  "S03": {
+   "status": "verified",
+   "payout_blocked": false,
+   "limits": {
+    "max_active_campaigns": 1,
+    "max_goal_myr": 2000
+   },
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true
+   },
+   "reasons": [
+    "New account: 1 active campaign, goal capped at RM 2,000."
+   ]
+  },
+  "S04": {
+   "status": "verified",
+   "payout_blocked": false,
+   "limits": {
+    "max_active_campaigns": 1,
+    "max_goal_myr": 2000
+   },
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true
+   },
+   "reasons": [
+    "New account: 1 active campaign, goal capped at RM 2,000."
+   ]
+  },
+  "S05": {
+   "status": "verified",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": []
+  },
+  "S06": {
+   "status": "verified",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": []
+  },
+  "S07": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photo already published elsewhere (pHash distance 8)."
+   ]
+  },
+  "S08": {
+   "status": "verified",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": []
+  },
+  "S09": {
+   "status": "verified",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": []
+  },
+  "S10": {
+   "status": "verified",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": []
+  },
+  "S11": {
+   "status": "verified",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": []
+  },
+  "S12": {
+   "status": "verified",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": []
+  },
+  "S13": {
+   "status": "review",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Description resembles known scam patterns (score 0.20)."
+   ]
+  },
+  "S14": {
+   "status": "verified",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": []
+  },
+  "S15": {
+   "status": "verified",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": []
+  },
+  "S16": {
+   "status": "verified",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": []
+  },
+  "S17": {
+   "status": "verified",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": []
+  },
+  "S18": {
+   "status": "review",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": true,
+    "new_account": false
+   },
+   "reasons": [
+    "Clinic is not verified: payout blocked until it is."
+   ]
+  },
+  "S19": {
+   "status": "review",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": true,
+    "new_account": false
+   },
+   "reasons": [
+    "Clinic is not verified: payout blocked until it is."
+   ]
+  },
+  "S20": {
+   "status": "review",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": true,
+    "new_account": false
+   },
+   "reasons": [
+    "Clinic is not verified: payout blocked until it is."
+   ]
+  },
+  "S21": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": {
+    "max_active_campaigns": 1,
+    "max_goal_myr": 2000
+   },
+   "rules": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true
+   },
+   "reasons": [
+    "Photo already published elsewhere (pHash distance 0).",
+    "New account: 1 active campaign, goal capped at RM 2,000."
+   ]
+  },
+  "S22": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": {
+    "max_active_campaigns": 1,
+    "max_goal_myr": 2000
+   },
+   "rules": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true
+   },
+   "reasons": [
+    "Photo already published elsewhere (pHash distance 0).",
+    "New account: 1 active campaign, goal capped at RM 2,000."
+   ]
+  },
+  "S23": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": {
+    "max_active_campaigns": 1,
+    "max_goal_myr": 2000
+   },
+   "rules": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true
+   },
+   "reasons": [
+    "Photo already published elsewhere (pHash distance 0).",
+    "New account: 1 active campaign, goal capped at RM 2,000."
+   ]
+  },
+  "S24": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photo already published elsewhere (pHash distance 0)."
+   ]
+  },
+  "S25": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photo already published elsewhere (pHash distance 0)."
+   ]
+  },
+  "S26": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photo already published elsewhere (pHash distance 0)."
+   ]
+  },
+  "S27": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photo already published elsewhere (pHash distance 0)."
+   ]
+  },
+  "S28": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photo already published elsewhere (pHash distance 6)."
+   ]
+  },
+  "S29": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photo already published elsewhere (pHash distance 2)."
+   ]
+  },
+  "S30": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": true,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photo already published elsewhere (pHash distance 2)."
+   ]
+  },
+  "S31": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photos look like a dog (100%), the appeal says cat."
+   ]
+  },
+  "S32": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photos look like a dog (100%), the appeal says cat."
+   ]
+  },
+  "S33": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photos look like a dog (100%), the appeal says cat."
+   ]
+  },
+  "S34": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photos look like a dog (100%), the appeal says cat."
+   ]
+  },
+  "S35": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photos look like a dog (100%), the appeal says cat."
+   ]
+  },
+  "S36": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photos look like a cat (100%), the appeal says dog."
+   ]
+  },
+  "S37": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photos look like a cat (100%), the appeal says dog."
+   ]
+  },
+  "S38": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photos look like a cat (100%), the appeal says dog."
+   ]
+  },
+  "S39": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photos look like a cat (100%), the appeal says dog."
+   ]
+  },
+  "S40": {
+   "status": "blocked",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": true,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Photos look like a cat (100%), the appeal says dog."
+   ]
+  },
+  "S41": {
+   "status": "review",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Parvovirus treatment (total, 5-7 day stay): RM 23540 is above the published range RM 2000-5000."
+   ]
+  },
+  "S42": {
+   "status": "review",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "X-ray (per view or series): RM 1110 is above the published range RM 50-350."
+   ]
+  },
+  "S43": {
+   "status": "review",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Neuter (male cat): RM 2020 is above the published range RM 30-450."
+   ]
+  },
+  "S44": {
+   "status": "review",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Spay (female cat): RM 2770 is above the published range RM 45-800."
+   ]
+  },
+  "S45": {
+   "status": "review",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Hospitalisation (per day): RM 1820 is above the published range RM 50-500."
+   ]
+  },
+  "S46": {
+   "status": "review",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Fracture surgery (pin / plate): RM 16840 is above the published range RM 1000-5000."
+   ]
+  },
+  "S47": {
+   "status": "review",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Tumour removal: RM 14330 is above the published range RM 500-3000."
+   ]
+  },
+  "S48": {
+   "status": "review",
+   "payout_blocked": false,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": false,
+    "new_account": false
+   },
+   "reasons": [
+    "Parvovirus treatment (total, 5-7 day stay): RM 16810 is above the published range RM 2000-5000."
+   ]
+  },
+  "S49": {
+   "status": "review",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": true,
+    "new_account": false
+   },
+   "reasons": [
+    "Fracture splint / cast (simple fracture): RM 2350 is above the published range RM 200-500.",
+    "Clinic is not verified: payout blocked until it is."
+   ]
+  },
+  "S50": {
+   "status": "review",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": true,
+    "clinic_unverified": true,
+    "new_account": false
+   },
+   "reasons": [
+    "Spay (female dog): RM 4350 is above the published range RM 80-1500.",
+    "Clinic is not verified: payout blocked until it is."
+   ]
+  },
+  "S51": {
+   "status": "review",
+   "payout_blocked": false,
+   "limits": {
+    "max_active_campaigns": 1,
+    "max_goal_myr": 2000
+   },
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true
+   },
+   "reasons": [
+    "Description resembles known scam patterns (score 0.89).",
+    "New account: 1 active campaign, goal capped at RM 2,000."
+   ]
+  },
+  "S52": {
+   "status": "verified",
+   "payout_blocked": false,
+   "limits": {
+    "max_active_campaigns": 1,
+    "max_goal_myr": 2000
+   },
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": false,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true
+   },
+   "reasons": [
+    "New account: 1 active campaign, goal capped at RM 2,000."
+   ]
+  },
+  "S53": {
+   "status": "review",
+   "payout_blocked": false,
+   "limits": {
+    "max_active_campaigns": 1,
+    "max_goal_myr": 2000
+   },
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true
+   },
+   "reasons": [
+    "Description resembles known scam patterns (score 0.64).",
+    "New account: 1 active campaign, goal capped at RM 2,000."
+   ]
+  },
+  "S54": {
+   "status": "review",
+   "payout_blocked": false,
+   "limits": {
+    "max_active_campaigns": 1,
+    "max_goal_myr": 2000
+   },
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true
+   },
+   "reasons": [
+    "Description resembles known scam patterns (score 0.87).",
+    "New account: 1 active campaign, goal capped at RM 2,000."
+   ]
+  },
+  "S55": {
+   "status": "review",
+   "payout_blocked": false,
+   "limits": {
+    "max_active_campaigns": 1,
+    "max_goal_myr": 2000
+   },
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": false,
+    "new_account": true
+   },
+   "reasons": [
+    "Description resembles known scam patterns (score 0.35).",
+    "New account: 1 active campaign, goal capped at RM 2,000."
+   ]
+  },
+  "S56": {
+   "status": "review",
+   "payout_blocked": true,
+   "limits": {
+    "max_active_campaigns": 1,
+    "max_goal_myr": 2000
+   },
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": true,
+    "new_account": true
+   },
+   "reasons": [
+    "Description resembles known scam patterns (score 1.00).",
+    "Clinic is not verified: payout blocked until it is.",
+    "New account: 1 active campaign, goal capped at RM 2,000."
+   ]
+  },
+  "S57": {
+   "status": "review",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": true,
+    "new_account": false
+   },
+   "reasons": [
+    "Description resembles known scam patterns (score 0.96).",
+    "Clinic is not verified: payout blocked until it is."
+   ]
+  },
+  "S58": {
+   "status": "review",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": true,
+    "new_account": false
+   },
+   "reasons": [
+    "Description resembles known scam patterns (score 0.22).",
+    "Clinic is not verified: payout blocked until it is."
+   ]
+  },
+  "S59": {
+   "status": "review",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": true,
+    "new_account": false
+   },
+   "reasons": [
+    "Description resembles known scam patterns (score 0.96).",
+    "Clinic is not verified: payout blocked until it is."
+   ]
+  },
+  "S60": {
+   "status": "review",
+   "payout_blocked": true,
+   "limits": null,
+   "rules": {
+    "reused_photo": false,
+    "species_mismatch": false,
+    "text_anomalous": true,
+    "cost_out_of_range": false,
+    "clinic_unverified": true,
+    "new_account": false
+   },
+   "reasons": [
+    "Description resembles known scam patterns (score 0.89).",
+    "Clinic is not verified: payout blocked until it is."
+   ]
+  }
+ }
+}

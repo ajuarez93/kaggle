@@ -1,0 +1,42 @@
+{
+  "title": "Rescue appeal trust scenarios (synthetic, 60 cases)",
+  "id": "ajuarez93/rescue-appeal-trust-scenarios-synthetic",
+  "subtitle": "60 labelled synthetic pet-rescue fundraising appeals with trust signals and rule-based status",
+  "description": "A synthetic benchmark of 60 labelled rescue appeals (20 legitimate, 10 reused photo, 10 species mismatch, 10 inflated cost, 10 scam text) with the signals a trust layer computes (pHash distance, species probability, text anomaly score, cost check, clinic, account age) and the status given by explicit rules in trust_rules.py (57/60 correct). It does not measure real scams; see README.md.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "keywords": [
+    "animals",
+    "classification",
+    "tabular"
+  ],
+  "resources": [
+    {
+      "path": "scenarios.csv",
+      "description": "One row per scenario: labels, declared/detected species, text score, cost flags, clinic, account age, photo reuse, rules fired, predicted status"
+    },
+    {
+      "path": "scenarios.json",
+      "description": "Original scenarios (descriptions, cost items, photo file names, truth labels, clinic registry)"
+    },
+    {
+      "path": "scenario_signals.json",
+      "description": "Signals and decisions computed by the public v3 notebook for each scenario"
+    },
+    {
+      "path": "trust_rules.py",
+      "description": "The rules (pure Python, standard library) that turn signals into a status"
+    },
+    {
+      "path": "vet_price_reference.json",
+      "description": "Price reference used by the cost rule"
+    },
+    {
+      "path": "example.ipynb",
+      "description": "Recompute the status with trust_rules.py and chart the confusion matrix"
+    }
+  ]
+}
