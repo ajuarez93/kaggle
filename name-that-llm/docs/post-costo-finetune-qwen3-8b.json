@@ -1,0 +1,45 @@
+{
+  "article": "docs/post-costo-finetune-qwen3-8b.md",
+  "source": "AWS Cost Explorer, cuenta kaggle (us-east-1), consultado el 22 dic 2026",
+  "period": {"first_job": "2026-12-18", "last_job": "2026-12-20", "cost_days": ["2026-12-18", "2026-12-21"]},
+  "instance": {"type": "ml.g6e.xlarge", "gpu": "1x NVIDIA L40S 48 GB", "region": "us-east-1",
+    "list_price_usd_per_hour": null,
+    "list_price_note": "No verificado: la pagina oficial de precios de SageMaker carga las tarifas por instancia con un widget y el texto no incluye ml.g6e.xlarge (intento del 23 dic 2026). Se usa el costo efectivo = bruto / horas facturadas."},
+  "jobs": [
+    {"name": "ntl-qwen3-4b-lora", "date": "2026-12-18", "mode": "on-demand", "billable_hours": 5.20, "version": "v4", "result": "Qwen3-4B-Base + LoRA r16, 8,000 pasos; fold 0 0.5074, publico 0.535"},
+    {"name": "ntl-qwen3-4b-lora (s2)", "date": "2026-12-18", "mode": "on-demand", "billable_hours": 0.50, "version": "v4", "result": "Etapa 2: 400 pasos sobre las filas oficiales"},
+    {"name": "ntl-qwen3-8b-cls", "date": "2026-12-19", "mode": "spot", "billable_hours": 5.57, "version": "v6", "result": "Qwen3-8B-Base a 24 capas + cabeza de clasificacion; OOF 0.639; como v6b publico 0.577 (final)"},
+    {"name": "job fallido", "date": "2026-12-19", "mode": "spot", "billable_hours": 0.10, "version": "v6", "result": "Fallo a los minutos; 6 minutos facturados"},
+    {"name": "v7 (1.25 épocas etapa 1, 2 de etapa 2)", "date": "2026-12-20", "mode": "spot", "billable_hours": 5.94, "version": "v7", "result": "fold 0 0.613 contra 0.628 de v6; descartado. Espera de capacidad spot de unos 45 min"},
+    {"name": "v7 (solo etapa 2, 3 épocas)", "date": "2026-12-20", "mode": "spot", "billable_hours": 0.35, "version": "v7", "result": "fold 0 0.606; descartado. Inferido: reutilizo el checkpoint de etapa 1 en S3 (ruta de reanudacion de train_cls.py) y el tiempo coincide"}
+  ],
+  "hours": {"on_demand": 5.70, "spot": 11.96, "total": 17.66, "spot_share": 0.677},
+  "cost_usd": {
+    "sagemaker_gross": 46.08,
+    "sagemaker_by_day": {"2026-12-18": 12.49, "2026-12-19": 2.39, "2026-12-20": 14.78, "2026-12-21": 16.43},
+    "sagemaker_by_day_sum": 46.09,
+    "by_day_sum_note": "La suma de los dias da 46.09 por redondeo; el total que reporta Cost Explorer es 46.08. El corte por dia es UTC, asi que un job que cruza la medianoche reparte su costo en dos dias; por eso el 21 tiene costo sin job nuevo.",
+    "other_services": 0.37,
+    "total_gross": 46.45,
+    "credits_covered": 46.08,
+    "out_of_pocket": 0.00,
+    "effective_usd_per_hour": 2.61,
+    "effective_usd_per_hour_exact": 2.6093,
+    "per_experiment_usd": {"v4": null, "v6": null, "v7": null, "note": "No separable desde Cost Explorer sin etiquetas por job; ver leccion 5"}
+  },
+  "results": {
+    "v4_fold0": 0.5074, "v4_public": 0.535,
+    "v6_oof": 0.639, "v6_fold0": 0.628,
+    "v6b_public": 0.577, "v6b_is_final": true,
+    "v7_fold0_run1": 0.613, "v7_fold0_run2": 0.606,
+    "v8_local_oof_before_groups": 0.6457, "v8_local_after_groups": 0.808, "v8_status": "candidato de blend, no enviado"
+  },
+  "what_went_wrong": [
+    "fp16 desbordaba (logits no finitos) en el modelo truncado; se corrigio con bf16 y la ruta LoRA en fp32",
+    "Esperas de capacidad spot de unos 45 min en v7; la espera no se factura, pero bloquea el dia",
+    "Cuota de GPU en EC2 = 0; la cuota de entrenamiento de SageMaker permitia 1 instancia GPU y fue la via de entrada",
+    "v7 no mejoro: fold 0 0.613 contra 0.628 de v6"
+  ],
+  "links": {"public_notebook": "https://www.kaggle.com/code/ajuarez93/name-that-llm-qwen3-8b-classifier-prompt-groups"},
+  "charts": ["docs/charts/horas-por-job.svg", "docs/charts/costo-por-dia.svg"]
+}
