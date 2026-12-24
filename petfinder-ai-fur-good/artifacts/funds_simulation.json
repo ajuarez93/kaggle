@@ -1,0 +1,96 @@
+{
+ "assumptions": {
+  "monthly_active_users": 1000,
+  "conversion_rate": {
+   "dist": "uniform",
+   "low": 0.02,
+   "high": 0.04,
+   "note": "share of monthly active users who make one donation in the month; drawn once per run"
+  },
+  "ticket_myr": {
+   "dist": "lognormal",
+   "median": 42.43,
+   "sigma": 0.25,
+   "clip": [
+    30,
+    60
+   ],
+   "note": "one donation in MYR; median = geometric mean of 30 and 60; clipped to the 30-60 band"
+  },
+  "appeals_per_month": {
+   "value": 150,
+   "source": "backend/README.md cost assumptions: 150 rescuers per 1,000 monthly users"
+  },
+  "verified_share": {
+   "value": 0.2833,
+   "source": "artifacts/scenarios.json: 17 of the 60 labelled scenario appeals have status verified; the number of verified appeals per run is Binomial(150, 17/60)"
+  },
+  "allocation": "each donation goes to one active appeal drawn uniformly at random",
+  "sponsor_match": {
+   "rate": 0.5,
+   "cap_per_appeal_myr": 1000,
+   "note": "the sponsor matches 50% of the donations of an appeal with status verified, up to RM 1,000 per appeal per month; appeals in review or blocked get no match"
+  },
+  "operating_cost_usd_month": {
+   "value": 0.2,
+   "source": "backend/README.md, list prices for 1,000 monthly users (about 0.30 USD once the 12-month API Gateway free tier ends); the real December 2026 bill is below 0.01 USD"
+  },
+  "myr_per_usd": {
+   "value": 4.5,
+   "note": "assumed exchange rate, not a quote"
+  },
+  "not_modelled": [
+   "payment processing fees",
+   "tips",
+   "refunds",
+   "repeat donors within the month",
+   "seasonality"
+  ],
+  "runs": 10000,
+  "seed": 2027
+ },
+ "donors_per_month": {
+  "median": 30.0,
+  "p05": 18.0,
+  "p95": 43.0,
+  "mean": 30.0004
+ },
+ "donations_myr": {
+  "median": 1289.4227764351772,
+  "p05": 766.5042524267584,
+  "p95": 1887.058505466367,
+  "mean": 1301.7822932475335
+ },
+ "sponsor_match_myr": {
+  "median": 177.10293057369188,
+  "p05": 71.7041259242354,
+  "p95": 323.8766342500616,
+  "mean": 184.61826892288403
+ },
+ "funds_to_clinics_myr": {
+  "median": 1469.376397534242,
+  "p05": 870.5786733485045,
+  "p95": 2158.9311125758327,
+  "mean": 1486.4005621704175
+ },
+ "verified_appeals": {
+  "median": 42.0,
+  "p05": 34.0,
+  "p95": 52.0,
+  "mean": 42.4491
+ },
+ "share_of_runs_where_a_cap_binds": 0.0,
+ "operating_cost_myr_month": 0.9,
+ "funds_over_operating_cost": {
+  "median": 1632.6404417047133,
+  "p05": 967.3096370538938,
+  "p95": 2398.8123473064807,
+  "mean": 1651.5561801893527
+ },
+ "ticket_myr_observed": {
+  "median": 42.40948724545521,
+  "p05": 30.0,
+  "p95": 60.0,
+  "mean": 43.392164546057174
+ }
+}

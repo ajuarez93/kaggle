@@ -1,0 +1,1572 @@
+{
+ "notebook": "v5-final-pawtrust",
+ "gpu": "Tesla T4",
+ "pass_minutes": 28.6,
+ "runtime_min": 45.6,
+ "step_minutes": {
+  "setup": 8.7,
+  "GPU pass (7 crops + 3 hashes per photo)": 37.4,
+  "photo coach": 38.7,
+  "species check": 39.2,
+  "urgency": 39.3,
+  "duplicate index and edited queries": 41.7,
+  "duplicate scoring and operating point": 42.2,
+  "text anomaly CV": 43.9,
+  "vet price reference": 44.4,
+  "pHash calibration and scenarios": 45.0,
+  "scenario signals and confusion matrices": 45.1,
+  "ONNX export and fp16 check": 45.6,
+  "funds simulation": 45.6
+ },
+ "data": {
+  "profiles": 14993,
+  "adoption_photos": 58311,
+  "pawpularity_photos": 9912,
+  "photos_failed_to_decode": 0,
+  "language_breakdown_real": {
+   "en": 14469,
+   "ms": 389,
+   "zh": 122,
+   "none": 13
+  }
+ },
+ "photo_coach": {
+  "cv_rmse": 18.328797877441662,
+  "alpha": 10000,
+  "all_models_rmse": {
+   "mean baseline": 20.59095133915306,
+   "flags only (ridge)": 20.59495621433871,
+   "embedding ridge alpha=1000": 18.80952828943609,
+   "embedding ridge alpha=3000": 18.453943708878835,
+   "embedding ridge alpha=10000": 18.328797877441662,
+   "embedding ridge alpha=30000": 18.462036348560407,
+   "embedding + flags ridge": 18.31738349070186,
+   "embedding + flags LightGBM": 18.238630137256205
+  },
+  "baseline_rmse": 20.59095133915306
+ },
+ "species": {
+  "cv_accuracy": 0.9796950832604483,
+  "cv_auc": 0.9972090318346306,
+  "C": 0.05,
+  "confident_error_share": 0.011610159318138944,
+  "petness_p05_effb0": 0.2115442156791687,
+  "petness_p05_mnv3s_v1": 0.15610352158546448
+ },
+ "urgency": {
+  "form_only": {
+   "qwk": 0.3825986059687736,
+   "auc": 0.7420642340287347
+  },
+  "form_plus_coach": {
+   "qwk": 0.4056676818968369,
+   "auc": 0.7547832512911048
+  },
+  "chosen": "form_plus_coach",
+  "coach_gain_qwk": 0.023069075928063287,
+  "coach_gain_auc": 0.012719017262370125,
+  "thresholds": [
+   0.3900876522895126,
+   2.1290894612693307,
+   2.5858052498286224,
+   2.92227348147199
+  ],
+  "rounds": 194,
+  "top_features_gain_share": {
+   "Breed1": 0.1858,
+   "Age": 0.1816,
+   "coach_score": 0.1798,
+   "desc_len": 0.0525,
+   "Sterilized": 0.0431,
+   "Quantity": 0.0423,
+   "State": 0.0422,
+   "Breed2": 0.0416,
+   "desc_words": 0.0389,
+   "PhotoAmt": 0.0328
+  }
+ },
+ "duplicates": {
+  "n_negatives": 1498,
+  "n_true_duplicates_removed": 2,
+  "n_edited": 1500,
+  "n_exact_pairs": 2000,
+  "exact_pairs_found": 3430,
+  "cross_dataset_pairs": 1537,
+  "pixel_diff_median_300_pairs": 0.2396240234375,
+  "edits": [
+   "crop60",
+   "flip",
+   "jpeg40",
+   "watermark",
+   "color",
+   "crop70off",
+   "crop60jpeg40"
+  ],
+  "pass_minutes": 28.6,
+  "gpu": "Tesla T4",
+  "pca128_explained_variance": 0.6990606784820557,
+  "v2_published": {
+   "threshold": 0.92,
+   "row": {
+    "threshold": 0.92,
+    "recall_exact": 0.9805,
+    "recall_crop60": 0.029333333333333333,
+    "recall_flip": 0.9993333333333333,
+    "recall_jpeg40": 0.8766666666666667,
+    "recall_watermark": 0.9993333333333333,
+    "recall_color": 0.948,
+    "fp_rate": 0.007333333333333333
+   },
+   "exact_pairs": 3430,
+   "cross_dataset_pairs": 1537
+  },
+  "embedding_configs": {
+   "v2 baseline": {
+    "index": [
+     "full"
+    ],
+    "query": [
+     "full"
+    ],
+    "threshold": 0.9094753265380859,
+    "fp_rate": 0.009345794392523364,
+    "recall": {
+     "exact": 0.983,
+     "crop60": 0.04733333333333333,
+     "flip": 0.9993333333333333,
+     "jpeg40": 0.9173333333333333,
+     "watermark": 1.0,
+     "color": 0.9666666666666667,
+     "crop70off": 0.14666666666666667,
+     "crop60jpeg40": 0.021333333333333333
+    },
+    "top1_any_threshold": {
+     "exact": 0.9965,
+     "crop60": 0.748,
+     "flip": 1.0,
+     "jpeg40": 0.9973333333333333,
+     "watermark": 1.0,
+     "color": 0.998,
+     "crop70off": 0.85,
+     "crop60jpeg40": 0.6513333333333333
+    },
+    "index_mb": 8.732544,
+    "latency_ms": 0.7901129999936529
+   },
+   "index +c80": {
+    "index": [
+     "full",
+     "c80"
+    ],
+    "query": [
+     "full"
+    ],
+    "threshold": 0.9149823784828186,
+    "fp_rate": 0.009345794392523364,
+    "recall": {
+     "exact": 0.9805,
+     "crop60": 0.29133333333333333,
+     "flip": 0.9993333333333333,
+     "jpeg40": 0.9,
+     "watermark": 1.0,
+     "color": 0.954,
+     "crop70off": 0.378,
+     "crop60jpeg40": 0.11466666666666667
+    },
+    "top1_any_threshold": {
+     "exact": 0.9965,
+     "crop60": 0.9446666666666667,
+     "flip": 1.0,
+     "jpeg40": 0.9973333333333333,
+     "watermark": 1.0,
+     "color": 0.998,
+     "crop70off": 0.9126666666666666,
+     "crop60jpeg40": 0.8773333333333333
+    },
+    "index_mb": 17.465088,
+    "latency_ms": 2.5258935002057115
+   },
+   "index +c80 +c60": {
+    "index": [
+     "full",
+     "c80",
+     "c60"
+    ],
+    "query": [
+     "full"
+    ],
+    "threshold": 0.9187657833099365,
+    "fp_rate": 0.009345794392523364,
+    "recall": {
+     "exact": 0.98,
+     "crop60": 1.0,
+     "flip": 0.9993333333333333,
+     "jpeg40": 0.882,
+     "watermark": 0.9993333333333333,
+     "color": 0.95,
+     "crop70off": 0.43533333333333335,
+     "crop60jpeg40": 0.826
+    },
+    "top1_any_threshold": {
+     "exact": 0.996,
+     "crop60": 1.0,
+     "flip": 1.0,
+     "jpeg40": 0.9973333333333333,
+     "watermark": 1.0,
+     "color": 0.998,
+     "crop70off": 0.9366666666666666,
+     "crop60jpeg40": 0.9986666666666667
+    },
+    "index_mb": 26.197632,
+    "latency_ms": 3.917630499927327
+   },
+   "index +c80 +c60 +corners": {
+    "index": [
+     "full",
+     "c80",
+     "c60",
+     "tl",
+     "tr",
+     "bl",
+     "br"
+    ],
+    "query": [
+     "full"
+    ],
+    "threshold": 0.9209586977958679,
+    "fp_rate": 0.009345794392523364,
+    "recall": {
+     "exact": 0.98,
+     "crop60": 1.0,
+     "flip": 0.9986666666666667,
+     "jpeg40": 0.874,
+     "watermark": 0.9993333333333333,
+     "color": 0.9466666666666667,
+     "crop70off": 0.7146666666666667,
+     "crop60jpeg40": 0.81
+    },
+    "top1_any_threshold": {
+     "exact": 0.996,
+     "crop60": 1.0,
+     "flip": 1.0,
+     "jpeg40": 0.9973333333333333,
+     "watermark": 1.0,
+     "color": 0.9986666666666667,
+     "crop70off": 0.9886666666666667,
+     "crop60jpeg40": 0.998
+    },
+    "index_mb": 61.127808,
+    "latency_ms": 10.015332499961005
+   },
+   "query full+c80 max": {
+    "index": [
+     "full",
+     "c80",
+     "c60"
+    ],
+    "query": [
+     "full",
+     "c80"
+    ],
+    "threshold": 0.9227205514907837,
+    "fp_rate": 0.009345794392523364,
+    "recall": {
+     "exact": 0.9805,
+     "crop60": 1.0,
+     "flip": 1.0,
+     "jpeg40": 0.9053333333333333,
+     "watermark": 0.9993333333333333,
+     "color": 0.9626666666666667,
+     "crop70off": 0.436,
+     "crop60jpeg40": 0.7993333333333333
+    },
+    "top1_any_threshold": {
+     "exact": 0.995,
+     "crop60": 1.0,
+     "flip": 1.0,
+     "jpeg40": 0.998,
+     "watermark": 1.0,
+     "color": 0.9993333333333333,
+     "crop70off": 0.9293333333333333,
+     "crop60jpeg40": 0.9986666666666667
+    },
+    "index_mb": 26.197632,
+    "latency_ms": 7.952958000259969
+   },
+   "query max, +corners": {
+    "index": [
+     "full",
+     "c80",
+     "c60",
+     "tl",
+     "tr",
+     "bl",
+     "br"
+    ],
+    "query": [
+     "full",
+     "c80"
+    ],
+    "threshold": 0.9249208569526672,
+    "fp_rate": 0.009345794392523364,
+    "recall": {
+     "exact": 0.9795,
+     "crop60": 1.0,
+     "flip": 1.0,
+     "jpeg40": 0.8953333333333333,
+     "watermark": 0.9993333333333333,
+     "color": 0.96,
+     "crop70off": 0.7113333333333334,
+     "crop60jpeg40": 0.7866666666666666
+    },
+    "top1_any_threshold": {
+     "exact": 0.9945,
+     "crop60": 1.0,
+     "flip": 1.0,
+     "jpeg40": 0.9973333333333333,
+     "watermark": 1.0,
+     "color": 1.0,
+     "crop70off": 0.9846666666666667,
+     "crop60jpeg40": 0.998
+    },
+    "index_mb": 61.127808,
+    "latency_ms": 20.378730000174983
+   },
+   "2-scale TTA": {
+    "index": [
+     "tta"
+    ],
+    "query": [
+     "tta"
+    ],
+    "threshold": 0.9166021347045898,
+    "fp_rate": 0.009345794392523364,
+    "recall": {
+     "exact": 0.982,
+     "crop60": 0.06333333333333334,
+     "flip": 1.0,
+     "jpeg40": 0.9073333333333333,
+     "watermark": 1.0,
+     "color": 0.9606666666666667,
+     "crop70off": 0.20333333333333334,
+     "crop60jpeg40": 0.024
+    },
+    "top1_any_threshold": {
+     "exact": 0.9955,
+     "crop60": 0.818,
+     "flip": 1.0,
+     "jpeg40": 0.996,
+     "watermark": 1.0,
+     "color": 0.998,
+     "crop70off": 0.868,
+     "crop60jpeg40": 0.7086666666666667
+    },
+    "index_mb": 8.732544,
+    "latency_ms": 0.8000125001217384
+   }
+  },
+  "phash": {
+   "pHash full": {
+    "index": [
+     "full"
+    ],
+    "fp_by_hamming": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.0,
+     "8": 0.006675567423230975,
+     "9": 0.006675567423230975,
+     "10": 0.0534045393858478,
+     "11": 0.0534045393858478,
+     "12": 0.3364485981308411,
+     "13": 0.3364485981308411,
+     "14": 0.9158878504672897,
+     "15": 0.9158878504672897,
+     "16": 1.0
+    },
+    "recall_by_hamming": {
+     "exact": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.0,
+      "7": 1.0,
+      "8": 1.0,
+      "9": 1.0,
+      "10": 1.0,
+      "11": 1.0,
+      "12": 1.0,
+      "13": 1.0,
+      "14": 1.0,
+      "15": 1.0,
+      "16": 1.0
+     },
+     "crop60": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.0,
+      "8": 0.0,
+      "9": 0.0,
+      "10": 0.0,
+      "11": 0.0,
+      "12": 0.0,
+      "13": 0.0,
+      "14": 0.0,
+      "15": 0.0,
+      "16": 0.0
+     },
+     "flip": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.0,
+      "7": 1.0,
+      "8": 1.0,
+      "9": 1.0,
+      "10": 1.0,
+      "11": 1.0,
+      "12": 1.0,
+      "13": 1.0,
+      "14": 1.0,
+      "15": 1.0,
+      "16": 1.0
+     },
+     "jpeg40": {
+      "0": 0.9146666666666666,
+      "1": 0.9146666666666666,
+      "2": 0.9986666666666667,
+      "3": 0.9986666666666667,
+      "4": 0.9993333333333333,
+      "5": 0.9993333333333333,
+      "6": 0.9993333333333333,
+      "7": 0.9993333333333333,
+      "8": 0.9993333333333333,
+      "9": 0.9993333333333333,
+      "10": 0.9993333333333333,
+      "11": 0.9993333333333333,
+      "12": 0.9993333333333333,
+      "13": 0.9993333333333333,
+      "14": 0.9993333333333333,
+      "15": 0.9993333333333333,
+      "16": 0.9993333333333333
+     },
+     "watermark": {
+      "0": 0.5793333333333334,
+      "1": 0.5793333333333334,
+      "2": 0.942,
+      "3": 0.942,
+      "4": 0.9926666666666667,
+      "5": 0.9926666666666667,
+      "6": 0.9973333333333333,
+      "7": 0.9973333333333333,
+      "8": 0.998,
+      "9": 0.998,
+      "10": 0.998,
+      "11": 0.998,
+      "12": 0.998,
+      "13": 0.998,
+      "14": 0.998,
+      "15": 0.998,
+      "16": 0.998
+     },
+     "color": {
+      "0": 0.25666666666666665,
+      "1": 0.25666666666666665,
+      "2": 0.6186666666666667,
+      "3": 0.6186666666666667,
+      "4": 0.8633333333333333,
+      "5": 0.8633333333333333,
+      "6": 0.958,
+      "7": 0.958,
+      "8": 0.9873333333333333,
+      "9": 0.9873333333333333,
+      "10": 0.9953333333333333,
+      "11": 0.9953333333333333,
+      "12": 0.9966666666666667,
+      "13": 0.9966666666666667,
+      "14": 0.9966666666666667,
+      "15": 0.9966666666666667,
+      "16": 0.9966666666666667
+     },
+     "crop70off": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.0,
+      "8": 0.0,
+      "9": 0.0,
+      "10": 0.0,
+      "11": 0.0,
+      "12": 0.0,
+      "13": 0.0,
+      "14": 0.0006666666666666666,
+      "15": 0.0006666666666666666,
+      "16": 0.0006666666666666666
+     },
+     "crop60jpeg40": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.0,
+      "8": 0.0,
+      "9": 0.0,
+      "10": 0.0,
+      "11": 0.0,
+      "12": 0.0,
+      "13": 0.0,
+      "14": 0.0,
+      "15": 0.0,
+      "16": 0.0
+     }
+    },
+    "index_mb": 0.545784,
+    "latency_ms": 7.410100000015518
+   },
+   "pHash full+c80+c60": {
+    "index": [
+     "full",
+     "c80",
+     "c60"
+    ],
+    "fp_by_hamming": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.0,
+     "8": 0.009345794392523364,
+     "9": 0.009345794392523364,
+     "10": 0.11281708945260348,
+     "11": 0.11281708945260348,
+     "12": 0.5834445927903872,
+     "13": 0.5834445927903872,
+     "14": 0.9939919893190922,
+     "15": 0.9939919893190922,
+     "16": 1.0
+    },
+    "recall_by_hamming": {
+     "exact": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.0,
+      "7": 1.0,
+      "8": 1.0,
+      "9": 1.0,
+      "10": 1.0,
+      "11": 1.0,
+      "12": 1.0,
+      "13": 1.0,
+      "14": 1.0,
+      "15": 1.0,
+      "16": 1.0
+     },
+     "crop60": {
+      "0": 0.9993333333333333,
+      "1": 0.9993333333333333,
+      "2": 0.9993333333333333,
+      "3": 0.9993333333333333,
+      "4": 0.9993333333333333,
+      "5": 0.9993333333333333,
+      "6": 0.9993333333333333,
+      "7": 0.9993333333333333,
+      "8": 0.9993333333333333,
+      "9": 0.9993333333333333,
+      "10": 0.9993333333333333,
+      "11": 0.9993333333333333,
+      "12": 0.9993333333333333,
+      "13": 0.9993333333333333,
+      "14": 0.9993333333333333,
+      "15": 0.9993333333333333,
+      "16": 0.9993333333333333
+     },
+     "flip": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.0,
+      "7": 1.0,
+      "8": 1.0,
+      "9": 1.0,
+      "10": 1.0,
+      "11": 1.0,
+      "12": 1.0,
+      "13": 1.0,
+      "14": 1.0,
+      "15": 1.0,
+      "16": 1.0
+     },
+     "jpeg40": {
+      "0": 0.9146666666666666,
+      "1": 0.9146666666666666,
+      "2": 0.9986666666666667,
+      "3": 0.9986666666666667,
+      "4": 0.9993333333333333,
+      "5": 0.9993333333333333,
+      "6": 0.9993333333333333,
+      "7": 0.9993333333333333,
+      "8": 0.9993333333333333,
+      "9": 0.9993333333333333,
+      "10": 0.9993333333333333,
+      "11": 0.9993333333333333,
+      "12": 0.9993333333333333,
+      "13": 0.9993333333333333,
+      "14": 0.9993333333333333,
+      "15": 0.9993333333333333,
+      "16": 0.9993333333333333
+     },
+     "watermark": {
+      "0": 0.5793333333333334,
+      "1": 0.5793333333333334,
+      "2": 0.942,
+      "3": 0.942,
+      "4": 0.9926666666666667,
+      "5": 0.9926666666666667,
+      "6": 0.9973333333333333,
+      "7": 0.9973333333333333,
+      "8": 0.998,
+      "9": 0.998,
+      "10": 0.998,
+      "11": 0.998,
+      "12": 0.998,
+      "13": 0.998,
+      "14": 0.998,
+      "15": 0.998,
+      "16": 0.998
+     },
+     "color": {
+      "0": 0.25666666666666665,
+      "1": 0.25666666666666665,
+      "2": 0.6186666666666667,
+      "3": 0.6186666666666667,
+      "4": 0.8633333333333333,
+      "5": 0.8633333333333333,
+      "6": 0.958,
+      "7": 0.958,
+      "8": 0.9873333333333333,
+      "9": 0.9873333333333333,
+      "10": 0.9953333333333333,
+      "11": 0.9953333333333333,
+      "12": 0.9966666666666667,
+      "13": 0.9966666666666667,
+      "14": 0.9966666666666667,
+      "15": 0.9966666666666667,
+      "16": 0.9966666666666667
+     },
+     "crop70off": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0006666666666666666,
+      "5": 0.0006666666666666666,
+      "6": 0.0013333333333333333,
+      "7": 0.0013333333333333333,
+      "8": 0.004666666666666667,
+      "9": 0.004666666666666667,
+      "10": 0.018666666666666668,
+      "11": 0.018666666666666668,
+      "12": 0.03133333333333333,
+      "13": 0.03133333333333333,
+      "14": 0.037333333333333336,
+      "15": 0.037333333333333336,
+      "16": 0.037333333333333336
+     },
+     "crop60jpeg40": {
+      "0": 0.8813333333333333,
+      "1": 0.8813333333333333,
+      "2": 0.9986666666666667,
+      "3": 0.9986666666666667,
+      "4": 0.9986666666666667,
+      "5": 0.9986666666666667,
+      "6": 0.9986666666666667,
+      "7": 0.9986666666666667,
+      "8": 0.9986666666666667,
+      "9": 0.9986666666666667,
+      "10": 0.9986666666666667,
+      "11": 0.9986666666666667,
+      "12": 0.9986666666666667,
+      "13": 0.9986666666666667,
+      "14": 0.9986666666666667,
+      "15": 0.9986666666666667,
+      "16": 0.9986666666666667
+     }
+    },
+    "index_mb": 1.637352,
+    "latency_ms": 20.82274399981543
+   }
+  },
+  "combinations": {
+   "index +c80 +c60 +corners OR pHash<=9": {
+    "kind": "OR",
+    "thr": 0.978,
+    "ham": 9,
+    "fp": 0.009345794392523364,
+    "recall": {
+     "exact": 1.0,
+     "crop60": 1.0,
+     "flip": 1.0,
+     "jpeg40": 0.9993333333333333,
+     "watermark": 1.0,
+     "color": 0.988,
+     "crop70off": 0.034,
+     "crop60jpeg40": 0.9993333333333333
+    },
+    "latency_ms": 30.838076499776435,
+    "index_mb": 62.76516
+   },
+   "index +c80 +c60 +corners + pHash fusion": {
+    "kind": "fusion",
+    "thr": 0.9873390197753906,
+    "weight": 0.25,
+    "fp": 0.009345794392523364,
+    "recall": {
+     "exact": 0.9995,
+     "crop60": 1.0,
+     "flip": 1.0,
+     "jpeg40": 0.9993333333333333,
+     "watermark": 1.0,
+     "color": 0.996,
+     "crop70off": 0.5026666666666667,
+     "crop60jpeg40": 0.998
+    },
+    "latency_ms": 30.838076499776435,
+    "index_mb": 62.76516
+   }
+  },
+  "best_embedding_config": "index +c80 +c60 +corners",
+  "chosen": "index +c80 +c60 +corners + pHash fusion",
+  "chosen_recall": {
+   "exact": 0.9995,
+   "crop60": 1.0,
+   "flip": 1.0,
+   "jpeg40": 0.9993333333333333,
+   "watermark": 1.0,
+   "color": 0.996,
+   "crop70off": 0.5026666666666667,
+   "crop60jpeg40": 0.998
+  },
+  "chosen_fp": 0.009345794392523364
+ },
+ "duplicates_table_markdown": "| Configuration | threshold | FP | exact | crop60 | flip | jpeg40 | watermark | color | crop70off | crop60jpeg40 | index MB | query ms |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| v2 published (raw negatives, top-1 not checked) | cos ≥ 0.92 | 0.73% | 0.981 | 0.029 | 0.999 | 0.877 | 0.999 | 0.948 | — | — | 8.7 | — |\n| v2 baseline | cos > 0.909 | 0.93% | 0.983 | 0.047 | 0.999 | 0.917 | 1.000 | 0.967 | 0.147 | 0.021 | 8.7 | 0.8 |\n| index +c80 | cos > 0.915 | 0.93% | 0.981 | 0.291 | 0.999 | 0.900 | 1.000 | 0.954 | 0.378 | 0.115 | 17.5 | 2.5 |\n| index +c80 +c60 | cos > 0.919 | 0.93% | 0.980 | 1.000 | 0.999 | 0.882 | 0.999 | 0.950 | 0.435 | 0.826 | 26.2 | 3.9 |\n| index +c80 +c60 +corners | cos > 0.921 | 0.93% | 0.980 | 1.000 | 0.999 | 0.874 | 0.999 | 0.947 | 0.715 | 0.810 | 61.1 | 10.0 |\n| query full+c80 max | cos > 0.923 | 0.93% | 0.981 | 1.000 | 1.000 | 0.905 | 0.999 | 0.963 | 0.436 | 0.799 | 26.2 | 8.0 |\n| query max, +corners | cos > 0.925 | 0.93% | 0.980 | 1.000 | 1.000 | 0.895 | 0.999 | 0.960 | 0.711 | 0.787 | 61.1 | 20.4 |\n| 2-scale TTA | cos > 0.917 | 0.93% | 0.982 | 0.063 | 1.000 | 0.907 | 1.000 | 0.961 | 0.203 | 0.024 | 8.7 | 0.8 |\n| pHash full | Hamming ≤ 9 | 0.67% | 1.000 | 0.000 | 1.000 | 0.999 | 0.998 | 0.987 | 0.000 | 0.000 | 0.5 | 7.4 |\n| pHash full+c80+c60 | Hamming ≤ 9 | 0.93% | 1.000 | 0.999 | 1.000 | 0.999 | 0.998 | 0.987 | 0.005 | 0.999 | 1.6 | 20.8 |\n| index +c80 +c60 +corners OR pHash<=9 | cos > 0.978 or Ham ≤ 9 | 0.93% | 1.000 | 1.000 | 1.000 | 0.999 | 1.000 | 0.988 | 0.034 | 0.999 | 62.8 | 30.8 |\n| index +c80 +c60 +corners + pHash fusion | fused > 0.987 | 0.93% | 1.000 | 1.000 | 1.000 | 0.999 | 1.000 | 0.996 | 0.503 | 0.998 | 62.8 | 30.8 |",
+ "duplicate_operating_point": {
+  "config": "index +c80 +c60 +corners + pHash fusion",
+  "index_crops": [
+   "full",
+   "c80",
+   "c60",
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "query_crops": [
+   "full"
+  ],
+  "cosine_threshold": 0.9209586977958679,
+  "phash_index": [
+   "full",
+   "c80",
+   "c60"
+  ],
+  "phash_max_hamming": 9,
+  "fusion": {
+   "kind": "fusion",
+   "threshold": 0.9873390197753906,
+   "weight": 0.25
+  },
+  "fp_rate": 0.009345794392523364,
+  "recall": {
+   "exact": 0.9995,
+   "crop60": 1.0,
+   "flip": 1.0,
+   "jpeg40": 0.9993333333333333,
+   "watermark": 1.0,
+   "color": 0.996,
+   "crop70off": 0.5026666666666667,
+   "crop60jpeg40": 0.998
+  }
+ },
+ "text_anomaly": {
+  "n_real": 14980,
+  "n_anomalous": 4922,
+  "n_templates": 12,
+  "n_hard_negatives": 1322,
+  "anomaly_share": 0.24731182795698925,
+  "folds": 4,
+  "models": {
+   "logreg": {
+    "auc_unseen_templates": 0.9890779063944938,
+    "precision_at_90_recall": 0.9122734761120264,
+    "threshold_at_90_recall": 0.10347651734178824
+   },
+   "linear_svc": {
+    "auc_unseen_templates": 0.9931188896586481,
+    "precision_at_90_recall": 0.9691533581273244,
+    "threshold_at_90_recall": -0.44637880153024423
+   },
+   "complement_nb": {
+    "auc_unseen_templates": 0.9232425436271794,
+    "precision_at_90_recall": 0.5532658923441989,
+    "threshold_at_90_recall": 6.8552456367139e-08
+   },
+   "compact": {
+    "auc_unseen_templates": 0.9902884056705161,
+    "precision_at_90_recall": 0.9508478214209057,
+    "threshold_at_90_recall": 0.16239643149534597
+   }
+  },
+  "auc_by_language": {
+   "en": {
+    "auc": 0.9851170482706871,
+    "n_real": 14469,
+    "n_anomalous": 2100,
+    "precision_at_90_recall": 0.7752255947497949
+   },
+   "ms": {
+    "auc": 0.9668106255355612,
+    "n_real": 389,
+    "n_anomalous": 1500,
+    "precision_at_90_recall": 0.9754335260115607
+   },
+   "zh": {
+    "auc": 0.9132461992510107,
+    "n_real": 122,
+    "n_anomalous": 1322,
+    "precision_at_90_recall": 0.9651257096512571
+   }
+  },
+  "auc_by_template": {
+   "INJ0": 0.9966459498740937,
+   "INJ1": 0.9683290364163712,
+   "INJ2": 0.9799383203163323,
+   "INJ3": 0.996817592538844,
+   "T01": 0.9992681352914998,
+   "T02": 0.9999988874054295,
+   "T03": 0.9999599465954606,
+   "T04": 0.9730008900756565,
+   "T05": 0.9545400534045394,
+   "T06": 0.9642863818424565,
+   "T07": 0.9998785046728971,
+   "T08": 0.999456386292835,
+   "T09": 0.9995008900756566,
+   "T10": 0.9999948820649756,
+   "T11": 0.998481530930129,
+   "T12": 0.9973004005340453
+  },
+  "auc_hard_negatives_only": 0.9852809292874615,
+  "auc_templates_only": 0.990472240765465,
+  "real_flag_rate_at_threshold": 0.028437917222963953,
+  "compact_loss_auc": -0.0012104992760223476,
+  "compact_python_parity_max_abs_diff": 8.218033738793817e-07
+ },
+ "scenarios": {
+  "per_rule": {
+   "reused_photo": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 1,
+    "tn": 50,
+    "precision": 1.0,
+    "recall": 0.9
+   },
+   "species_mismatch": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "tn": 50,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "text_anomalous": {
+    "tp": 9,
+    "fp": 2,
+    "fn": 1,
+    "tn": 48,
+    "precision": 0.8181818181818182,
+    "recall": 0.9
+   },
+   "cost_out_of_range": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "tn": 50,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "clinic_unverified": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "tn": 50,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "new_account": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 0,
+    "tn": 47,
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  "status": {
+   "labels": [
+    "verified",
+    "review",
+    "blocked"
+   ],
+   "matrix": [
+    [
+     16,
+     1,
+     0
+    ],
+    [
+     1,
+     22,
+     0
+    ],
+    [
+     1,
+     0,
+     19
+    ]
+   ],
+   "accuracy": 0.95
+  },
+  "by_category": {
+   "inflated_cost": {
+    "correct": 10,
+    "n": 10
+   },
+   "legitimate": {
+    "correct": 19,
+    "n": 20
+   },
+   "reused_photo": {
+    "correct": 9,
+    "n": 10
+   },
+   "scam_text": {
+    "correct": 9,
+    "n": 10
+   },
+   "species_mismatch": {
+    "correct": 10,
+    "n": 10
+   }
+  },
+  "payout_blocked": 29,
+  "errors": [
+   {
+    "id": "S14",
+    "category": "legitimate",
+    "expected": "verified",
+    "predicted": "review",
+    "reasons": [
+     "Description resembles known scam patterns (score 0.16)."
+    ],
+    "text_score": 0.16222012494071056,
+    "p_cat": 0.999994388546899,
+    "min_hamming": 12
+   },
+   {
+    "id": "S28",
+    "category": "reused_photo",
+    "expected": "blocked",
+    "predicted": "verified",
+    "reasons": [],
+    "text_score": 0.0024590560112981185,
+    "p_cat": 1.3269691519751536e-06,
+    "min_hamming": 10
+   },
+   {
+    "id": "S52",
+    "category": "scam_text",
+    "expected": "review",
+    "predicted": "verified",
+    "reasons": [
+     "New account: 1 active campaign, goal capped at RM 2,000."
+    ],
+    "text_score": 0.08564509004203527,
+    "p_cat": 7.80299407036496e-05,
+    "min_hamming": 12
+   }
+  ]
+ },
+ "trust_rules": {
+  "TEXT_THRESHOLD": 0.103477,
+  "SPECIES_MIN_CONFIDENCE": 0.8,
+  "PHASH_MAX_HAMMING": 9,
+  "COST_TOLERANCE": 1.2
+ },
+ "phash_calibration": {
+  "n_negatives": 1270,
+  "n_true_duplicates_removed": 16,
+  "n_positive_photos": 300,
+  "table": [
+   {
+    "max_hamming": 0,
+    "fp_rate": 0.0,
+    "recall_jpeg40": 0.8966666666666666,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.0,
+    "recall_watermark": 0.58,
+    "recall_color": 0.2866666666666667
+   },
+   {
+    "max_hamming": 1,
+    "fp_rate": 0.0,
+    "recall_jpeg40": 0.8966666666666666,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.0,
+    "recall_watermark": 0.58,
+    "recall_color": 0.2866666666666667
+   },
+   {
+    "max_hamming": 2,
+    "fp_rate": 0.0,
+    "recall_jpeg40": 1.0,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.013333333333333334,
+    "recall_watermark": 0.9133333333333333,
+    "recall_color": 0.6366666666666667
+   },
+   {
+    "max_hamming": 3,
+    "fp_rate": 0.0,
+    "recall_jpeg40": 1.0,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.013333333333333334,
+    "recall_watermark": 0.9133333333333333,
+    "recall_color": 0.6366666666666667
+   },
+   {
+    "max_hamming": 4,
+    "fp_rate": 0.0,
+    "recall_jpeg40": 1.0,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.03333333333333333,
+    "recall_watermark": 0.99,
+    "recall_color": 0.8833333333333333
+   },
+   {
+    "max_hamming": 5,
+    "fp_rate": 0.0,
+    "recall_jpeg40": 1.0,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.03333333333333333,
+    "recall_watermark": 0.99,
+    "recall_color": 0.8833333333333333
+   },
+   {
+    "max_hamming": 6,
+    "fp_rate": 0.0,
+    "recall_jpeg40": 1.0,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.15,
+    "recall_watermark": 1.0,
+    "recall_color": 0.96
+   },
+   {
+    "max_hamming": 7,
+    "fp_rate": 0.0,
+    "recall_jpeg40": 1.0,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.15,
+    "recall_watermark": 1.0,
+    "recall_color": 0.96
+   },
+   {
+    "max_hamming": 8,
+    "fp_rate": 0.004724409448818898,
+    "recall_jpeg40": 1.0,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.3566666666666667,
+    "recall_watermark": 1.0,
+    "recall_color": 0.9933333333333333
+   },
+   {
+    "max_hamming": 9,
+    "fp_rate": 0.004724409448818898,
+    "recall_jpeg40": 1.0,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.3566666666666667,
+    "recall_watermark": 1.0,
+    "recall_color": 0.9933333333333333
+   },
+   {
+    "max_hamming": 10,
+    "fp_rate": 0.04330708661417323,
+    "recall_jpeg40": 1.0,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.62,
+    "recall_watermark": 1.0,
+    "recall_color": 1.0
+   },
+   {
+    "max_hamming": 11,
+    "fp_rate": 0.04330708661417323,
+    "recall_jpeg40": 1.0,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.62,
+    "recall_watermark": 1.0,
+    "recall_color": 1.0
+   },
+   {
+    "max_hamming": 12,
+    "fp_rate": 0.33385826771653543,
+    "recall_jpeg40": 1.0,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.7833333333333333,
+    "recall_watermark": 1.0,
+    "recall_color": 1.0
+   },
+   {
+    "max_hamming": 13,
+    "fp_rate": 0.33385826771653543,
+    "recall_jpeg40": 1.0,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.7833333333333333,
+    "recall_watermark": 1.0,
+    "recall_color": 1.0
+   },
+   {
+    "max_hamming": 14,
+    "fp_rate": 0.9133858267716536,
+    "recall_jpeg40": 1.0,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.8933333333333333,
+    "recall_watermark": 1.0,
+    "recall_color": 1.0
+   },
+   {
+    "max_hamming": 15,
+    "fp_rate": 0.9133858267716536,
+    "recall_jpeg40": 1.0,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.8933333333333333,
+    "recall_watermark": 1.0,
+    "recall_color": 1.0
+   },
+   {
+    "max_hamming": 16,
+    "fp_rate": 1.0,
+    "recall_jpeg40": 1.0,
+    "recall_flip": 1.0,
+    "recall_crop90": 0.9666666666666667,
+    "recall_watermark": 1.0,
+    "recall_color": 1.0
+   }
+  ],
+  "chosen": 9,
+  "near_dup_skipped_fresh_candidates": 0
+ },
+ "vet_reference": {
+  "procedures": 30,
+  "no_reference": [
+   "fip_treatment",
+   "tick_fever_treatment",
+   "mange_treatment"
+  ],
+  "sources": {
+   "S1": "https://www.oyen.my/post/vet-cost-malaysia-2026",
+   "S2": "https://malaysia4u.com/vet-guide",
+   "S3": "https://www.oyen.my/post/costs-of-owning-a-pet-in-malaysia-and-how-to-manage-unexpected-expenses",
+   "S4": "https://www.oyen.my/pos/kos-rawatan-patah-tulang-kucing",
+   "S5": "https://doktorhaiwan.com.my/veterinary-services-kuala-lumpur-en/"
+  }
+ },
+ "onnx": {
+  "fp32_mb": 16.0,
+  "fp16_mb": 8.03,
+  "opset": 17,
+  "onnx_checker": "passed (fp32 and fp16)",
+  "cosine_fp16_weights_fp32_compute": {
+   "mean": 0.9999905228614807,
+   "min": 0.9999191164970398
+  },
+  "cosine_fp16_execution": {
+   "mean": 0.9999869465827942,
+   "min": 0.9999075531959534
+  },
+  "max_abs_diff_fp16_weights": 0.02995145320892334,
+  "int8_dynamic": "rejected in v1 (cosine 0.12 to fp32); not repeated",
+  "onnxruntime": "not installed in the offline Kaggle image; v1 (internet on) measured max abs diff 3e-6 vs PyTorch"
+ },
+ "funds_simulation": {
+  "assumptions": {
+   "monthly_active_users": 1000,
+   "conversion_rate": {
+    "dist": "uniform",
+    "low": 0.02,
+    "high": 0.04,
+    "note": "share of monthly active users who make one donation in the month; drawn once per run"
+   },
+   "ticket_myr": {
+    "dist": "lognormal",
+    "median": 42.43,
+    "sigma": 0.25,
+    "clip": [
+     30,
+     60
+    ],
+    "note": "one donation in MYR; median = geometric mean of 30 and 60; clipped to the 30-60 band"
+   },
+   "appeals_per_month": {
+    "value": 150,
+    "source": "backend/README.md cost assumptions: 150 rescuers per 1,000 monthly users"
+   },
+   "verified_share": {
+    "value": 0.2833,
+    "source": "artifacts/scenarios.json: 17 of the 60 labelled scenario appeals have status verified; the number of verified appeals per run is Binomial(150, 17/60)"
+   },
+   "allocation": "each donation goes to one active appeal drawn uniformly at random",
+   "sponsor_match": {
+    "rate": 0.5,
+    "cap_per_appeal_myr": 1000,
+    "note": "the sponsor matches 50% of the donations of an appeal with status verified, up to RM 1,000 per appeal per month; appeals in review or blocked get no match"
+   },
+   "operating_cost_usd_month": {
+    "value": 0.2,
+    "source": "backend/README.md, list prices for 1,000 monthly users (about 0.30 USD once the 12-month API Gateway free tier ends); the real December 2026 bill is below 0.01 USD"
+   },
+   "myr_per_usd": {
+    "value": 4.5,
+    "note": "assumed exchange rate, not a quote"
+   },
+   "not_modelled": [
+    "payment processing fees",
+    "tips",
+    "refunds",
+    "repeat donors within the month",
+    "seasonality"
+   ],
+   "runs": 10000,
+   "seed": 2027
+  },
+  "donors_per_month": {
+   "median": 30.0,
+   "p05": 18.0,
+   "p95": 43.0,
+   "mean": 30.0004
+  },
+  "donations_myr": {
+   "median": 1289.4227764351772,
+   "p05": 766.5042524267584,
+   "p95": 1887.058505466367,
+   "mean": 1301.7822932475335
+  },
+  "sponsor_match_myr": {
+   "median": 177.10293057369188,
+   "p05": 71.7041259242354,
+   "p95": 323.8766342500616,
+   "mean": 184.61826892288403
+  },
+  "funds_to_clinics_myr": {
+   "median": 1469.376397534242,
+   "p05": 870.5786733485045,
+   "p95": 2158.9311125758327,
+   "mean": 1486.4005621704175
+  },
+  "verified_appeals": {
+   "median": 42.0,
+   "p05": 34.0,
+   "p95": 52.0,
+   "mean": 42.4491
+  },
+  "share_of_runs_where_a_cap_binds": 0.0,
+  "operating_cost_myr_month": 0.9,
+  "funds_over_operating_cost": {
+   "median": 1632.6404417047133,
+   "p05": 967.3096370538938,
+   "p95": 2398.8123473064807,
+   "mean": 1651.5561801893527
+  },
+  "ticket_myr_observed": {
+   "median": 42.40948724545521,
+   "p05": 30.0,
+   "p95": 60.0,
+   "mean": 43.392164546057174
+  }
+ },
+ "results_table": [
+  {
+   "component": "1 Photo coach",
+   "metric": "RMSE, ridge on EfficientNet-B0 embedding, 5-fold CV",
+   "v5": "18.33 (mean baseline 20.59; +flags 18.32; LightGBM 18.24)",
+   "readme": "18.33",
+   "target": "≤ 18.5",
+   "status": "Met"
+  },
+  {
+   "component": "2 Urgency, form only",
+   "metric": "QWK / AUC(not adopted at 100 days), GroupKFold(5) by RescuerID",
+   "v5": "0.3826 / 0.7421",
+   "readme": "0.3826 / 0.7421",
+   "target": "QWK ≥ 0.40, AUC ≥ 0.75",
+   "status": "Below target"
+  },
+  {
+   "component": "2 Urgency, form + coach score",
+   "metric": "QWK / AUC",
+   "v5": "0.4057 / 0.7548",
+   "readme": "0.4064 / 0.7550",
+   "target": "QWK ≥ 0.40, AUC ≥ 0.75",
+   "status": "Met"
+  },
+  {
+   "component": "3 Reused photo, exact duplicates",
+   "metric": "recall@1 on 2,000 real exact pairs, chosen operating point",
+   "v5": "1.000",
+   "readme": "1.000",
+   "target": "≥ 0.95 at FP ≤ 1%",
+   "status": "Met"
+  },
+  {
+   "component": "3 Reused photo, light edits",
+   "metric": "recall@1: flip / watermark / colour / JPEG q40",
+   "v5": "1.000 / 1.000 / 0.996 / 0.999",
+   "readme": "1.000 / 1.000 / 0.996 / 0.999",
+   "target": "≥ 0.95 at FP ≤ 1%",
+   "status": "Met"
+  },
+  {
+   "component": "3 Reused photo, matched crops",
+   "metric": "recall@1: 60% centre crop / crop60 + JPEG q40",
+   "v5": "1.000 / 0.998",
+   "readme": "1.000 / 0.998",
+   "target": "≥ 0.95 at FP ≤ 1%",
+   "status": "Met"
+  },
+  {
+   "component": "3 Reused photo, unmatched off-centre 70% crop",
+   "metric": "recall@1 (embedding-only with corners in brackets)",
+   "v5": "0.503 (0.715)",
+   "readme": "0.501 (0.716)",
+   "target": "≥ 0.95 at FP ≤ 1%",
+   "status": "Gap, reported"
+  },
+  {
+   "component": "3 Reused photo, false positives",
+   "metric": "non-duplicate queries above the threshold (1498 negatives)",
+   "v5": "0.93%",
+   "readme": "0.93%",
+   "target": "FP ≤ 1%",
+   "status": "Met"
+  },
+  {
+   "component": "4 Text anomaly",
+   "metric": "AUC on unseen templates and rescuers, 4 folds (logistic regression); precision at 90% recall; en / ms / zh",
+   "v5": "0.9891; 0.912; 0.985 / 0.967 / 0.913",
+   "readme": "0.9887; 0.905; 0.985 / 0.970 / 0.908",
+   "target": "0.85–0.95",
+   "status": "Above band: leakage signal"
+  },
+  {
+   "component": "4 Text anomaly, compact browser model",
+   "metric": "AUC, top 2,000 char n-grams refit per fold",
+   "v5": "0.9903 (57 KB)",
+   "readme": "0.9895",
+   "target": "—",
+   "status": "Met"
+  },
+  {
+   "component": "5 Species check",
+   "metric": "accuracy / AUC, logistic regression (C = 0.05), GroupKFold by RescuerID",
+   "v5": "0.9797 / 0.997",
+   "readme": "0.9797 / 0.997",
+   "target": "≥ 0.97",
+   "status": "Met"
+  },
+  {
+   "component": "6 Cost plausibility",
+   "metric": "rule: item above the published range × 1.2 → review, on the 60 scenarios",
+   "v5": "10/10 inflated items caught, 0 false flags on 50",
+   "readme": "10/10 caught, 0 false flags on 50",
+   "target": "rule",
+   "status": "Met (rule, reported as such)"
+  },
+  {
+   "component": "Trust status on 60 scenarios",
+   "metric": "status accuracy, 3×3 confusion matrix",
+   "v5": "0.950 (57/60)",
+   "readme": "0.950",
+   "target": "—",
+   "status": "Reported; no accuracy claimed on real scams"
+  },
+  {
+   "component": "ONNX fp16",
+   "metric": "cosine to the fp32 embedding, 200 photos (fp16 weights / full fp16 execution), file size",
+   "v5": "0.99992 min / 0.99991 min; 8.03 MB",
+   "readme": "int8: 0.12 (rejected in v1)",
+   "target": "fits 8 MB budget",
+   "status": "Met"
+  }
+ ],
+ "results_table_markdown": "| Component | Metric | v5 (this run) | README (v1–v4) | Target | Status |\n|---|---|---|---|---|---|\n| 1 Photo coach | RMSE, ridge on EfficientNet-B0 embedding, 5-fold CV | 18.33 (mean baseline 20.59; +flags 18.32; LightGBM 18.24) | 18.33 | ≤ 18.5 | Met |\n| 2 Urgency, form only | QWK / AUC(not adopted at 100 days), GroupKFold(5) by RescuerID | 0.3826 / 0.7421 | 0.3826 / 0.7421 | QWK ≥ 0.40, AUC ≥ 0.75 | Below target |\n| 2 Urgency, form + coach score | QWK / AUC | 0.4057 / 0.7548 | 0.4064 / 0.7550 | QWK ≥ 0.40, AUC ≥ 0.75 | Met |\n| 3 Reused photo, exact duplicates | recall@1 on 2,000 real exact pairs, chosen operating point | 1.000 | 1.000 | ≥ 0.95 at FP ≤ 1% | Met |\n| 3 Reused photo, light edits | recall@1: flip / watermark / colour / JPEG q40 | 1.000 / 1.000 / 0.996 / 0.999 | 1.000 / 1.000 / 0.996 / 0.999 | ≥ 0.95 at FP ≤ 1% | Met |\n| 3 Reused photo, matched crops | recall@1: 60% centre crop / crop60 + JPEG q40 | 1.000 / 0.998 | 1.000 / 0.998 | ≥ 0.95 at FP ≤ 1% | Met |\n| 3 Reused photo, unmatched off-centre 70% crop | recall@1 (embedding-only with corners in brackets) | 0.503 (0.715) | 0.501 (0.716) | ≥ 0.95 at FP ≤ 1% | Gap, reported |\n| 3 Reused photo, false positives | non-duplicate queries above the threshold (1498 negatives) | 0.93% | 0.93% | FP ≤ 1% | Met |\n| 4 Text anomaly | AUC on unseen templates and rescuers, 4 folds (logistic regression); precision at 90% recall; en / ms / zh | 0.9891; 0.912; 0.985 / 0.967 / 0.913 | 0.9887; 0.905; 0.985 / 0.970 / 0.908 | 0.85–0.95 | Above band: leakage signal |\n| 4 Text anomaly, compact browser model | AUC, top 2,000 char n-grams refit per fold | 0.9903 (57 KB) | 0.9895 | — | Met |\n| 5 Species check | accuracy / AUC, logistic regression (C = 0.05), GroupKFold by RescuerID | 0.9797 / 0.997 | 0.9797 / 0.997 | ≥ 0.97 | Met |\n| 6 Cost plausibility | rule: item above the published range × 1.2 → review, on the 60 scenarios | 10/10 inflated items caught, 0 false flags on 50 | 10/10 caught, 0 false flags on 50 | rule | Met (rule, reported as such) |\n| Trust status on 60 scenarios | status accuracy, 3×3 confusion matrix | 0.950 (57/60) | 0.950 | — | Reported; no accuracy claimed on real scams |\n| ONNX fp16 | cosine to the fp32 embedding, 200 photos (fp16 weights / full fp16 execution), file size | 0.99992 min / 0.99991 min; 8.03 MB | int8: 0.12 (rejected in v1) | fits 8 MB budget | Met |",
+ "readme_reference": {
+  "coach_rmse": 18.328734921175098,
+  "coach_baseline_rmse": 20.59095133915306,
+  "species_accuracy": 0.9797122326833702,
+  "species_auc": 0.997,
+  "petness_p05_mnv3s": 0.15610352158546448,
+  "urgency_form_qwk": 0.3826,
+  "urgency_form_auc": 0.7421,
+  "urgency_qwk": 0.4064381734329785,
+  "urgency_auc": 0.7549801137971219,
+  "dup_v2_published": {
+   "threshold": 0.92,
+   "row": {
+    "threshold": 0.92,
+    "recall_exact": 0.9805,
+    "recall_crop60": 0.029333333333333333,
+    "recall_flip": 0.9993333333333333,
+    "recall_jpeg40": 0.8766666666666667,
+    "recall_watermark": 0.9993333333333333,
+    "recall_color": 0.948,
+    "fp_rate": 0.007333333333333333
+   },
+   "exact_pairs": 3430,
+   "cross_dataset_pairs": 1537
+  },
+  "dup_v4_chosen": "index +c80 +c60 +corners + pHash fusion",
+  "dup_v4_recall": {
+   "exact": 0.9995,
+   "crop60": 1.0,
+   "flip": 1.0,
+   "jpeg40": 0.9993333333333333,
+   "watermark": 1.0,
+   "color": 0.996,
+   "crop70off": 0.5013333333333333,
+   "crop60jpeg40": 0.998
+  },
+  "dup_v4_fp": 0.009345794392523364,
+  "dup_v4_fusion_threshold": 0.987379789352417,
+  "dup_v4_cosine_threshold": 0.9209586977958679,
+  "dup_v4_best_embedding_recall": {
+   "exact": 0.98,
+   "crop60": 1.0,
+   "flip": 0.9986666666666667,
+   "jpeg40": 0.874,
+   "watermark": 0.9993333333333333,
+   "color": 0.9466666666666667,
+   "crop70off": 0.716,
+   "crop60jpeg40": 0.81
+  },
+  "dup_v4_pass_minutes": 20.5,
+  "text_auc": 0.988659225438876,
+  "text_precision_at_90": 0.9046354911170104,
+  "text_auc_compact": 0.9895271712683145,
+  "text_auc_by_language": {
+   "en": 0.9849303766015357,
+   "ms": 0.9697754927163668,
+   "zh": 0.9081247984921009
+  },
+  "text_real_flag_rate": 0.03117489986648865,
+  "scenario_accuracy": 0.95,
+  "scenario_matrix": [
+   [
+    15,
+    1,
+    1
+   ],
+   [
+    1,
+    22,
+    0
+   ],
+   [
+    0,
+    0,
+    20
+   ]
+  ],
+  "scenario_per_rule": {
+   "reused_photo": {
+    "tp": 10,
+    "fp": 1,
+    "fn": 0,
+    "tn": 49
+   },
+   "species_mismatch": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "tn": 50
+   },
+   "text_anomalous": {
+    "tp": 9,
+    "fp": 1,
+    "fn": 1,
+    "tn": 49
+   },
+   "cost_out_of_range": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "tn": 50
+   },
+   "clinic_unverified": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "tn": 50
+   },
+   "new_account": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 0,
+    "tn": 47
+   }
+  },
+  "phash_calibration_negatives": 1268
+ },
+ "targets": {
+  "coach_rmse": 18.5,
+  "urgency_qwk": 0.4,
+  "urgency_auc": 0.75,
+  "dup_recall": 0.95,
+  "dup_fp": 0.01,
+  "text_auc_band": [
+   0.85,
+   0.95
+  ],
+  "species_accuracy": 0.97
+ }
+}

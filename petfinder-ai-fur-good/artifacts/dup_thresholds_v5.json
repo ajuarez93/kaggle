@@ -1,0 +1,38 @@
+{
+ "config": "index +c80 +c60 +corners + pHash fusion",
+ "index_crops": [
+  "full",
+  "c80",
+  "c60",
+  "tl",
+  "tr",
+  "bl",
+  "br"
+ ],
+ "query_crops": [
+  "full"
+ ],
+ "cosine_threshold": 0.9209586977958679,
+ "phash_index": [
+  "full",
+  "c80",
+  "c60"
+ ],
+ "phash_max_hamming": 9,
+ "fusion": {
+  "kind": "fusion",
+  "threshold": 0.9873390197753906,
+  "weight": 0.25
+ },
+ "fp_rate": 0.009345794392523364,
+ "recall": {
+  "exact": 0.9995,
+  "crop60": 1.0,
+  "flip": 1.0,
+  "jpeg40": 0.9993333333333333,
+  "watermark": 1.0,
+  "color": 0.996,
+  "crop70off": 0.5026666666666667,
+  "crop60jpeg40": 0.998
+ }
+}
