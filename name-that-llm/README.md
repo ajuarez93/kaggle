@@ -81,7 +81,7 @@ Balanced accuracy (mean per-class recall). Code competition: no internet in the 
   | all 5 folds (2,699 rows) | 0.5053 | 0.6387 | 0.6446 | 0.6457 | 0.6483 | 0.6483 at w = 0.90 |
 
 - `W = 0.85` was chosen: the fold-0 curve is noisy (0.654 at 0.70, 0.644 at 0.72, 0.635 at 0.79), the all-rows curve is flat from 0.70 to 0.95 (0.645 to 0.648), and 0.85 is best once the group assignment runs on top: 18 per prompt 0.781 (v6) to 0.808 (blend; 0.805 at w = 0.90), 8 per prompt 0.694 to 0.708, 4 per prompt 0.633 to 0.650. Local gains of this size (0.01 before the group step, 0.015 to 0.03 after it) are inside the local/public gap seen so far, so the blend is a candidate, not a sure gain.
-- Kaggle run (3 public rows): reproduces the v6b logits and the v3 probabilities of the earlier kernels. **Not submitted.**
+- Kaggle run (3 public rows): reproduces the v6b logits and the v3 probabilities of the earlier kernels. Submitted 2026-12-22: **public 0.589** (v6b 0.577), the gain the local OOF predicted; candidate for the second final selection.
 
 ### Superseded: blend of v1 and v2 ([notebook](v3-blend-tfidf-deberta.ipynb))
 - Weighted average of the v1 and v2 OOF probabilities. Superseded by the open-pool v3 because v2 did not beat v1. The file stays in the repo.
@@ -95,7 +95,7 @@ Balanced accuracy (mean per-class recall). Code competition: no internet in the 
 | v3 | Open pool subsampled to 10,000 passages per model + hashed char 2-4 / word 1-2 TF-IDF + SGD logistic regression, Sinkhorn 0.25 | 0.5105 (raw 0.5005; folds 0.463, 0.478, 0.504, 0.541, 0.518) | 0.438 | 2026-12-18 |
 | v4 | Qwen3-4B-Base + LoRA (r=16) fine-tuned on 342,012 pairs (open pool 20,000 per model + official rows 3x), 8,000 steps on SageMaker `ml.g6e.xlarge`, then 400 steps on the official rows; scored by class-name log-probability, Sinkhorn 0.25 | 0.5074 (540 held-out rows, fold 0) | 0.535 | 2026-12-19 |
 | v5 | Geometric blend of v3 and v4 (weight 0.5 each in log space), Sinkhorn 0.5, both models recomputed in the notebook | 0.6056 (540 held-out rows, fold 0; v3 alone 0.5222, v4 alone 0.5148) | pending | 2026-12-19 |
-| v8 | Geometric blend of v6b and v3 (weight 0.85 on v6b in log space), then the v6b prompt-group assignment; both models recomputed in the notebook | 0.6457 on all 2,699 OOF rows before the group step (v6 alone 0.6387; fold 0: 0.6352 against 0.6278); 0.808 after the assignment with full groups (v6b 0.781) | not submitted | 2026-12-22 |
+| v8 | Geometric blend of v6b and v3 (weight 0.85 on v6b in log space), then the v6b prompt-group assignment; both models recomputed in the notebook | 0.6457 on all 2,699 OOF rows before the group step (v6 alone 0.6387; fold 0: 0.6352 against 0.6278); 0.808 after the assignment with full groups (v6b 0.781) | **0.589** | 2026-12-22 |
 
 Context on 2026-12-17: v1 ranked 8931 of about 10,100. Top public score 0.842, tenth place 0.816.
 
