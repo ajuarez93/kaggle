@@ -1,7 +1,7 @@
 {
-  "title": "Rescue appeal trust scenarios (synthetic, 60 cases)",
+  "title": "Rescue appeal trust scenarios (60 synthetic)",
   "id": "ajuarez93/rescue-appeal-trust-scenarios-synthetic",
-  "subtitle": "60 labelled synthetic pet-rescue fundraising appeals with trust signals and rule-based status",
+  "subtitle": "60 labelled synthetic pet-rescue appeals with trust signals and status",
   "description": "A synthetic benchmark of 60 labelled rescue appeals (20 legitimate, 10 reused photo, 10 species mismatch, 10 inflated cost, 10 scam text) with the signals a trust layer computes (pHash distance, species probability, text anomaly score, cost check, clinic, account age) and the status given by explicit rules in trust_rules.py (57/60 correct). It does not measure real scams; see README.md.",
   "licenses": [
     {
