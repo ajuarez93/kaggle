@@ -7,10 +7,8 @@ Both folders are ready and validated locally. Nothing has been published.
 - **Publishing is irreversible in practice.** A public Kaggle dataset can be made private or deleted later, but the
   slug (`ajuarez93/<slug>`) stays taken, the URL may already be indexed and anyone may have downloaded a copy. Read both
   `README.md` files once more before the first command.
-- **Licence decision for `rescue-trust-scenarios`:** 50 of the 60 descriptions in `scenarios.json` are verbatim
-  adoption texts from the PetFinder.my Adoption Prediction competition data. The folder ships them under CC BY 4.0 with
-  credit. If you prefer not to redistribute those texts, delete the `description` field from `scenarios.json` before
-  publishing (the CSV and the notebook do not need it) and remove the "real descriptions" sentence from the README.
+- **Description texts:** removed from `scenarios.json` on 2026-12-23 by decision of the owner (the adoption texts belong to the
+  PetFinder.my competition data and are not redistributed). Nothing else to decide on licensing.
 - `dataset-metadata.json` of each folder carries title, id, licence (CC-BY-4.0), keywords and file descriptions.
   If Kaggle rejects a keyword, remove it from the `keywords` list and run again.
 - The CLI reads `~/.kaggle/kaggle.json`; the account must be `ajuarez93` (the ids start with that handle).

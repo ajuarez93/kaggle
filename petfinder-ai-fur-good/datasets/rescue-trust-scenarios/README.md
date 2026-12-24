@@ -67,7 +67,7 @@ the files in the dataset.
 | File | Content |
 |---|---|
 | `scenarios.csv` | 60 rows, the flat table described below |
-| `scenarios.json` | Original scenarios: descriptions, cost items, photo file names (PetFinder.my Adoption Prediction `train_images`), photo edits, truth labels, clinic registry |
+| `scenarios.json` | Original scenarios (description texts removed, see below): cost items, photo file names (PetFinder.my Adoption Prediction `train_images`), photo edits, truth labels, clinic registry |
 | `scenario_signals.json` | Per scenario: the computed signals (`photos[].hamming/matched`, `species.p_cat`, `text_score`, `cost[]`, `clinic_verified`) and the rule decision (`status`, `payout_blocked`, `limits`, `rules`, `reasons`) |
 | `trust_rules.py` | The rules, pure Python 3 standard library; `trust_status(scenario, signals)` and `cost_check(items, species, reference)` |
 | `vet_price_reference.json` | The 30-procedure MYR price reference used by the cost rule (also published as its own dataset) |
@@ -115,3 +115,12 @@ The scenario construction, labels, signals, rules and this documentation are rel
 - The price reference cites its five public sources inside `vet_price_reference.json`.
 
 Built by Jose Alfonso Guerrero Juarez (@ajuarez93) for the PetFinder.my "AI Fur Good" work (Kaggle, December 2026).
+
+
+## Description texts are not included
+
+Fifty of the sixty scenarios used real adoption texts from the PetFinder.my Adoption Prediction competition data as their
+description. Those texts are not ours to redistribute, so `scenarios.json` ships with the `description` field replaced by a
+placeholder. The CSV keeps only `description_source`, `description_chars` and the model score `text_score`, which is all
+the rules need. To rebuild the texts for your own experiments, join `scenarios.json` back to the competition data on
+Kaggle under that competition's rules.
